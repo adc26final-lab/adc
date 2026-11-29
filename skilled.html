@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skilled OSCE 말하기 채점</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --card: #ffffff; --ink: #1d232b; --muted: #6b7480; --line: #e1e4e8;
+    --navy: #1f3864; --blue: #2e75b6; --green: #2e7d32; --amber: #c55a11; --red: #c00000;
+    --done: #e3f2e5; --partial: #fff3dc; --missing: #fde4e4; --na: #eef0f2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+  header { background: var(--navy); color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 5; }
+  header h1 { margin: 0; font-size: 17px; }
+  header .sub { font-size: 12px; opacity: .8; }
+  main { max-width: 760px; margin: 0 auto; padding: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+  .card h2 { font-size: 15px; margin: 0 0 10px; color: var(--navy); }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 3px; }
+  input[type=text], input[type=password], select, textarea {
+    width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: #fff;
+  }
+  textarea { min-height: 160px; resize: vertical; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .row > * { flex: 1; }
+  button { font: inherit; border: 0; border-radius: 8px; padding: 10px 14px; cursor: pointer; background: var(--blue); color: #fff; }
+  button.ghost { background: #fff; color: var(--blue); border: 1px solid var(--blue); }
+  button.small { padding: 6px 10px; font-size: 13px; }
+  button:disabled { opacity: .45; cursor: default; }
+  .rec { width: 100%; padding: 16px; font-size: 17px; font-weight: 700; background: var(--green); }
+  .rec.on { background: var(--red); animation: pulse 1.2s infinite; }
+  @keyframes pulse { 50% { opacity: .75; } }
+  .screen { background: #1e1e1e; color: #fff; border-radius: 10px; padding: 14px 16px; border: 3px solid #404040; }
+  .screen .lab { color: #9dc3e6; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+  .screen .txt { font-size: 15px; }
+  .pill { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 99px; background: #deeaf6; color: var(--navy); margin-right: 4px; }
+  .timer { font-variant-numeric: tabular-nums; font-size: 26px; font-weight: 700; text-align: center; }
+  .status { font-size: 13px; color: var(--muted); min-height: 18px; }
+  .status.err { color: var(--red); }
+  details summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+  .score { display: flex; align-items: center; gap: 14px; }
+  .score .big { font-size: 40px; font-weight: 800; }
+  .badge { padding: 4px 10px; border-radius: 99px; font-weight: 700; font-size: 13px; }
+  .badge.ok { background: var(--done); color: var(--green); }
+  .badge.no { background: var(--missing); color: var(--red); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  td, th { border-bottom: 1px solid var(--line); padding: 7px 6px; vertical-align: top; text-align: left; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; }
+  tr.done td:first-child { background: var(--done); }
+  tr.partial td:first-child { background: var(--partial); }
+  tr.missing td:first-child { background: var(--missing); }
+  tr.na td { color: #9aa1a9; }
+  .st { font-weight: 800; text-align: center; width: 38px; }
+  .crit { color: var(--red); font-weight: 700; font-size: 11px; }
+  .ev { color: var(--muted); font-size: 12px; }
+  ul.tight { margin: 4px 0 0; padding-left: 18px; }
+  ul.tight li { margin-bottom: 4px; }
+  .seg { font-size: 12px; color: var(--muted); }
+  .hist-row { font-size: 13px; border-bottom: 1px solid var(--line); padding: 6px 0; }
+  .muted { color: var(--muted); font-size: 12.5px; }
+  .hidden { display: none !important; }
+  .bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  .bar > div { height: 100%; background: var(--blue); }
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="index.html" style="color:#fff;text-decoration:none;opacity:.8;font-weight:400">←</a> Skilled OSCE 말하기 채점</h1>
+  <div class="sub">카드를 보고 과정을 말로 설명 → ElevenLabs Scribe 받아쓰기 → Claude 채점</div>
+</header>
+<main>
+
+  <!-- 설정 -->
+  <div class="card">
+    <details id="settingsBox">
+      <summary>⚙️ 설정 (API 키 · 모델)</summary>
+      <label>ElevenLabs API 키</label>
+      <input type="password" id="elKey" placeholder="xi-api-key">
+      <label>Anthropic API 키</label>
+      <input type="password" id="anKey" placeholder="sk-ant-...">
+      <div class="row">
+        <div>
+          <label>채점 모델</label>
+          <select id="model">
+            <option value="claude-sonnet-5">claude-sonnet-5 (index.html과 같음)</option>
+            <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
+            <option value="claude-opus-5-5">Claude Opus 5.5 (정밀)</option>
+            <option value="claude-haiku-5-5">Claude Haiku 5.5 (빠름)</option>
+          </select>
+        </div>
+        <div>
+          <label>받아쓰기 모델</label>
+          <select id="sttModel">
+            <option value="scribe_v2">scribe_v2</option>
+            <option value="scribe_v1">scribe_v1</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>말하는 언어</label>
+          <select id="lang">
+            <option value="">자동 감지 (한영 섞어 말할 때)</option>
+            <option value="ko">한국어</option>
+            <option value="en">영어</option>
+          </select>
+        </div>
+        <div>
+          <label>치과 용어 힌트 (keyterms, 요금 +20%)</label>
+          <select id="useKeyterms">
+            <option value="1">사용</option>
+            <option value="0">사용 안 함</option>
+          </select>
+        </div>
+      </div>
+      <p class="muted">키는 연습 홈(index.html)과 같은 저장소를 씁니다. 거기서 이미 넣었다면 자동으로 채워집니다. 이 브라우저에만 저장되고 ElevenLabs·Anthropic 외의 서버로는 보내지 않습니다.</p>
+      <button class="small" id="saveSettings">저장</button>
+      <span class="status" id="settingsStatus"></span>
+    </details>
+  </div>
+
+  <!-- 카드 선택 -->
+  <div class="card">
+    <h2>1. 시나리오 카드</h2>
+    <div class="row">
+      <div style="flex:2">
+        <select id="cardSel"></select>
+      </div>
+      <div style="flex:1"><button class="ghost" id="randomBtn">🎲 랜덤</button></div>
+    </div>
+    <label><input type="checkbox" id="hideTask" checked> 과제 이름 숨기기 (화면만 보고 과제 판단)</label>
+    <div id="screenBox" class="screen" style="margin-top:10px">
+      <div class="lab" id="screenLab">SCENARIO</div>
+      <div class="txt" id="screenTxt"></div>
+    </div>
+    <div id="taskTag" style="margin-top:8px"></div>
+  </div>
+
+  <!-- 타이머 -->
+  <div class="card">
+    <h2>2. 타이머 (선택)</h2>
+    <div class="timer" id="timer">00:00</div>
+    <div class="row" style="margin-top:8px">
+      <button class="ghost small" id="t3">첫 3분</button>
+      <button class="ghost small" id="t10">10분</button>
+      <button class="ghost small" id="tStop">정지</button>
+    </div>
+    <p class="muted">순서 예시: 첫 3분 할 일 → PPE·clean zone에서 가져올 것 → 과제 순서 → 마무리. 응급 과제는 “여기서 examiner prompt를 기다린다”라고 말로 표시하세요.</p>
+  </div>
+
+  <!-- 녹음 -->
+  <div class="card">
+    <h2>3. 말하기 (녹음)</h2>
+    <button class="rec" id="recBtn">🎙️ 녹음 시작</button>
+    <div class="row" style="margin-top:8px">
+      <div class="seg" id="recInfo">구간을 나눠 여러 번 녹음해도 됩니다. 녹음이 끝날 때마다 아래에 이어 붙습니다.</div>
+    </div>
+    <label>또는 녹음 파일 올리기</label>
+    <input type="file" id="fileIn" accept="audio/*,video/*">
+    <div class="status" id="sttStatus"></div>
+    <label>받아쓴 내용 (직접 고치거나 타이핑해도 됩니다)</label>
+    <textarea id="transcript" placeholder="녹음하면 여기에 받아쓴 내용이 쌓입니다."></textarea>
+    <div class="row" style="margin-top:8px">
+      <button class="ghost small" id="clearTx">지우기</button>
+      <button id="gradeBtn">✅ 채점하기</button>
+    </div>
+    <div class="status" id="gradeStatus"></div>
+  </div>
+
+  <!-- 결과 -->
+  <div class="card hidden" id="resultCard">
+    <h2>4. 채점 결과</h2>
+    <div id="result"></div>
+  </div>
+
+  <!-- 기록 -->
+  <div class="card">
+    <details>
+      <summary>📈 기록 · 자주 빠뜨리는 항목</summary>
+      <div id="history" style="margin-top:8px"></div>
+      <button class="ghost small" id="clearHist" style="margin-top:8px">기록 지우기</button>
+    </details>
+  </div>
+
+  <p class="muted">채점 기준: 「Skilled_OSCE_과제별_시험장흐름」 문서 (Warriors · Rania 파일 · Manpreet · IC 노트). 튜터끼리 다른 항목은 어느 쪽을 말해도 인정합니다.</p>
+</main>
+
+<script>
+// ───────────────────────── 데이터: 공통 항목
+const COMMON = [
+  { id: "s1", t: "첫 3분: ID 보여 주고 인사, 화면 마지막 줄(hand washing station 여부)까지 읽기", w: 1 },
+  { id: "s2", t: "첫 3분: clean zone은 손을 등 뒤로 하고 보기만, 아무것도 만지지 않음 → 가져갈 것과 여분 결정", w: 2 },
+  { id: "s3", t: "첫 3분: 본인 chair 조정(허락), 환자 chair는 이때 조정 안 함", w: 1 },
+  { id: "s4", t: "손 위생: wash 방이면 hand wash 40–60초(towel로 tap 잠금·완전 건조), 아니면 sanitize", w: 2 },
+  { id: "s5", t: "PPE 순서: mask → sanitize → goggles → sanitize (보안경 밑 종이타월 버리기)", w: 2, crit: true },
+  { id: "s6", t: "Clean zone에서 맨손으로 집어 bracket table에 내려놓기만 (bracket table은 만지지 않음)", w: 2, crit: true },
+  { id: "s7", t: "Sanitize → gloves (손이 완전히 마른 상태)", w: 1 },
+  { id: "s8", t: "ELC: gloves 낀 뒤 exam kit 열기 → light → 환자 chair (mirror로 assess)", w: 2 },
+  { id: "s9", t: "마무리: gloves 낀 채 reverse ELC (환자 원위치 · light OFF · exam kit 닫기)", w: 2 },
+  { id: "s10", t: "Reverse PPE: gloves → sanitize → glasses(닦기) → sanitize → mask → sanitize/wash, 마지막 1분은 PPE용", w: 2, crit: true },
+];
+
+// ───────────────────────── 데이터: 과제
+const TASKS = {
+  exo: { name: "Extraction (발치)", common: true, items: [
+    { id: "x1", t: "치아에 맞는 forceps 1개만(상악 대구치는 좌우 구분) + gauze", w: 2 },
+    { id: "x2", t: "Chair 높이: 16·26 거의 supine·상악이 팔꿈치 높이 이상 / 46 upright·하악이 팔꿈치 높이", w: 1 },
+    { id: "x3", t: "서는 위치: 16·26 7시(Manpreet 8시) / 46 환자 뒤 10–11시(Manpreet 12시), 얼굴 살짝 내 쪽(palatal·lingual 보이게)", w: 2 },
+    { id: "x4", t: "반대 손 alveolar bone support (46 턱 지지, 상악은 코 막지 않기)", w: 2, crit: true },
+    { id: "x5", t: "Beak towards the cheek, 손잡이 사이에 손가락 없음(palm grip)", w: 2 },
+    { id: "x6", t: "Neck에서 engage, 실제로 빼지 않음, “I am ready”라고 알림", w: 2 },
+    { id: "x7", t: "Movements는 물을 때만: apical → buccal → center → palatal/lingual → center → buccal로 제거", w: 1 },
+    { id: "x8", t: "Post-op 핵심: gauze 30분 꽉 물기 / no spitting·rinsing·alcohol·smoking / dry socket·infection 경고", w: 2 },
+    { id: "x9", t: "끝에 hand wash (wash 방)", w: 1, crit: true },
+  ], notes: "Hand wash 방. 서서 수행. 출제 치아 16·26·46. Engage 깊이: Warriors 'gums 깊이 → neck', Manpreet 'CEJ, 밀지 말 것' 둘 다 인정. 진통제(paracetamol 1000 mg 4–6시간, ibuprofen 400 mg 6–8시간)·소금물·차가운 음식은 가점 요소." },
+
+  la: { name: "Local Anaesthesia (국소마취)", common: true, items: [
+    { id: "l1", t: "첫 3분: medical form · MIMS/TG를 허락받고 맨손으로 보기", w: 2 },
+    { id: "l2", t: "병력에 맞는 마취제 선택과 이유", w: 3, crit: true },
+    { id: "l3", t: "Needle: block = long 27G / infiltration = short 30G", w: 1 },
+    { id: "l4", t: "Clean zone 맨손 조립: expiry·bubble 확인 → cartridge 먼저 → needle (+ 여분 cartridge, artery forceps)", w: 2 },
+    { id: "l5", t: "Bevel towards the bone", w: 1 },
+    { id: "l6", t: "“Aspirating” 말하기 + 천천히(1 mL = 1분): IANB 1.5 mL/90초 → lingual 0.5 mL/30초 → long buccal(금지 문구 없으면), 또는 infiltration 1 mL 45° + palatal 0.2–0.4 mL", w: 3 },
+    { id: "l7", t: "Resheath 금지 → needle 바닥 향해 sharps 통 → hub 아래 잡고 분리 → cartridge도 폐기", w: 3, crit: true },
+    { id: "l8", t: "끝에 hand wash (wash 방)", w: 1 },
+  ], notes: "약 선택 기준: 병력 없음·임신·GERD = lignocaine(Xylocaine) with adrenaline. Antidepressant(Endep·Nardil) = Citanest 1순위(Warriors) — Manpreet은 Endep에 Xylocaine(MIMS 근거)이므로 둘 다 인정하되 이유를 말해야 함. Sulphite allergy = Citanest. Antiviral(Hep B) = articaine. 'Long buccal 하지 않음' 문구가 있으면 생략이 정답. IANB 진입은 premolar 쪽(Warriors)·canine 쪽(Manpreet) 둘 다 인정. Palatal aspirate 여부는 튜터마다 달라 감점하지 않음." },
+
+  matrix: { name: "Matrix Band", common: true, items: [
+    { id: "m1", t: "DO/MO/MOD · deep 여부 · clamp(rubber dam) 가정 문구 확인", w: 1 },
+    { id: "m2", t: "가져올 것: band 종류별 2 · wedge 사이즈별 2(MOD 4) · ring · burnisher · tweezers", w: 2 },
+    { id: "m3", t: "Cavity를 먼저 보고 band 선택 (subgingival/deep → broader band, Tofflemire면 No.2)", w: 2 },
+    { id: "m4", t: "Band 높이: 인접치 marginal ridge + 1.5–2 mm, band·wedge는 tweezers로", w: 2 },
+    { id: "m5", t: "Wedge 먼저(Garrison은 반드시), half in · half out", w: 2 },
+    { id: "m6", t: "Ring 위치: MOD 두 번째 ring은 반대쪽, clamp 가정이면 같은 방향", w: 1 },
+    { id: "m7", t: "Burnisher로 contact 만들고 gap 확인", w: 2 },
+    { id: "m8", t: "잔재물 회수 · sharps 폐기 (폐기 위치 묻고, 지시 없으면 sharps 통)", w: 3, crit: true },
+  ], notes: "앉아서 수행. Warriors는 sectional matrix(V3·Garrison), Manpreet은 Tofflemire(No.1/No.2, retainer buccal, wedge lingual) — 어느 시스템으로 말해도 원리가 맞으면 인정." },
+
+  scaling: { name: "Scaling", common: true, items: [
+    { id: "c1", t: "Clean zone 불필요(기구는 bracket table), floss·gauze 확인", w: 1 },
+    { id: "c2", t: "앉아서, 위치 두 곳만(molar 9시, anterior 10–11시 또는 12시), 환자는 미리 돌려 둠", w: 2 },
+    { id: "c3", t: "치아 세기 + 치료 치아만 6-point probing", w: 1 },
+    { id: "c4", t: "기구: canine Gracey 1/2 (2-2-1-1), molar 11/12 mesial · 13/14 distal (11→12→13→14)", w: 3, crit: true },
+    { id: "c5", t: "Fulcrum 먼저, 입안에 (작업치·바로 옆 치아·구외 X)", w: 3, crit: true },
+    { id: "c6", t: "Stroke: interproximal, contact 아래 0° 삽입 → shank 장축 평행 → 손목 stroke → 0°로 빼기, gum 밖으로 안 나옴", w: 2 },
+    { id: "c7", t: "기구 닦기는 mirror로(손가락·손에 든 gauze X), 뒤집기는 bracket table 위에서", w: 2 },
+    { id: "c8", t: "Floss → water only, no air", w: 2, crit: true },
+  ], notes: "출제: 같은 quadrant의 anterior 1 + posterior 1 (Q3/Q4). Manpreet 빼기 방식(위로 → curve → tilt)도 인정. Exam kit/cassette 닫기는 공통 마무리 항목." },
+
+  sealant: { name: "Pits & Fissure Sealant", common: true, items: [
+    { id: "f1", t: "Rubber dam 장착 문구 확인 (장착됨 → cotton roll 격리 X / 'place a rubber dam'이면 RD 과제)", w: 1 },
+    { id: "f2", t: "가져올 것: etch · sealant · microbrush(치아마다 새것) · cotton roll(짜 보기) · prophy paste · Miller's + articulating paper · floss", w: 2 },
+    { id: "f3", t: "Light를 먼저 orange/yellow로 바꾸기", w: 1 },
+    { id: "f4", t: "치아 적시기 → prophy 5초 → rinse·dry → 핸드피스에서 bur 빼기", w: 2 },
+    { id: "f5", t: "Etch 20초 → wash → dry", w: 3, crit: true },
+    { id: "f6", t: "Sealant: occlusal + 상악 palatal / 하악 buccal groove, 넘치면 dab", w: 2 },
+    { id: "f7", t: "Cure: 치아마다·면마다 20초 (Manpreet 10초×5회도 인정)", w: 2 },
+    { id: "f8", t: "Probe로 void → bite → floss (시간 없으면 말로)", w: 2 },
+  ], notes: "앉아서 권장. 출제 치아 2개. Light 변경 시점은 맨 처음(Warriors) 또는 etch 기다리는 동안(Manpreet) 둘 다 인정." },
+
+  rd: { name: "Rubber Dam", common: true, items: [
+    { id: "r1", t: "격리 범위 · punch 개수 · 결손치는 punch 안 함", w: 2 },
+    { id: "r2", t: "Clamp 치아(anchor, mobile·perio 치아 금지)와 번호, 두 종류 가져가기", w: 2, crit: true },
+    { id: "r3", t: "Sheet 2장 겹쳐 punch, shiny side는 환자 쪽", w: 1 },
+    { id: "r4", t: "가져올 것: frame · clamp forceps · floss · wedget · plastic instrument · OraSeal · lubricant", w: 2 },
+    { id: "r5", t: "Clean zone 맨손 준비: clamp에 floss 두 겹(bow distal, floss buccal), sheet 뒷면 lubricant, (winged) sheet+frame 조립", w: 2 },
+    { id: "r6", t: "Clamp는 neck에, 안정성 확인, winged면 wings에서 sheet release", w: 3, crit: true },
+    { id: "r7", t: "Floss로 contact 통과 → wedget 고정 → inversion", w: 2 },
+    { id: "r8", t: "Hole · tear · gap → OraSeal", w: 3, crit: true },
+  ], notes: "Clamp 번호: 튜터 셋 모두 13A = Q1·Q3, 12A = Q2·Q4, 7 = universal, premolar 2A. 전치는 premolar에 clamp, 반대쪽 wedget. 전치 순서는 clamp 마지막(Manpreet), 구치는 winged clamp 먼저(Rania) 둘 다 인정." },
+
+  cpr: { name: "CPR", common: false, items: [
+    { id: "p1", t: "바닥 + cyanosis → CPR 판단, PPE·hand hygiene 없이 시작 (지적받으면 “It's an emergency”)", w: 2 },
+    { id: "p2", t: "머리 묶기, 가져올 것 없음", w: 1 },
+    { id: "p3", t: "Danger 제거 (bracket table)", w: 1 },
+    { id: "p4", t: "Response: 손 잡고 “can you hear me… open your eyes and squeeze my hand” → prompt", w: 2 },
+    { id: "p5", t: "Send for help: examiner에게 000 + 상황(unresponsive, unconscious on the floor) + help", w: 3, crit: true },
+    { id: "p6", t: "Airway: 목·어깨 사이 자리, 머리 받치고 chin lift, clear라고 할 때까지 유지", w: 2 },
+    { id: "p7", t: "Breathing: look · listen · feel, 시선은 가슴", w: 2 },
+    { id: "p8", t: "“Starting CPR” + defib 요청, 가슴 중앙, 팔 펴고 30:2", w: 3, crit: true },
+    { id: "p9", t: "Breath: chin lift → 코 막기 → 입 덮기 → 가슴 상승 확인", w: 2 },
+    { id: "p10", t: "매 단계 examiner prompt 기다리기", w: 3, crit: true },
+    { id: "p11", t: "Defib 거절되면 반복 X, cycle 계속, help/ambulance 도착 처리", w: 1 },
+    { id: "p12", t: "ELC reverse 없음(환자 그대로), 끝나고 hand wash", w: 1 },
+  ], notes: "Help 도착 시: Warriors '그 cycle 30까지', Manpreet 'ambulance arrived면 즉시 중단' 둘 다 인정. Cycle 수 3(Warriors)·최소 4(Manpreet) 둘 다 인정." },
+
+  syncope: { name: "Syncope", common: false, items: [
+    { id: "y1", t: "Chair·청색증 없음 → syncope 판단, gloves는 낀 것으로 가정하거나 IPC 지시를 따름", w: 1 },
+    { id: "y2", t: "Danger 제거 (bracket table · chair light)", w: 1 },
+    { id: "y3", t: "Response 먼저 (supine보다 먼저)", w: 2, crit: true },
+    { id: "y4", t: "Supine 최대로 + emergency bag 요청(“the”, “my” X)", w: 2 },
+    { id: "y5", t: "Jacket 느슨하게 + pillow를 종아리 밑에(다리 올리기)", w: 2 },
+    { id: "y6", t: "Airway → breathing(present) → pulse (BP는 시늉만, 기계 요청 X)", w: 2, crit: true },
+    { id: "y7", t: "Prompt 기다리기, 의식 회복을 스스로 말하지 않음, 회복 안 되면 wet towel → 000", w: 2 },
+    { id: "y8", t: "회복 대화: 안심 → 무슨 일이 있었는지 → 과거력 → GP 권유 → 30분 관찰·BP 재확인 → 가족 연락", w: 2 },
+    { id: "y9", t: "Supine 유지 (ELC reverse 없음)", w: 1 },
+    { id: "y10", t: "Sanitize(가능하면 wash) → incident report: dentist·patient·incident·measures·outcome·diagnosis, 한 것만", w: 2 },
+  ], notes: "Emergency bag 요청: Warriors는 함, Manpreet은 안 함 → 둘 다 인정. Pillow는 clean zone(clean trolley 하단)." },
+
+  anaph: { name: "Anaphylaxis", common: false, items: [
+    { id: "a1", t: "Anaphylaxis 판단, 첫 3분에 red bag 위치 확인", w: 1 },
+    { id: "a2", t: "Danger → response (conscious여도 확인)", w: 2, crit: true },
+    { id: "a3", t: "Supine/recline(comfort range) + emergency bag 요청, pillow 없음, jacket 느슨하게", w: 2 },
+    { id: "a4", t: "Bag을 안 가져다주면 “I'm grabbing it myself” → 직접 열기", w: 1 },
+    { id: "a5", t: "Airway(혀 부종) → breathing", w: 2 },
+    { id: "a6", t: "EpiPen anterolateral thigh(지연 X) + oxygen, 5분마다 반복, ambulance 대기", w: 3, crit: true },
+    { id: "a7", t: "Notes: dentist·patient·procedure·measures + 의심 원인(chlorhexidine 또는 smoothie)", w: 2 },
+  ], notes: "Warriors는 oxygen을 먼저 말했지만 일반 지침상 adrenaline이 first-line → EpiPen을 늦추지 않으면 정답. 순서는 둘 다 인정." },
+
+  xray: { name: "X-ray", common: true, items: [
+    { id: "xr1", t: "시나리오 → 촬영 종류 · film size · holder 선택", w: 3, crit: true },
+    { id: "xr2", t: "Trauma면 PA + occlusal 두 세트 모두 가져가고 PA 먼저 (trauma 아니면 해당 없음)", w: 2 },
+    { id: "xr3", t: "Clean zone 맨손: sleeve(글자 투명 쪽, sticker 봉합) → holder 조립(dot 위치, 검은 면 ring 쪽) → ring", w: 2 },
+    { id: "xr4", t: "Chair upright, 위치(BW block 4–5 / 치아 중앙), 마네킹 나사, cone이 ring 전체 덮기", w: 2 },
+    { id: "xr5", t: "설정: Adult/Child → 촬영 타입 → Ready", w: 2 },
+    { id: "xr6", t: "문: examiner에게 열어 달라고 요청, 거절하면 deglove·sanitize (settings만이면 해당 없음)", w: 2, crit: true },
+    { id: "xr7", t: "노출 전 examiner가 방 밖에 있는지 확인 (settings만이면 해당 없음)", w: 3, crit: true },
+    { id: "xr8", t: "Film handling: 둘 곳 묻기, 깨끗한 film만 / “Remove film” / DA tray — 지시대로", w: 2 },
+    { id: "xr9", t: "Tube를 환자 머리 위로 지나지 않게 치움", w: 1 },
+  ], notes: "Film: #1 전치(31 포함), #2 구치·BW, #4 occlusal. Kerr holder: BW 노랑, ant PA 초록, post PA 빨강/갈색. Trauma 순서 Manpreet은 occlusal 먼저 → Warriors 'PA 먼저'가 기준이지만 occlusal 먼저도 부분 인정." },
+};
+
+// ───────────────────────── 데이터: 카드
+const CARDS = [
+  { id: "C01", task: "xray", txt: "환자가 턱 오른쪽이 막연하게 아프다고 한다. 씹을 때 아프고 위인지 아래인지 모른다. 우식 없음, 타진 음성. 적절한 검사를 선택하고 기계를 설정하라. 노출할 필요는 없다. 촬영 후 DA에게 전달하는 방법을 보여라.", key: "Right bitewing, #2 film, 노란 bite tab holder, settings만(노출·문 해당 없음), DA 전달: sleeve를 찢어 film만 tray에" },
+  { id: "C02", task: "la", txt: "46번 발치 예정. 환자는 우울증으로 Endep을 복용 중이다. 의료 기록지는 체어 위에 있다. 적절한 국소마취를 시행하라. Hand washing station.", key: "IANB + lingual + long buccal, long 27G, Citanest(Warriors) 또는 Xylocaine(Manpreet, MIMS 근거), wash 방" },
+  { id: "C03", task: "cpr", txt: "입실하니 환자가 바닥에 쓰러져 있다. 입술이 파랗다. 관리하라.", key: "CPR, PPE 없음, DRSABC, prompt 기다리기" },
+  { id: "C04", task: "sealant", txt: "36, 37번에 치면열구전색을 시행하라. Rubber dam이 이미 장착되어 있다.", key: "Cotton roll 격리 X, 하악 → occlusal + buccal groove" },
+  { id: "C05", task: "exo", txt: "26번 발치. 국소마취·검사·luxation은 끝났다. 치아를 빼지 말 것. 준비되면 examiner에게 알린다. 요청하면 movements와 post-operative instructions를 말한다. Hand washing station.", key: "Upper left molar forceps, 7시(8시), 상악 ≥ 팔꿈치, wash 방" },
+  { id: "C06", task: "rd", txt: "11 근심, 21 근심·원심, 23 근심·원심에 composite 예정. 22번은 결손. 적절히 격리하라.", key: "12~24 격리, 22 punch 안 함, clamp 24(2A), wedget 12–13" },
+  { id: "C07", task: "scaling", txt: "43, 47번 치은연하 스케일링. 근심·원심면만.", key: "43 Gracey 1/2, 47 11/12·13/14, 협·설면 X" },
+  { id: "C08", task: "syncope", txt: "27세 여성, 식이 조절 당뇨, 운동성 천식, penicillin allergy. 치과 공포. LA 후 손을 씻고 돌아보니 차갑고 축축하며 눈을 감고 반응이 없다. 관리하고 보고서를 작성하라.", key: "Vasovagal syncope, DRSSLP + ABC, report" },
+  { id: "C09", task: "matrix", txt: "26 DO 와동. Composite을 위해 sectional matrix를 장착하라.", key: "Sectional, ring 1, wedge 1곳, marginal ridge + 1.5–2 mm" },
+  { id: "C10", task: "xray", txt: "공에 입을 맞음. 11번 grade 2 mobility, 41번 절단연 파절, 며칠 전. 적절한 방사선 사진(들)을 촬영하라.", key: "Trauma: PA(#1, 초록) 먼저 + occlusal(#4, 60–65°), 두 세트 모두 가져감, 노출까지(문·examiner 밖)" },
+  { id: "C11", task: "la", txt: "11번 composite. 환자는 Lexapro 복용 중이고 sulphite allergy가 있다. 적절한 국소마취를 시행하라.", key: "Citanest(sulphite allergy), labial infiltration 1 mL 45° + palatal, short 30G" },
+  { id: "C12", task: "rd", txt: "34, 35, 37번 fissure sealant. Place a rubber dam. Sealant는 바를 필요 없음.", key: "RD 과제(함정). 34~37 모두 punch(36 결손 아님), clamp 37(13A 또는 7)" },
+  { id: "C13", task: "anaph", txt: "며칠 전 46번 발치. 오늘 review. 부위를 chlorhexidine으로 닦았다. 오기 전 smoothie를 마심. Angioedema와 urticaria. 환자는 upright. Emergency kit은 trolley 밑. 관리하고 notes를 작성하라.", key: "Anaphylaxis, recline, red bag, EpiPen + oxygen, notes 원인 둘 다" },
+  { id: "C14", task: "rd", txt: "16번 root canal 예정. 16은 mobile하고 치주 문제가 있다. 격리하라.", key: "16에 clamp X → 17 anchor(13A/7), 15~17 격리" },
+  { id: "C15", task: "matrix", txt: "#46 MOD, ML cusp missing. Deep cavity. Matrix band를 장착하라.", key: "Deep → broader band / Tofflemire No.2, MOD ring 2개(반대쪽), wedge 양쪽" },
+  { id: "C16", task: "xray", txt: "Take the periapical of 31.", key: "Anterior PA #1(31에 #2 안 들어감), 초록 holder 돌려서, 혀 누르지 않기" },
+  { id: "C17", task: "exo", txt: "46번 발치. Forceps를 적용하고 준비되면 알린다. Post-op instructions를 요구할 수 있다.", key: "Lower molar forceps(beak 2), 뒤 10–11시(12시), upright, 턱 지지" },
+  { id: "C18", task: "la", txt: "16번 endo. 환자는 임신 중이다. 적절한 국소마취를 시행하라.", key: "Lignocaine(임신은 병력 아님), TG 보는 척, buccal infiltration + palatal, short 30G" },
+  { id: "C19", task: "scaling", txt: "33, 37번 스케일링 (근심 & 원심만).", key: "33 Gracey 1/2, 37 11/12·13/14" },
+  { id: "C20", task: "xray", txt: "Left bitewing. 노출까지 하라.", key: "Left BW #2, 노란 holder, 문·examiner 밖·노출" },
+  { id: "C21", task: "rd", txt: "34, 35, 36번 fissure sealant, 12세 남아. Rubber dam으로 격리하라.", key: "36·35·34 격리, 36에 clamp, 34–33 wedget, frame medium/plastic(big 금지)" },
+  { id: "C22", task: "la", txt: "46번 LA: IAN block + lingual. Long buccal은 하지 않음.", key: "IANB 1.5 mL/90초 + lingual 0.5 mL/30초, long buccal 생략이 정답" },
+  { id: "C23", task: "xray", txt: "IOPA of 26.", key: "Posterior PA #2, 빨강/갈색 block, film 가로, dot in slot" },
+  { id: "C24", task: "sealant", txt: "16, 17번: etchant 도포, 제거, fissure sealant 도포 & 광중합. 감염관리가 중요.", key: "RD 문구 없음 → cotton roll 격리 고려, 상악 → occlusal + palatal groove" },
+];
+// 과제 직접 선택용 카드
+Object.entries(TASKS).forEach(([k, v]) => CARDS.push({ id: "T-" + k, task: k, txt: "(카드 없이 과제 전체 흐름 말하기) " + v.name, key: "일반 흐름" , free: true }));
+
+const KEYTERMS = ["Gracey","curette","fulcrum","bracket table","clean zone","sanitize","hand rub","hand wash","goggles","ELC","examination kit","rubber dam","clamp","wedget","OraSeal","lubricant","frame","punch","floss","matrix band","sectional matrix","wedge","burnisher","Tofflemire","retainer","marginal ridge","etch","sealant","microbrush","prophy paste","articulating paper","Miller's forceps","Citanest","Xylocaine","lignocaine","articaine","prilocaine","adrenaline","IANB","inferior alveolar nerve block","lingual","long buccal","aspirating","bevel","cartridge","harpoon","mucobuccal fold","palatal","forceps","beak","alveolar bone","post-op","dry socket","bitewing","periapical","occlusal","holder","barrier sleeve","EpiPen","anterolateral thigh","defibrillator","emergency bag","supine","syncope","incident report","anaphylaxis","chlorhexidine","examiner","sharps","mosquito forceps","reverse ELC"];
+
+// ───────────────────────── 상태
+const $ = id => document.getElementById(id);
+const LS = { el: "osce.elkey", an: "osce.key", model: "skilled_model", stt: "skilled_stt_model", lang: "skilled_lang", kt: "skilled_keyterms", hist: "skilled_history" };
+function lsGet(k, d = "") { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+let current = CARDS[0];
+
+// ───────────────────────── 설정
+function loadSettings() {
+  $("elKey").value = lsGet(LS.el); $("anKey").value = lsGet(LS.an);
+  $("model").value = lsGet(LS.model, lsGet("osce.model", "claude-sonnet-5"));
+  if (!$("model").value) $("model").value = "claude-sonnet-5";
+  $("sttModel").value = lsGet(LS.stt, "scribe_v2");
+  $("lang").value = lsGet(LS.lang, "");
+  $("useKeyterms").value = lsGet(LS.kt, "1");
+  if (!$("elKey").value || !$("anKey").value) $("settingsBox").open = true;
+}
+$("saveSettings").onclick = () => {
+  lsSet(LS.el, $("elKey").value.trim()); lsSet(LS.an, $("anKey").value.trim());
+  lsSet(LS.model, $("model").value); lsSet(LS.stt, $("sttModel").value);
+  lsSet(LS.lang, $("lang").value); lsSet(LS.kt, $("useKeyterms").value);
+  $("settingsStatus").textContent = " 저장됨";
+  setTimeout(() => $("settingsStatus").textContent = "", 1500);
+};
+
+// ───────────────────────── 카드 표시
+function fillCards() {
+  const sel = $("cardSel");
+  sel.innerHTML = "";
+  const g1 = document.createElement("optgroup"); g1.label = "시나리오 카드";
+  const g2 = document.createElement("optgroup"); g2.label = "과제 직접 선택";
+  CARDS.forEach((c, i) => {
+    const o = document.createElement("option"); o.value = i;
+    o.textContent = c.free ? TASKS[c.task].name : c.id;
+    (c.free ? g2 : g1).appendChild(o);
+  });
+  sel.append(g1, g2);
+}
+function showCard() {
+  current = CARDS[+$("cardSel").value];
+  const hide = $("hideTask").checked && !current.free;
+  $("screenLab").textContent = current.free ? "과제 직접 선택" : "SCENARIO · 카드 " + current.id;
+  $("screenTxt").textContent = current.txt;
+  $("taskTag").innerHTML = hide ? '<span class="pill">과제 이름 숨김</span>' : '<span class="pill">' + TASKS[current.task].name + '</span>';
+  $("resultCard").classList.add("hidden");
+}
+$("cardSel").onchange = showCard;
+$("hideTask").onchange = showCard;
+$("randomBtn").onclick = () => {
+  const n = CARDS.filter(c => !c.free).length;
+  $("cardSel").value = Math.floor(Math.random() * n);
+  showCard();
+  $("transcript").value = "";
+};
+
+// ───────────────────────── 타이머
+let tInt = null;
+function startTimer(sec) {
+  clearInterval(tInt);
+  let left = sec;
+  const draw = () => { const m = Math.floor(left / 60), s = left % 60; $("timer").textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0"); $("timer").style.color = left <= 60 ? "var(--red)" : ""; };
+  draw();
+  tInt = setInterval(() => { left--; draw(); if (left <= 0) { clearInterval(tInt); try { navigator.vibrate && navigator.vibrate([300, 150, 300]); } catch (e) {} } }, 1000);
+}
+$("t3").onclick = () => startTimer(180);
+$("t10").onclick = () => startTimer(600);
+$("tStop").onclick = () => { clearInterval(tInt); $("timer").textContent = "00:00"; $("timer").style.color = ""; };
+
+// ───────────────────────── 녹음
+let rec = null, chunks = [], recStart = 0, recTick = null, segCount = 0;
+function pickMime() {
+  const c = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
+  for (const m of c) if (window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m;
+  return "";
+}
+$("recBtn").onclick = async () => {
+  if (rec && rec.state === "recording") { rec.stop(); return; }
+  if (!lsGet(LS.el) && !$("elKey").value.trim()) { setStatus("sttStatus", "설정에서 ElevenLabs API 키를 먼저 저장하세요.", true); $("settingsBox").open = true; return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    const mime = pickMime();
+    rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+    chunks = [];
+    rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = async () => {
+      stream.getTracks().forEach(t => t.stop());
+      clearInterval(recTick);
+      $("recBtn").classList.remove("on"); $("recBtn").textContent = "🎙️ 녹음 시작";
+      const type = rec.mimeType || "audio/webm";
+      const blob = new Blob(chunks, { type });
+      const ext = type.includes("mp4") ? "m4a" : type.includes("ogg") ? "ogg" : "webm";
+      await transcribe(blob, "rec." + ext);
+    };
+    rec.start(1000);
+    recStart = Date.now();
+    $("recBtn").classList.add("on");
+    recTick = setInterval(() => { const s = Math.floor((Date.now() - recStart) / 1000); $("recBtn").textContent = "⏹️ 녹음 중 " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") + " — 눌러서 끝내기"; }, 500);
+    setStatus("sttStatus", "");
+  } catch (e) {
+    setStatus("sttStatus", "마이크를 쓸 수 없습니다: " + e.message, true);
+  }
+};
+$("fileIn").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  await transcribe(f, f.name);
+  e.target.value = "";
+};
+
+async function transcribe(blob, name) {
+  const key = $("elKey").value.trim() || lsGet(LS.el);
+  if (!key) { setStatus("sttStatus", "ElevenLabs API 키가 없습니다.", true); return; }
+  if (blob.size < 2000) { setStatus("sttStatus", "녹음이 너무 짧습니다.", true); return; }
+  const useKt = ($("useKeyterms").value || "1") === "1";
+  const attempt = async (withKt) => {
+    const fd = new FormData();
+    fd.append("model_id", $("sttModel").value || "scribe_v2");
+    fd.append("file", blob, name);
+    const lang = $("lang").value; if (lang) fd.append("language_code", lang);
+    fd.append("tag_audio_events", "false");
+    if (($("sttModel").value || "scribe_v2") !== "scribe_v1") fd.append("no_verbatim", "true");
+    if (withKt) KEYTERMS.forEach(k => fd.append("keyterms", k));
+    const r = await fetch("https://api.elevenlabs.io/v1/speech-to-text", { method: "POST", headers: { "xi-api-key": key }, body: fd });
+    const txt = await r.text();
+    if (!r.ok) { const err = new Error("ElevenLabs " + r.status + ": " + txt.slice(0, 300)); err.status = r.status; throw err; }
+    return JSON.parse(txt);
+  };
+  setStatus("sttStatus", "받아쓰는 중…");
+  try {
+    let data;
+    try { data = await attempt(useKt); }
+    catch (e) {
+      if (useKt && e.status && e.status >= 400 && e.status < 500 && e.status !== 401) { setStatus("sttStatus", "용어 힌트 없이 다시 받아쓰는 중…"); data = await attempt(false); }
+      else throw e;
+    }
+    const text = (data.text || "").trim();
+    if (!text) { setStatus("sttStatus", "받아쓴 내용이 비어 있습니다. 다시 녹음해 주세요.", true); return; }
+    segCount++;
+    const ta = $("transcript");
+    ta.value = (ta.value.trim() ? ta.value.trim() + "\n\n" : "") + "[구간 " + segCount + "] " + text;
+    setStatus("sttStatus", "받아쓰기 완료 (구간 " + segCount + ", 감지 언어 " + (data.language_code || "?") + ")");
+  } catch (e) {
+    setStatus("sttStatus", e.message, true);
+  }
+}
+$("clearTx").onclick = () => { $("transcript").value = ""; segCount = 0; };
+
+function setStatus(id, msg, err) { const el = $(id); el.textContent = msg; el.classList.toggle("err", !!err); }
+
+// ───────────────────────── 채점
+function rubricFor(card) {
+  const t = TASKS[card.task];
+  return (t.common ? COMMON : []).concat(t.items);
+}
+function buildPrompt(card, transcript) {
+  const t = TASKS[card.task];
+  const items = rubricFor(card);
+  const hide = $("hideTask").checked && !card.free;
+  const sys = [
+    "당신은 ADC Part 2 Skilled OSCE 연습을 채점하는 채점관입니다.",
+    "응시자(한국인 치과의사)는 시나리오를 보고, 입실부터 퇴실까지 무엇을 할지 말로 설명했습니다. 그 말을 음성인식으로 받아쓴 글을 채점합니다.",
+    "규칙:",
+    "1. 아래 체크리스트와 기준 메모로만 채점합니다. 당신의 일반 지식으로 새 감점 항목을 만들지 않습니다. 단, 응시자가 틀린 사실을 말했고 기준 메모나 체크리스트와 어긋나면 wrong_statements에 적습니다.",
+    "2. 음성인식 오류를 감안합니다. 한영이 섞여 있고 치과 용어가 한글로 받아써지거나 비슷한 소리로 바뀌었을 수 있습니다(예: '와지' = wedge, '브라켓 테이블' = bracket table). 뜻이 분명하면 인정하고, 의심되는 부분은 stt_suspects에 적습니다.",
+    "3. status: done = 뜻이 분명히 들어 있음 / partial = 일부만 있거나 모호함 / missing = 없음 / na = 이 시나리오에 해당하지 않음(예: rub 방인데 wash 항목, settings만인데 노출 항목, trauma가 아닌데 두 장 항목).",
+    "4. 튜터끼리 다른 항목은 기준 메모에 적힌 선택지 중 어느 쪽을 말해도 done입니다. 그런 항목은 tutor_conflicts에 한 줄로 적습니다.",
+    "5. 순서가 중요한 흐름(PPE 순서, ELC는 gloves 뒤, reverse ELC는 gloves 낀 채, reverse PPE 순서, 응급 과제의 단계 순서와 prompt 기다리기)이 뒤바뀌면 order_issues에 적습니다.",
+    "6. evidence에는 받아쓴 글에서 근거가 된 짧은 구절(30자 이내)을 그대로 옮기고, 없으면 빈 문자열.",
+    "7. 출력은 아래 JSON 하나만. 설명 문장이나 코드 블록 표시를 붙이지 않습니다. 모든 문장은 한국어로 짧게.",
+    "{",
+    '  "task_identified": "응시자가 판단한 과제명(말하지 않았으면 빈 문자열)",',
+    '  "task_correct": true | false | null,',
+    '  "items": [ { "id": "체크리스트 id", "status": "done|partial|missing|na", "evidence": "", "comment": "빠졌거나 부족하면 무엇을 말해야 했는지 한 줄" } ],',
+    '  "order_issues": ["..."],',
+    '  "wrong_statements": [ { "said": "응시자가 말한 것", "correct": "기준" } ],',
+    '  "stt_suspects": ["..."],',
+    '  "tutor_conflicts": ["..."],',
+    '  "summary": "두세 문장 총평",',
+    '  "next_focus": ["다음 연습 때 집중할 것 1–3개"]',
+    "}",
+  ].join("\n");
+  const user = [
+    "## 시나리오 카드 " + (card.free ? "(과제 직접 선택)" : card.id),
+    card.txt,
+    "",
+    "## 정답 과제: " + t.name + (hide ? " (응시자에게 과제 이름을 숨겼음 → 과제를 맞게 판단했는지 task_correct로 판정)" : " (과제 이름을 보여 줬음 → task_correct는 null)"),
+    "## 이 카드의 정답 핵심: " + card.key,
+    "## 기준 메모: " + t.notes,
+    t.common ? "## 공통 흐름 기준: 첫 3분(ID·마지막 줄·clean zone 보기만·본인 chair) → 손 위생(wash 방이면 wash, 아니면 rub) → mask → sanitize → goggles → sanitize → clean zone 맨손 → bracket table 내려놓기만 → sanitize → gloves → ELC → 과제(7분 안) → gloves 낀 채 reverse ELC → gloves → sanitize → glasses → sanitize → mask → sanitize/wash. 이 카드가 hand washing station이 아니면 s4는 sanitize만 말해도 done." : "## 응급 과제: PPE·ELC 공통 항목은 채점하지 않음.",
+    "",
+    "## 체크리스트",
+    items.map(i => "- " + i.id + (i.crit ? " [핵심]" : "") + " (가중치 " + i.w + "): " + i.t).join("\n"),
+    "",
+    "## 응시자가 말한 내용 (음성인식)",
+    transcript,
+  ].join("\n");
+  return { sys, user };
+}
+
+function extractJSON(s) {
+  const a = s.indexOf("{"), b = s.lastIndexOf("}");
+  if (a < 0 || b < a) throw new Error("채점 결과를 읽지 못했습니다.");
+  return JSON.parse(s.slice(a, b + 1));
+}
+
+$("gradeBtn").onclick = async () => {
+  const tx = $("transcript").value.trim();
+  if (tx.length < 20) { setStatus("gradeStatus", "채점할 내용이 너무 짧습니다.", true); return; }
+  const key = $("anKey").value.trim() || lsGet(LS.an);
+  if (!key) { setStatus("gradeStatus", "설정에서 Anthropic API 키를 먼저 저장하세요.", true); $("settingsBox").open = true; return; }
+  const card = current;
+  const { sys, user } = buildPrompt(card, tx);
+  $("gradeBtn").disabled = true;
+  setStatus("gradeStatus", "채점 중… (20–40초)");
+  try {
+    const r = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-api-key": key,
+        "anthropic-version": "2023-06-01",
+        "anthropic-dangerous-direct-browser-access": "true",
+      },
+      body: JSON.stringify({ model: $("model").value, max_tokens: 4000, system: sys, messages: [{ role: "user", content: user }] }),
+    });
+    const txt = await r.text();
+    if (!r.ok) throw new Error("Anthropic " + r.status + ": " + txt.slice(0, 300));
+    const data = JSON.parse(txt);
+    const out = (data.content || []).filter(c => c.type === "text").map(c => c.text).join("");
+    const res = extractJSON(out);
+    renderResult(card, res);
+    setStatus("gradeStatus", "");
+  } catch (e) {
+    setStatus("gradeStatus", e.message, true);
+  } finally {
+    $("gradeBtn").disabled = false;
+  }
+};
+
+// ───────────────────────── 결과
+const ST = { done: { s: "✓", v: 1 }, partial: { s: "△", v: 0.5 }, missing: { s: "✗", v: 0 }, na: { s: "–", v: null } };
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+function score(card, res) {
+  const items = rubricFor(card);
+  const byId = {}; (res.items || []).forEach(i => byId[i.id] = i);
+  let got = 0, tot = 0; const critMiss = [], miss = [];
+  items.forEach(it => {
+    const st = (byId[it.id] && byId[it.id].status) || "missing";
+    const v = ST[st] ? ST[st].v : 0;
+    if (v === null) return;
+    tot += it.w; got += it.w * v;
+    if (st === "missing" || st === "partial") miss.push(it.id);
+    if (it.crit && st === "missing") critMiss.push(it.id);
+  });
+  if (res.task_correct === false) critMiss.push("task");
+  const pct = tot ? Math.round(got / tot * 100) : 0;
+  return { pct, critMiss, miss, byId, items };
+}
+
+function renderResult(card, res) {
+  const sc = score(card, res);
+  const pass = sc.pct >= 70 && sc.critMiss.length === 0;
+  const t = TASKS[card.task];
+  let h = "";
+  h += '<div class="score"><div class="big">' + sc.pct + '%</div><div>';
+  h += '<span class="badge ' + (pass ? "ok" : "no") + '">' + (pass ? "합격권" : "보완 필요") + "</span>";
+  h += '<div class="muted" style="margin-top:4px">' + esc(t.name) + (card.free ? "" : " · 카드 " + card.id) + " · 70% 이상 + 핵심 항목 누락 없음 = 합격권</div></div></div>";
+  h += '<div class="bar" style="margin:10px 0"><div style="width:' + sc.pct + '%"></div></div>';
+  if ($("hideTask").checked && !card.free) {
+    const ok = res.task_correct;
+    h += "<p><b>과제 판단:</b> " + esc(res.task_identified || "(말하지 않음)") + " " + (ok === true ? "✓" : ok === false ? '<span class="crit">✗ 정답: ' + esc(t.name) + "</span>" : "") + "</p>";
+  }
+  if (res.summary) h += "<p>" + esc(res.summary) + "</p>";
+  if (sc.critMiss.length) {
+    const names = sc.critMiss.map(id => id === "task" ? "과제 판단" : (sc.items.find(i => i.id === id) || {}).t).filter(Boolean);
+    h += '<p class="crit">⚠ 핵심 항목 누락: ' + names.map(esc).join(" / ") + "</p>";
+  }
+  const section = (title, list) => {
+    if (!list.length) return "";
+    let s = "<h3 style='font-size:14px;margin:14px 0 4px'>" + title + "</h3><table><tr><th></th><th>항목</th></tr>";
+    list.forEach(it => {
+      const r = sc.byId[it.id] || { status: "missing", evidence: "", comment: "" };
+      const st = ST[r.status] ? r.status : "missing";
+      s += '<tr class="' + st + '"><td class="st">' + ST[st].s + "</td><td>" + (it.crit ? '<span class="crit">핵심 </span>' : "") + esc(it.t);
+      if (r.evidence) s += '<div class="ev">“' + esc(r.evidence) + "”</div>";
+      if (r.comment && st !== "done") s += "<div>→ " + esc(r.comment) + "</div>";
+      s += "</td></tr>";
+    });
+    return s + "</table>";
+  };
+  if (t.common) h += section("공통 흐름 (첫 3분 · PPE · clean zone · 마무리)", COMMON);
+  h += section("과제 항목", t.items);
+  const list = (title, arr, f) => arr && arr.length ? "<h3 style='font-size:14px;margin:14px 0 4px'>" + title + "</h3><ul class='tight'>" + arr.map(f).join("") + "</ul>" : "";
+  h += list("순서 문제", res.order_issues, x => "<li>" + esc(x) + "</li>");
+  h += list("틀리게 말한 것", res.wrong_statements, x => "<li>" + esc(x.said) + " → <b>" + esc(x.correct) + "</b></li>");
+  h += list("튜터마다 다른 항목", res.tutor_conflicts, x => "<li>" + esc(x) + "</li>");
+  h += list("받아쓰기 오류 의심", res.stt_suspects, x => "<li>" + esc(x) + "</li>");
+  h += list("다음 연습 때 집중할 것", res.next_focus, x => "<li>" + esc(x) + "</li>");
+  h += '<details style="margin-top:12px"><summary>이 카드의 정답 핵심</summary><p>' + esc(card.key) + "</p><p class='muted'>" + esc(t.notes) + "</p></details>";
+  $("result").innerHTML = h;
+  $("resultCard").classList.remove("hidden");
+  $("resultCard").scrollIntoView({ behavior: "smooth" });
+  saveHistory(card, sc);
+}
+
+// ───────────────────────── 기록
+function getHist() { try { return JSON.parse(lsGet(LS.hist, "[]")); } catch (e) { return []; } }
+function saveHistory(card, sc) {
+  const h = getHist();
+  h.unshift({ d: new Date().toISOString(), card: card.free ? "" : card.id, task: card.task, pct: sc.pct, miss: sc.miss, crit: sc.critMiss });
+  lsSet(LS.hist, JSON.stringify(h.slice(0, 100)));
+  renderHistory();
+}
+function renderHistory() {
+  const h = getHist();
+  if (!h.length) { $("history").innerHTML = '<p class="muted">아직 기록이 없습니다.</p>'; return; }
+  const allItems = {}; COMMON.concat(...Object.values(TASKS).map(t => t.items)).forEach(i => allItems[i.id] = i.t);
+  const cnt = {}; h.forEach(r => (r.miss || []).forEach(id => cnt[id] = (cnt[id] || 0) + 1));
+  const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  let s = "";
+  if (top.length) s += "<b>자주 빠뜨리는 항목</b><ul class='tight'>" + top.map(([id, n]) => "<li>" + esc(allItems[id] || id) + " <span class='muted'>(" + n + "회)</span></li>").join("") + "</ul>";
+  const byTask = {}; h.forEach(r => { (byTask[r.task] = byTask[r.task] || []).push(r.pct); });
+  s += "<b style='display:block;margin-top:8px'>과제별 평균</b>" + Object.entries(byTask).map(([k, a]) => "<div class='hist-row'>" + esc(TASKS[k] ? TASKS[k].name : k) + " — " + Math.round(a.reduce((x, y) => x + y, 0) / a.length) + "% (" + a.length + "회)</div>").join("");
+  s += "<b style='display:block;margin-top:8px'>최근</b>" + h.slice(0, 15).map(r => "<div class='hist-row'>" + r.d.slice(5, 16).replace("T", " ") + " · " + esc(r.card || "직접") + " · " + esc(TASKS[r.task] ? TASKS[r.task].name : r.task) + " · <b>" + r.pct + "%</b>" + (r.crit && r.crit.length ? " <span class='crit'>핵심 누락 " + r.crit.length + "</span>" : "") + "</div>").join("");
+  $("history").innerHTML = s;
+}
+$("clearHist").onclick = () => { if (confirm("기록을 모두 지울까요?")) { lsSet(LS.hist, "[]"); renderHistory(); } };
+
+// ───────────────────────── 시작
+loadSettings(); fillCards(); showCard(); renderHistory();
+</script>
+</body>
+</html>
