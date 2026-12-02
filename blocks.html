@@ -117,6 +117,12 @@
   .row .st{font-size:11.5px;color:var(--ink-soft);margin-top:2px}
   .row .st .ok{color:var(--teal);font-weight:600}
   .row .cd.w{width:76px;font-size:12.5px}
+  .brow .bt{font:inherit;font-size:14px;line-height:1.4;text-align:left;padding:0;color:var(--ink);font-weight:600}
+  .brow .bt .arr{color:var(--ink-soft);font-weight:400}
+  .brow .bm{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .brow .bm button{flex:1;min-width:80px;padding:8px 4px;word-break:keep-all;border:1px solid var(--rule);border-radius:3px;background:var(--card);color:var(--teal);font-size:13px;font-weight:600;line-height:1.25}
+  .brow .bm button:active{background:var(--teal-soft, #E6F2F1)}
+  .blkpart > .ph{cursor:default}
   .row .cat{display:inline-block;font-size:11px;color:var(--ink-soft);border:1px solid var(--rule);border-radius:10px;padding:0 6px;margin-left:4px;font-weight:400}
   .subj{font-size:13px;font-weight:700;color:var(--ink-soft);margin:18px 0 6px;letter-spacing:.02em}
   .part.cur{border-color:var(--teal)}
@@ -507,7 +513,7 @@ function loadData(){
       SECS.push({
         key, code:key, label: (c.cat ? c.cat + " " : "") + (CIRC[i] || "#" + (i+1)),
         caseId:c.id, caseCode:c.code, caseCat:c.cat || "", caseShort: shortTitle(c), caseTitle: c.title || "",
-        subj:c._subj, idx:i, n:c.blocks.length, title:b.name, cat:catOf(b.name),
+        subj:c._subj, idx:i, n:c.blocks.length, title:bname(b.name), cat:catOf(bname(b.name).replace(/^★\s*/, "")),
         todo, sec:b.sec || 60, start:b.start || "", end:b.end || "", keyLines:b.key || [], mustsay:b.mustsay || [],
         script, checks, variants: cards[i] || [],
         persona: (c.patient && c.patient.persona) || "",
@@ -518,6 +524,8 @@ function loadData(){
   });
 }
 const byCode = k => SECS.find(s => s.code === k);
+/* 원본 문서의 블록 이름은 '① Opening'처럼 번호가 붙어 있다 — 번호는 따로 보여 주므로 뗀다 */
+function bname(n){ return String(n || "").replace(/^\s*[①-⑳]\s*/, "").trim() || String(n || ""); }
 function splitTitle(t){ return [String(t||""), ""]; }
 
 /* ── 음성 ── */
@@ -1283,6 +1291,19 @@ function blockRow(x, withCase){
     '<span class="tt">'+esc(x.title)+(withCase ? "" : '<span class="cat">'+esc(CAT_T[x.cat]||"")+'</span>') +
     '<div class="st">'+(withCase ? esc(x.partTitle)+" · " : "")+mmssT(x.sec)+' · '+secStat(x.code)+'</div></span></button>';
 }
+/* 케이스 메뉴의 블록 줄: 제목을 누르면 블록 메뉴, 아래 버튼 셋은 바로 시작 */
+const BLK_QUICK = [["whole","통으로 말하기"],["dialog","한 문장씩 말하기"],["listen","스크립트 듣기"]];
+function blockRowCase(x){
+  return '<div class="row brow"><span class="cd">'+esc(CIRC[x.idx] || x.idx+1)+'</span><span class="tt">' +
+    '<button class="bt" data-c="'+esc(x.code)+'">'+esc(x.title)+' <span class="arr">›</span></button>' +
+    '<div class="st">'+mmssT(x.sec)+' · '+secStat(x.code)+'</div>' +
+    '<div class="bm">'+BLK_QUICK.map(([m,t]) => '<button data-c="'+esc(x.code)+'" data-m="'+m+'">'+t+'</button>').join("")+'</div></span></div>';
+}
+function runBlockMode(code, m){
+  const s = byCode(code); if(!s) return;
+  FROM = "case"; R.sec = s; LS.set("blk.last", s.code);
+  runMode(m);
+}
 /* 케이스를 고른 뒤의 메뉴: 블록 연습 → 한글 롤플레이 → 3분 노트 → 영어 롤플레이 → 스크립트 듣기 */
 let SELCASE = null;
 function drawCaseMenu(c){
@@ -1292,19 +1313,15 @@ function drawCaseMenu(c){
   const cue = c.cueCard || {};
   $("pickLede").textContent = cue.setting || "";
   const rows = SECS.filter(x => x.caseId === c.id), done = rows.filter(x => isDone(x.code)).length;
-  const blkOpen = openPart.case === c.id;
   let h = '<button class="linkbtn" id="toCases" style="margin:-4px 0 8px">← 다른 케이스 고르기</button>' +
-    '<div class="part'+(blkOpen ? " open" : "")+'" data-p="'+esc(c.id)+'">' +
-    '<button class="ph"><span class="pt"><b>블록 연습</b> '+esc((CIRC[0] || "1") + "–" + (CIRC[rows.length-1] || rows.length))+'</span><span class="pc">'+done+' / '+rows.length+'</span><span class="arrow">›</span></button>' +
-    '<div class="list">' + rows.map(x => blockRow(x, false)).join("") + '</div></div>' +
+    '<div class="part open blkpart" data-p="'+esc(c.id)+'">' +
+    '<div class="ph"><span class="pt"><b>블록 연습</b> '+esc((CIRC[0] || "1") + "–" + (CIRC[rows.length-1] || rows.length))+'</span><span class="pc">'+done+' / '+rows.length+'</span></div>' +
+    '<div class="list">' + rows.map(blockRowCase).join("") + '</div></div>' +
     '<div class="part open"><div class="list" style="border-top:0">' + krRow(c.id) + n3Row(c) + fullRow(c.id) + allRow(c.id) + '</div></div>';
   $("parts").innerHTML = h;
   $("toCases").onclick = () => { SELCASE = null; drawPick("case"); window.scrollTo(0, 0); };
-  document.querySelector("#parts .part .ph").onclick = () => {
-    openPart.case = openPart.case === c.id ? null : c.id;
-    document.querySelector("#parts .part").classList.toggle("open", openPart.case === c.id);
-  };
-  document.querySelectorAll("#parts .row[data-c]").forEach(b => b.onclick = () => { FROM = "case"; openPart.case = c.id; openSec(b.dataset.c); });
+  document.querySelectorAll("#parts .brow .bt").forEach(b => b.onclick = () => { FROM = "case"; openSec(b.dataset.c); });
+  document.querySelectorAll("#parts .brow .bm button").forEach(b => b.onclick = () => runBlockMode(b.dataset.c, b.dataset.m));
   document.querySelectorAll("#parts .krrow").forEach(b => b.onclick = () => runKr(b.dataset.k, "case"));
   document.querySelectorAll("#parts .allrow").forEach(b => b.onclick = () => runAll(b.dataset.k, "case"));
   document.querySelectorAll("#parts .fullrow").forEach(b => b.onclick = () => runFull(b.dataset.k, "case"));
@@ -1368,8 +1385,8 @@ function drawPick(mode){
 /* ── 블록 메뉴 ── */
 const SEC_MODES = [
   { id:"whole",  t:"통으로 말하기 (타이머)", d:"블록 이름과 할 일만 보고 목표 시간 안에 말합니다. AI 환자와 대화하거나 혼자 말하기.", main:true },
-  { id:"dialog", t:"한국어 → 영어 대화", d:"환자 대사를 듣고, 내 차례엔 한국어만 보고 영어로 말합니다." },
-  { id:"listen", t:"듣기", d:"블록 대화 전체를 영어 + 한국어로 듣습니다." },
+  { id:"dialog", t:"한 문장씩 말하기 (한 → 영)", d:"환자 대사를 듣고, 내 차례엔 한국어만 보고 영어로 한 문장씩 말합니다." },
+  { id:"listen", t:"스크립트 듣기", d:"블록 대화 전체를 영어 + 한국어로 듣습니다." },
   { id:"shadow", t:"따라 읽기", d:"Dentist 대사를 한 줄씩 듣고 따라 읽습니다." },
   { id:"vars",   t:"must-say · curveball 카드", d:"이 블록의 카드만 한→영으로." },
   { id:"checks", t:"셀프 체크", d:"할 일 · 꼭 말할 문장을 확인합니다." }
@@ -1418,7 +1435,7 @@ const koOf = t => t.ko ? esc(t.ko) : '<span style="color:var(--red)">(한국어 
 /* ── 듣기 ── */
 function runListen(){
   const s = R.sec, T = s.script;
-  openRun(s.label + " · 듣기", "흐름만 익히세요. 영어와 한국어를 같이 따라갑니다. 대사를 누르면 거기서부터 듣습니다.");
+  openRun(s.label + " · 스크립트 듣기", "흐름만 익히세요. 영어와 한국어를 같이 따라갑니다. 대사를 누르면 거기서부터 듣습니다.");
   R.i = 0; R.playing = false; R.gen = 0;
   const draw = () => {
     $("runBody").innerHTML = T.map((t,i) =>
@@ -1473,7 +1490,7 @@ function runShadow(){
 function runDialog(onlyMissed){
   const s = R.sec, T = s.script;
   const targets = onlyMissed ? onlyMissed : T.map((t,i) => i).filter(i => T[i].who === "dr");
-  openRun(s.label + " · 한국어 → 영어", onlyMissed ? "놓친 줄만 다시 합니다." :
+  openRun(s.label + " · 한 문장씩 말하기", onlyMissed ? "놓친 줄만 다시 합니다." :
     "환자 대사는 자동으로 읽어 줍니다. 내 차례엔 한국어를 보고 🎤 말하기를 누른 뒤 영어로 말하세요.");
   R.i = onlyMissed ? ((T[targets[0]-1] && T[targets[0]-1].who === "pt") ? targets[0]-1 : targets[0]) : 0;
   R.veil = true; R.res = {}; R.heard = {}; R.targets = targets;
