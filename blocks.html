@@ -820,7 +820,7 @@ function parseJSONLoose(txt){
   return null;
 }
 async function claudeCall(o){
-  const tries = o.tries || 3; let maxTok = o.maxTok || 500, lastErr = null, wait = 0;
+  const tries = o.tries || 3; let maxTok = o.maxTok || 500, lastErr = null, wait = 0, bumps = 0;
   for(let k = 0; k < tries; k++){
     if(k) await sleep(wait || (k === 1 ? 1500 : 4000));
     wait = 0;
@@ -853,6 +853,8 @@ async function claudeCall(o){
     }
     let data; try{ data = await res.json(); }catch(e){ lastErr = new Error("응답을 읽지 못했습니다"); continue; }
     const txt = (data.content || []).filter(b => b.type === "text").map(b => b.text).join("\n").trim();
+    // 길이 제한(max_tokens)에 걸려 잘린 대답은 쓰지 않는다 — 한도를 늘려 바로 다시 묻는다 (시도 횟수에 세지 않음, 최대 2번)
+    if(data.stop_reason === "max_tokens" && bumps < 2 && maxTok < 4000){ bumps++; maxTok = Math.min(4000, maxTok * 3); k--; wait = 1; lastErr = new Error("대답이 잘렸습니다"); continue; }
     if(!o.json){
       if(txt || (o.allowEmpty && data.stop_reason === "end_turn")) return txt;
       lastErr = new Error("빈 대답"); continue;
@@ -2589,7 +2591,7 @@ async function patientReplyKr(c, log, used, free){
   log.forEach(x => push(x.who === "dr" ? "user" : "assistant", x.who === "dr" ? "치과의사: " + x.en : (x.tag || "[-]") + " " + x.en));
   if(!msgs.length || msgs[msgs.length-1].role !== "user") push("user", "(치과의사가 기다리고 있습니다.)");
   // 환자 대답은 채점 설정과 상관없이 롤플레이 모델로 (빠른 모델은 긴 한국어 대본을 따라가지 못한다)
-  let txt = await claudeCall({ model:AI.rpModel, system:sys, messages:msgs, maxTok:220, ms:30000, tries:2, allowEmpty:true });
+  let txt = await claudeCall({ model:AI.rpModel, system:sys, messages:msgs, maxTok:1000, ms:30000, tries:2, allowEmpty:true });
   const end = /<<\s*END\s*>>/i.test(txt);
   txt = txt.replace(/<<\s*END\s*>>/ig, "").replace(/^\s*(환자|Patient)\s*[:：]\s*/i, "");
   let line = 0, tag = "[-]";
@@ -2896,7 +2898,7 @@ async function patientReplyFull(c, log, sec, used, free){
   if(log.length && log[0].who === "pt") push("user", "(The consultation starts. You speak first.)");
   log.forEach(x => push(x.who === "dr" ? "user" : "assistant", x.who === "dr" ? "Dentist: " + x.en : x.en));
   if(!msgs.length || msgs[msgs.length-1].role !== "user") push("user", "(The dentist is waiting for you.)");
-  let txt = await claudeCall({ model:AI.rpModel, system:sys, messages:msgs, maxTok:260, ms:30000, tries:2, allowEmpty:true });
+  let txt = await claudeCall({ model:AI.rpModel, system:sys, messages:msgs, maxTok:1000, ms:30000, tries:2, allowEmpty:true });
   const end = /<<\s*END\s*>>/i.test(txt);
   txt = txt.replace(/<<\s*END\s*>>/ig, "").replace(/^\s*(Patient)\s*[:：]\s*/i, "").replace(/^["“]|["”]$/g, "").replace(/\*[^*]*\*/g, "").replace(/\s+/g, " ").trim();
   if(!txt && !end) throw new Error("빈 대답");
@@ -2923,7 +2925,7 @@ async function patientReplyFullStrict(c, log, sec, used){
   if(log.length && log[0].who === "pt") push("user", "(The consultation starts. You speak first.)");
   log.forEach(x => push(x.who === "dr" ? "user" : "assistant", x.who === "dr" ? "Dentist: " + x.en : (x.tag || "[-]") + " " + x.en));
   if(!msgs.length || msgs[msgs.length-1].role !== "user") push("user", "(The dentist is waiting for you.)");
-  let txt = await claudeCall({ model:AI.rpModel, system:sys, messages:msgs, maxTok:220, ms:30000, tries:2, allowEmpty:true });
+  let txt = await claudeCall({ model:AI.rpModel, system:sys, messages:msgs, maxTok:1000, ms:30000, tries:2, allowEmpty:true });
   const end = /<<\s*END\s*>>/i.test(txt);
   txt = txt.replace(/<<\s*END\s*>>/ig, "").replace(/^\s*(Patient)\s*[:：]\s*/i, "");
   let line = 0, tag = "[-]";
