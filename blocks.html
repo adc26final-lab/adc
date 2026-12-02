@@ -122,7 +122,6 @@
   .brow .bm{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
   .brow .bm button{flex:1;min-width:80px;padding:8px 4px;word-break:keep-all;border:1px solid var(--rule);border-radius:3px;background:var(--card);color:var(--teal);font-size:13px;font-weight:600;line-height:1.25}
   .brow .bm button:active{background:var(--teal-soft, #E6F2F1)}
-  .blkpart > .ph{cursor:default}
   .row .cat{display:inline-block;font-size:11px;color:var(--ink-soft);border:1px solid var(--rule);border-radius:10px;padding:0 6px;margin-left:4px;font-weight:400}
   .subj{font-size:13px;font-weight:700;color:var(--ink-soft);margin:18px 0 6px;letter-spacing:.02em}
   .part.cur{border-color:var(--teal)}
@@ -1314,14 +1313,18 @@ function drawCaseMenu(c){
   $("pickLede").textContent = cue.setting || "";
   const rows = SECS.filter(x => x.caseId === c.id), done = rows.filter(x => isDone(x.code)).length;
   let h = '<button class="linkbtn" id="toCases" style="margin:-4px 0 8px">← 다른 케이스 고르기</button>' +
-    '<div class="part open blkpart" data-p="'+esc(c.id)+'">' +
-    '<div class="ph"><span class="pt"><b>블록 연습</b> '+esc((CIRC[0] || "1") + "–" + (CIRC[rows.length-1] || rows.length))+'</span><span class="pc">'+done+' / '+rows.length+'</span></div>' +
+    '<div class="part blkpart'+(openPart.case === c.id ? " open" : "")+'" data-p="'+esc(c.id)+'">' +
+    '<button class="ph"><span class="pt"><b>블록 연습</b> '+esc((CIRC[0] || "1") + "–" + (CIRC[rows.length-1] || rows.length))+'</span><span class="pc">'+done+' / '+rows.length+'</span><span class="arrow">›</span></button>' +
     '<div class="list">' + rows.map(blockRowCase).join("") + '</div></div>' +
     '<div class="part open"><div class="list" style="border-top:0">' + krRow(c.id) + n3Row(c) + fullRow(c.id) + allRow(c.id) + '</div></div>';
   $("parts").innerHTML = h;
   $("toCases").onclick = () => { SELCASE = null; drawPick("case"); window.scrollTo(0, 0); };
-  document.querySelectorAll("#parts .brow .bt").forEach(b => b.onclick = () => { FROM = "case"; openSec(b.dataset.c); });
-  document.querySelectorAll("#parts .brow .bm button").forEach(b => b.onclick = () => runBlockMode(b.dataset.c, b.dataset.m));
+  document.querySelector("#parts .blkpart .ph").onclick = () => {
+    openPart.case = openPart.case === c.id ? null : c.id;
+    document.querySelector("#parts .blkpart").classList.toggle("open", openPart.case === c.id);
+  };
+  document.querySelectorAll("#parts .brow .bt").forEach(b => b.onclick = () => { FROM = "case"; openPart.case = c.id; openSec(b.dataset.c); });
+  document.querySelectorAll("#parts .brow .bm button").forEach(b => b.onclick = () => { openPart.case = c.id; runBlockMode(b.dataset.c, b.dataset.m); });
   document.querySelectorAll("#parts .krrow").forEach(b => b.onclick = () => runKr(b.dataset.k, "case"));
   document.querySelectorAll("#parts .allrow").forEach(b => b.onclick = () => runAll(b.dataset.k, "case"));
   document.querySelectorAll("#parts .fullrow").forEach(b => b.onclick = () => runFull(b.dataset.k, "case"));
@@ -2798,7 +2801,8 @@ function runKrAI(caseId){
    채점: 블록별 할 일 + 꼭 말할 문장 체크리스트 · ADC 5개 영역 점수 · PASS / BORDERLINE / FAIL · 고칠 점 · 더 나은 문장
    기록: ST.full[caseId] = [{s, ts, cov?, sc?, v?}] (최근 10개) */
 const FOPT = { get stop(){ return LS.get("blk.fstop", true); }, set stop(v){ LS.set("blk.fstop", v); },     // 10:00에 자동 종료 (실제 시험처럼)
-               get hint(){ return LS.get("blk.fhint", false); }, set hint(v){ LS.set("blk.fhint", v); } };
+               get hint(){ return LS.get("blk.fhint", false); }, set hint(v){ LS.set("blk.fhint", v); },
+               get free(){ return LS.get("blk.ffree", true); }, set free(v){ LS.set("blk.ffree", v); } };   // 영어 AI 환자: 자유 대화(기본) / 대본 순서대로 — 한글 롤플레이와 같은 두 방식
 const FULL_SEC = 600;
 const fullAIok = () => AI.on && canMic();
 const untag = s => clean(String(s || "").replace(/\[(창작|수정|추가|위치 이동|보충)\]/g, ""));
@@ -2819,7 +2823,7 @@ function drawFull(){
   FROM = "full";
   show("s-pick");
   $("pickTitle").textContent = "전체 롤플레이 (AI 환자)";
-  $("pickLede").textContent = "실제 시험처럼 10분을 처음부터 끝까지 영어로 합니다. 대본은 없어요. AI 환자가 내 말에 자유롭게 반응하고, 끝나면 Claude가 시험관처럼 채점합니다.";
+  $("pickLede").textContent = "실제 시험처럼 10분을 처음부터 끝까지 영어로 합니다. AI 환자는 자유 대화 또는 대본 순서대로 중에서 고를 수 있고, 끝나면 Claude가 시험관처럼 채점합니다.";
   let h = "", grp = null;
   CASES.forEach(c => {
     if(c._subj !== grp){ grp = c._subj; h += '<div class="subj">'+esc(subjName(grp))+'</div>'; }
@@ -2853,7 +2857,27 @@ const PATIENT_FULL_SYS = [
   "Never coach, grade or correct the dentist. Never mention the script, the exam, or being an AI.",
   "Plain everyday Australian English. Reply with the patient's spoken words only (plus <<END>> when closing). No quotation marks, no stage directions."
 ].join("\n");
-async function patientReplyFull(c, log, sec){
+const PATIENT_FULL_STRICT_SYS = [
+  "You play the PATIENT in a full 10-minute role-play for the ADC Part 2 OSCE communication station (Australian dental licensing exam).",
+  "A Korean dentist is practising the whole consultation in English. Their words come from speech recognition and may contain small errors: guess what they meant.",
+  "SCRIPT MODE: your main job is to say the patient lines listed below, roughly in order, each at most once, close to the given English.",
+  "Each reply is exactly one of these:",
+  "A) The next unused patient line, when what the dentist just said fits it (they asked the question it answers, or finished the point it reacts to).",
+  "B) A LATER unused line, if the dentist directly asked the question that line answers. Do not wait for the order in that case.",
+  "C) A direct question that no unused line answers: one short plain answer from the scenario facts (under 20 words). Never answer a direct question with only 'Yes.'.",
+  "D) The dentist is still explaining and no line fits yet: a one or two word backchannel such as 'Okay.' or 'I see.'.",
+  "E) Jargon without explanation: a very short question asking what it means (at most three times in the whole consultation).",
+  "F) The dentist is clearly closing (summary, any questions, goodbye): a short thanks and <<END>>. Close even if some lines are unused.",
+  "Never bring up other worries. No small talk. Never coach, grade or correct the dentist. Never mention the script, the exam, or being an AI.",
+  "FORMAT: start every reply with a tag, then a space, then your spoken words.",
+  "  [n]  when the reply uses patient line n from the list (its meaning, said naturally). One line per reply.",
+  "  [-]  for anything else: answering a question from the scenario facts, a backchannel, a clarification question, or a closing.",
+  "Example: [3] It has been throbbing since last night.",
+  "Add <<END>> at the very end only when you are closing the consultation.",
+  "Plain everyday Australian English. No quotation marks, no stage directions, nothing after the words."
+].join("\n");
+async function patientReplyFull(c, log, sec, used, free){
+  if(free === false) return patientReplyFullStrict(c, log, sec, used || new Set());
   const T = krTurns(c);
   const ptLines = T.filter(t => t.who === "pt").map(t => untag(t.en));
   const cue = c.cueCard || {}, pat = c.patient || {};
@@ -2876,6 +2900,41 @@ async function patientReplyFull(c, log, sec){
   txt = txt.replace(/<<\s*END\s*>>/ig, "").replace(/^\s*(Patient)\s*[:：]\s*/i, "").replace(/^["“]|["”]$/g, "").replace(/\*[^*]*\*/g, "").replace(/\s+/g, " ").trim();
   if(!txt && !end) throw new Error("빈 대답");
   return { text: txt, end: end };
+}
+async function patientReplyFullStrict(c, log, sec, used){
+  const T = krTurns(c);
+  const ptLines = T.filter(t => t.who === "pt").map(t => untag(t.en));
+  const cue = c.cueCard || {}, pat = c.patient || {};
+  const hidden = (c.cues || []).map(x => x && (x.hidden || x.reveal)).filter(Boolean);
+  const nextFree = ptLines.findIndex((_, i) => !used.has(i + 1)) + 1;
+  const sys = PATIENT_FULL_STRICT_SYS +
+    (cue.setting ? "\n\nScenario (cue card): " + cue.setting : "") +
+    (pat.persona ? "\nWho you are (for voice and mood only): " + pat.persona : "") +
+    (hidden.length ? "\nHidden facts about you (examiner notes; reveal only when asked):\n" + hidden.map(x => "- " + x).join("\n") : "") +
+    "\n\nPatient lines (" + ptLines.length + " in total). ✓ = already used, do not repeat it:\n" +
+    ptLines.map((t,i) => (used.has(i + 1) ? "✓ " : "  ") + (i+1) + ". " + t).join("\n") +
+    (nextFree ? "\nNext unused line: " + nextFree + "." : "\nAll lines are used: answer briefly, and close with <<END>> when the dentist closes.") +
+    "\n\nModel consultation (facts and context only — the dentist does not have to follow it):\n" +
+    T.map(t => (t.who === "dr" ? "Dentist: " : "Patient: ") + untag(t.en)).join("\n") +
+    "\n\nTime used so far: " + mmssT(sec) + " of 10:00.";
+  const msgs = [];
+  const push = (role, text) => { const l = msgs[msgs.length-1]; if(l && l.role === role) l.content += "\n" + text; else msgs.push({ role, content:text }); };
+  if(log.length && log[0].who === "pt") push("user", "(The consultation starts. You speak first.)");
+  log.forEach(x => push(x.who === "dr" ? "user" : "assistant", x.who === "dr" ? "Dentist: " + x.en : (x.tag || "[-]") + " " + x.en));
+  if(!msgs.length || msgs[msgs.length-1].role !== "user") push("user", "(The dentist is waiting for you.)");
+  let txt = await claudeCall({ model:AI.rpModel, system:sys, messages:msgs, maxTok:220, ms:30000, tries:2, allowEmpty:true });
+  const end = /<<\s*END\s*>>/i.test(txt);
+  txt = txt.replace(/<<\s*END\s*>>/ig, "").replace(/^\s*(Patient)\s*[:：]\s*/i, "");
+  let line = 0, tag = "[-]";
+  const m = txt.match(/^\s*\[\s*(\d+|-)\s*\]\s*/);
+  if(m){
+    txt = txt.slice(m[0].length);
+    const n = parseInt(m[1], 10);
+    if(n >= 1 && n <= ptLines.length){ line = n; tag = "[" + n + "]"; }
+  }
+  txt = txt.replace(/\[\s*(\d+|-)\s*\]/g, "").replace(/^\s*(Patient)\s*[:：]\s*/i, "").replace(/^["“]|["”]$/g, "").replace(/\*[^*]*\*/g, "").replace(/\s+/g, " ").trim();
+  if(!txt && !end) throw new Error("빈 대답");
+  return { text: txt, end: end, line: line, tag: tag };
 }
 const FULL_DOM = ["시작 · 구조 · 마무리", "정보 수집 (병력 · ICE)", "설명 (쉬운 말 · 이해 확인)", "관리 · 동의 (옵션 · 위험 · 추천 · 의뢰)", "환자 중심 (공감 · 걱정 · 반박 대응)"];
 const FULL_GRADE_SYS = [
@@ -2964,7 +3023,7 @@ function runFull(caseId, from){
   const NZ = n3OfCase(c);                           // 과목별 PDF 시간분배표 (단계 → 블록)
   openRun(cpre(c) + "전체 롤플레이", shortTitle(c));
   resetAttempt();
-  const W = { state:"ready", acc:0, seg:0, sec:0, timer:null, log:[], tok:0, ending:false, userStop:false, note:"", thinkMsg:"", ptEnd:false, warned:false };
+  const W = { state:"ready", acc:0, seg:0, sec:0, timer:null, log:[], tok:0, ending:false, userStop:false, note:"", thinkMsg:"", ptEnd:false, warned:false, used:new Set(), free:FOPT.free };
   R.W = W;
   const back = () => { W.tok++; stopSpeak(); resetAttempt(); releaseHold(); R.fullFrom === "case" ? drawPick("case") : drawFull(); };
   const now = () => W.acc + (W.seg ? (Date.now() - W.seg) / 1000 : 0);
@@ -2981,15 +3040,22 @@ function runFull(caseId, from){
            !AI.key ? "Claude 키가 없습니다. 롤플레이 페이지(index.html)나 OSCE 확인 페이지에서 먼저 넣으세요." :
            "첫 화면에서 Claude 채점이 꺼져 있습니다. 켜 주세요.") + '</p>';
     }
+    h += '<label>환자 방식</label><div class="seg" id="fFree">' +
+      '<button data-v="1" class="'+(FOPT.free?"on":"")+'">자유 대화<br><small>내 말에 맞춰 대답 · 순서 자유</small></button>' +
+      '<button data-v="0" class="'+(!FOPT.free?"on":"")+'">대본 순서대로<br><small>환자 대사를 차례로</small></button></div>' +
+      '<p class="note">' + (FOPT.free
+        ? '환자가 cue card와 대본 내용을 바탕으로 내 질문에 그대로 대답합니다. 대본에 있는 환자 걱정 · 질문은 어울리는 때에 꺼냅니다. 순서는 상관없어요.'
+        : '환자가 대본의 환자 대사를 차례로 말합니다. 내가 뒤쪽 대사에 해당하는 질문을 먼저 하면 그 대사로 대답하고, 대본에 없는 질문에는 짧게 대답합니다.') + '</p>';
     h += '<label>10분이 되면</label><div class="seg" id="fStop">' +
       '<button data-v="1" class="'+(FOPT.stop?"on":"")+'">자동으로 끝내기<br><small>실제 시험처럼</small></button>' +
       '<button data-v="0" class="'+(!FOPT.stop?"on":"")+'">계속하기<br><small>■ 끝내기를 누를 때까지</small></button></div>' +
-      '<p class="note">대본은 없습니다. 환자가 cue card와 숨은 사실을 바탕으로 내 말에 자유롭게 반응하고, 시험관이 내는 걱정 · 반박을 어울리는 때에 꺼냅니다. ' +
+      '<p class="note">' +
       '한 차례 영어로 말하고 <b>🎤 다 말했어요</b>를 누르면 환자가 대답합니다(대답을 만드는 동안 시계 멈춤). 9분에 알림이 뜹니다. 마무리 인사를 하면 저절로 끝나고, <b>■ 끝내기</b>로 언제든 끝낼 수 있습니다.</p>' +
       '<p class="note">끝나면 Claude가 시험관처럼 채점합니다: 블록별 할 일과 꼭 말할 문장 '+checks.length+'개 · ADC 5개 영역 점수 · PASS / BORDERLINE / FAIL · 고칠 점 · 더 나은 문장.</p>' +
       '<p class="note">말하기 인식: '+(AI.stt === "scribe" ? "ElevenLabs Scribe" : "브라우저 인식")+' · 환자 · 채점 모델: '+esc(AI.rpModel)+' — 첫 화면 설정을 그대로 씁니다.</p>';
     $("runBody").innerHTML = h;
     document.querySelectorAll("#fStop button").forEach(x => x.onclick = () => { FOPT.stop = x.dataset.v === "1"; drawReady(); });
+    document.querySelectorAll("#fFree button").forEach(x => x.onclick = () => { FOPT.free = x.dataset.v === "1"; W.free = FOPT.free; drawReady(); });
     dock([{ label:"목록으로", cls:"sec", go:back }, { label:"▶ 시작", off:!fullAIok(), go:start }]);
   };
   const draw = () => {
@@ -3052,12 +3118,13 @@ function runFull(caseId, from){
     W.log.push({ who:"dr", en:said });
     W.state = "think"; W.thinkMsg = "환자가 생각 중…"; draw();
     let reply;
-    try{ reply = await patientReplyFull(c, W.log, now()); }
+    try{ reply = await patientReplyFull(c, W.log, now(), W.used, W.free); }
     catch(e){ if(!alive()) return; W.note = "환자 대답 실패: " + e.message; W.state = "idleMic"; draw(); return; }
     if(!alive()) return;
     const drN = W.log.filter(x => x.who === "dr").length;
-    const end = (reply.end && drN >= 3) || W.log.filter(x => x.who === "pt").length + 1 >= PT_N + 30;
-    if(reply.text) W.log.push({ who:"pt", en:reply.text });
+    if(reply.line) W.used.add(reply.line);
+    const end = (reply.end && drN >= 3) || W.log.filter(x => x.who === "pt").length + 1 >= PT_N + (W.free ? 30 : 15);
+    if(reply.text) W.log.push({ who:"pt", en:reply.text, tag:reply.tag });
     patientSays(reply.text || "Thank you.", end);
   };
   const endAll = () => {
@@ -3123,7 +3190,7 @@ function runFull(caseId, from){
     W.timer = setInterval(tick, 250);
     clockOn();
     const first = T[0];
-    if(first && first.who === "pt"){ const t = untag(first.en); W.log.push({ who:"pt", en:t }); patientSays(t, false); }
+    if(first && first.who === "pt"){ const t = untag(first.en); W.log.push({ who:"pt", en:t, tag:"[1]" }); W.used.add(1); patientSays(t, false); }
     else myTurn();
   };
   readTimerStart();
