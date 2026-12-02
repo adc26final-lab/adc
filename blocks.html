@@ -766,9 +766,10 @@ function dropRec(){ if(REC.on) recStop(); if(REC.url){ URL.revokeObjectURL(REC.u
 
 /* ── 말하기 인식 · Claude 채점 (키는 롤플레이 페이지와 같은 것을 쓴다) ── */
 const FAST_MODEL = "claude-haiku-4-5-20251001";
+const RP_MODEL = "claude-sonnet-5-5";      // 롤플레이 환자 대답 · 롤플레이 채점 모델 (고정)
 const AI = {
   get key(){ return LS.raw("osce.key") || ""; },
-  get rpModel(){ return LS.raw("osce.model") || "claude-sonnet-5"; },
+  get rpModel(){ return RP_MODEL; },   // 한글·영어 롤플레이는 설정값과 상관없이 Sonnet으로 고정
   get srl(){ return LS.raw("osce.srlang") || "en-AU"; },
   get stt(){ const v = LS.get("sec.stt", null); return v || (LS.raw("osce.stt") === "scribe" ? "scribe" : "browser"); },
   set stt(v){ LS.set("sec.stt", v); },
