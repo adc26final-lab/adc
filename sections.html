@@ -459,9 +459,10 @@ function chunkText(text, max){
   if(rest) out.push(rest);
   return out;
 }
+/* 안드로이드 크롬은 pause()가 말하기를 멈춰 버려서(이어 말하지 않음) 긴 대사가 중간에 끊긴다 → 안드로이드에서는 pause·resume을 하지 않는다 */
 let keepAlive = null, speakToken = 0;
 function startKeepAlive(){ stopKeepAlive(); keepAlive = setInterval(() => {
-  if(speechSynthesis.speaking && !speechSynthesis.paused){ speechSynthesis.pause(); speechSynthesis.resume(); } }, 9000); }
+  if(speechSynthesis.speaking && !speechSynthesis.paused && !/Android/i.test(navigator.userAgent)){ speechSynthesis.pause(); speechSynthesis.resume(); } }, 9000); }
 function stopKeepAlive(){ if(keepAlive){ clearInterval(keepAlive); keepAlive = null; } }
 
 /* ── 첫소리 잘림 방지 ──

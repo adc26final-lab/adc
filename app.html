@@ -353,7 +353,8 @@ function speak(text, onEnd){
   };
   const start = (cold) => {
     if(id !== sayId) return;
-    keep = setInterval(() => { if(speechSynthesis.speaking && !speechSynthesis.paused){ speechSynthesis.pause(); speechSynthesis.resume(); } }, 9000);
+    /* 안드로이드 크롬은 pause()가 말하기를 멈춰 버려서(이어 말하지 않음) 긴 대사가 중간에 끊긴다 → 안드로이드에서는 pause·resume을 하지 않는다 */
+    keep = setInterval(() => { if(speechSynthesis.speaking && !speechSynthesis.paused && !/Android/i.test(navigator.userAgent)){ speechSynthesis.pause(); speechSynthesis.resume(); } }, 9000);
     if(cold) warmTTS(VOICE, "en-AU");
     next();
   };
@@ -1246,7 +1247,7 @@ function sayLine(text, onEnd){
   if(cold) wakeAudio().then(go); else setTimeout(go, busy ? 160 : 0);
 }
 function sayLineNow(id, text, done, cold){
-  keep = setInterval(() => { if(speechSynthesis.speaking && !speechSynthesis.paused){ speechSynthesis.pause(); speechSynthesis.resume(); } }, 9000);
+  keep = setInterval(() => { if(speechSynthesis.speaking && !speechSynthesis.paused && !/Android/i.test(navigator.userAgent)){ speechSynthesis.pause(); speechSynthesis.resume(); } }, 9000);
   const pieces = [];
   mergeShort(splitLang(text)).forEach(s => chunks(speechText(s.text, s.lang === "ko")).forEach(c => pieces.push({ lang:s.lang, text:c })));
   if(!pieces.length){ setTimeout(done, 200); return; }
