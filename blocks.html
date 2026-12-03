@@ -2981,7 +2981,7 @@ function runKrAI(caseId){
     saveST();
     openRun(cpre(c) + "한글 롤플레이 결과", shortTitle(c));
     R.W = W;
-    const copyTexts = { conv: () => "[한국어 롤플레이 대화] " + cpre(c) + shortTitle(c) + " · " + mmssT(W.sec) + "\n\n" + convText(W.log, null, true),
+    const copyTexts = { conv: () => "[한국어 롤플레이 대화] " + cpre(c) + shortTitle(c) + " · 끝난 시각 " + mmss1(W.sec) + "\n시각은 10분 타이머 기준 — 환자가 생각하는 동안은 멈춤\n\n" + convText(W.log, null, true),
                         prompt: () => krCopyPrompt(c, checks, W.log, W.sec) };
     const said = W.log.some(x => x.who === "dr");
     const first = SECS.find(x => x.caseId === c.id && x.idx === 0);
@@ -3404,7 +3404,7 @@ function runFull(caseId, from){
     saveST();
     openRun(cpre(c) + "전체 롤플레이 결과", shortTitle(c));
     R.W = W;
-    const copyTexts = { conv: () => "[영어 롤플레이 대화] " + cpre(c) + shortTitle(c) + " · " + mmssT(W.sec) + "\n\n" + convText(W.log, null, true),
+    const copyTexts = { conv: () => "[영어 롤플레이 대화] " + cpre(c) + shortTitle(c) + " · 끝난 시각 " + mmss1(W.sec) + "\n시각은 10분 타이머 기준 — 환자가 생각하는 동안은 멈춤\n\n" + convText(W.log, null, true),
                         prompt: () => fullCopyPrompt(c, checks, W.log, W.sec) };
     const said = W.log.some(x => x.who === "dr");
     const showGrading = msg => {
@@ -3841,23 +3841,13 @@ function drRec(W, said, t){
   W.meEnd = null;
   return at === null ? { who:"dr", en:said } : { who:"dr", en:said, at:at, dur:Math.max(0, end - at) };
 }
-/* timed: 대화 복사 때만 — 줄마다 [시작 시각], 내 말에는 말한 시간, 끝에 합계.
-   초는 모두 버림으로 맞춘다: 시작 = floor(at), 끝 = floor(at + dur), 말한 시간 = 끝 − 시작
-   → "[0:02] (3초)" 다음 줄은 언제나 0:05 이후로 보인다 (반올림하면 앞뒤가 1초씩 어긋남) */
+/* timed: 대화 복사 때만 — 줄마다 [시작 시각]을 0.1초까지 적는다 (10분 타이머 기준, 환자가 생각하는 동안은 멈춤).
+   걸린 시간은 다음 줄 시각과의 차이로 나중에 계산한다 */
+const mmss1 = x => { const t = Math.max(0, Math.round(x * 10)), m = Math.floor(t / 600), r = t - m * 600;   // 0:01.6 (0.1초까지)
+  return m + ":" + String(Math.floor(r / 10)).padStart(2,"0") + "." + (r % 10); };
 function convText(log, me, timed){
-  const fl = x => Math.floor(x + 1e-6);
-  const mmssF = x => { x = Math.max(0, fl(x)); return Math.floor(x/60) + ":" + String(x%60).padStart(2,"0"); };
-  const durS = x => fl(x.at + x.dur) - fl(x.at);
-  const timedDr = x => timed && x.who === "dr" && typeof x.at === "number" && typeof x.dur === "number";
-  const ts = x => timed && typeof x.at === "number" ? "[" + mmssF(x.at) + "] " : "";
-  const body = log.map(x => ts(x) + (x.who === "dr" ? (me || "Dentist") + (timedDr(x) ? " (" + durS(x) + "초)" : "") + ": " : "Patient: ") + x.en).join("\n");
-  if(!timed) return body;
-  const mine = log.filter(timedDr);
-  if(!mine.length) return body;
-  const tot = mine.reduce((a, x) => a + durS(x), 0), words = mine.reduce((a, x) => a + (x.en.match(/\S+/g) || []).length, 0);
-  return body + "\n\n[시간] 시각은 10분 타이머 기준 (환자가 생각하는 동안은 멈춤) · 괄호 안은 내가 말한 시간 (초는 버림)\n" +
-    "내가 말한 시간 합계 " + mmssF(tot) + " · " + mine.length + "차례 · 한 차례 평균 " + Math.round(tot / mine.length) + "초" +
-    (tot > 0 ? " · 분당 " + Math.round(words / (tot / 60)) + "단어(어절)" : "");
+  return log.map(x => (timed && typeof x.at === "number" ? "[" + mmss1(x.at) + "] " : "") +
+    (x.who === "dr" ? (me || "Dentist") + ": " : "Patient: ") + x.en).join("\n");
 }
 function convHTML(log, open){
   return '<details'+(open ? " open" : "")+' style="margin-top:10px"><summary class="linkbtn">오늘 대화 전체 ('+log.length+'줄)</summary>' +
