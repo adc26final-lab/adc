@@ -287,6 +287,11 @@
       <option value="rp">켜기 — 롤플레이 페이지와 같은 모델</option>
       <option value="off">끄기 — 말한 것만 보여 주고 직접 표시</option>
     </select>
+    <label for="rpModelSel">롤플레이 환자 · 채점 모델</label>
+    <select id="rpModelSel">
+      <option value="sonnet">Sonnet 5.5 — 빠름 · 저렴 (기본)</option>
+      <option value="opus">Opus 5.5 — 더 자연스러움 · 비용 2배 · 조금 느림</option>
+    </select>
     <p class="note" id="aiNote"></p>
     <p class="note">목소리 · 속도 · 인식 · 채점 설정은 섹션 연습(sections.html)과 같이 씁니다. 연습 기록은 따로 저장됩니다.</p>
   </div>
@@ -780,10 +785,12 @@ function dropRec(){ if(REC.on) recStop(); if(REC.url){ URL.revokeObjectURL(REC.u
 
 /* ── 말하기 인식 · Claude 채점 (키는 롤플레이 페이지와 같은 것을 쓴다) ── */
 const FAST_MODEL = "claude-haiku-4-5-20251001";
-const RP_MODEL = "claude-sonnet-5-5";      // 롤플레이 환자 대답 · 롤플레이 채점 모델 (고정)
+const RP_MODELS = { sonnet:"claude-sonnet-5-5", opus:"claude-opus-5-5" };   // 롤플레이 환자 대답 · 롤플레이 채점 모델 (설정에서 고름)
 const AI = {
   get key(){ return LS.raw("osce.key") || ""; },
-  get rpModel(){ return RP_MODEL; },   // 한글·영어 롤플레이는 설정값과 상관없이 Sonnet으로 고정
+  get rpPick(){ const v = LS.get("blk.rpmodel", "sonnet"); return RP_MODELS[v] ? v : "sonnet"; },
+  set rpPick(v){ LS.set("blk.rpmodel", RP_MODELS[v] ? v : "sonnet"); },
+  get rpModel(){ return RP_MODELS[AI.rpPick]; },   // 한글·영어 롤플레이 환자 · 채점 모델
   get srl(){ return LS.raw("osce.srlang") || "en-AU"; },
   get stt(){ const v = LS.get("sec.stt", null); return v || (LS.raw("osce.stt") === "scribe" ? "scribe" : "browser"); },
   set stt(v){ LS.set("sec.stt", v); },
@@ -833,6 +840,20 @@ function parseJSONLoose(txt){
   for(const b of [body, jsonRepair(body, false), jsonRepair(body, true)]){ try{ return JSON.parse(b); }catch(e){} }
   return null;
 }
+/* 프롬프트 캐싱: 매번 같은 앞부분(지시문 · 시나리오 · 모범 대본)과 지난 대화를 서버에 5분 동안 보관해 다시 쓴다.
+   바뀌는 정보(쓴 대사 번호 · 경과 시간)는 o.tail로 받아 맨 끝에 붙여서, 앞부분이 매번 똑같게 한다. */
+function cacheBody(o, maxTok){
+  const cc = { type:"ephemeral" };
+  const msgs = o.messages.map(m => ({ role:m.role, content:m.content }));
+  const last = msgs[msgs.length - 1];
+  if(last && last.role === "user"){
+    const blocks = [{ type:"text", text:String(last.content), cache_control:cc }];
+    if(o.tail) blocks.push({ type:"text", text:o.tail });
+    last.content = blocks;
+  }
+  return { model:o.model || AI.model, max_tokens:maxTok,
+           system:[{ type:"text", text:o.system, cache_control:cc }], messages:msgs };
+}
 async function claudeCall(o){
   const tries = o.tries || 3; let maxTok = o.maxTok || 500, lastErr = null, wait = 0, bumps = 0;
   for(let k = 0; k < tries; k++){
@@ -843,7 +864,7 @@ async function claudeCall(o){
     const bell = ac ? setTimeout(() => ac.abort(), o.ms || 45000) : null;
     let res;
     try{
-      const body = { model:o.model || AI.model, max_tokens:maxTok, system:o.system, messages:o.messages };
+      const body = o.cache ? cacheBody(o, maxTok) : { model:o.model || AI.model, max_tokens:maxTok, system:o.system, messages:o.messages };
       res = await fetch("https://api.anthropic.com/v1/messages", {
         method:"POST", signal: ac ? ac.signal : undefined,
         headers:{ "content-type":"application/json", "x-api-key":AI.key, "anthropic-version":"2023-06-01",
@@ -1130,7 +1151,7 @@ function home(){
   if(![...$("rate").options].some(o => o.value === $("rate").value)) $("rate").value = "1";
   $("engine").value = opt.eng;
   $("elNote").classList.toggle("hide", !(opt.eng === "11" && !(opt.elk && opt.elv)));
-  $("sttSel").value = AI.stt; $("gradeSel").value = AI.grade;
+  $("sttSel").value = AI.stt; $("gradeSel").value = AI.grade; $("rpModelSel").value = AI.rpPick;
   $("gradeSel").options[1].textContent = "켜기 — 롤플레이 페이지와 같은 모델 (" + AI.rpModel + ")";
   const notes = [];
   if(AI.stt === "browser" && !SR) notes.push("이 브라우저는 음성 인식을 지원하지 않습니다 (크롬 권장).");
@@ -1166,6 +1187,7 @@ $("vPtTry").onclick = () => speak("Really? I thought everyone's gums bleed a bit
 if(canSpeak && "onvoiceschanged" in speechSynthesis) speechSynthesis.addEventListener("voiceschanged", () => pickVoices(speechSynthesis.getVoices()));
 $("sttSel").onchange = e => { AI.stt = e.target.value; home(); };
 $("gradeSel").onchange = e => { AI.grade = e.target.value; home(); };
+$("rpModelSel").onchange = e => { AI.rpPick = e.target.value; home(); };
 $("engine").onchange = e => { opt.eng = e.target.value; home(); };
 /* ── 원본(Google 문서 3개) 자동 불러오기 ── */
 const SRC = {
@@ -2581,6 +2603,13 @@ const KR_TAG_RULE = [
   "Add <<END>> at the very end only when you are closing the consultation.",
   "No quotation marks, no stage directions, no translation, nothing after the words."
 ].join("\n");
+const STATUS_RULE = "The latest dentist message may end with a [Status] note. It is not spoken by the dentist. Use it to know which lines you already used and what comes next.";
+function statusNote(used, nextFree, sec){       // 매번 바뀌는 정보 — 캐시를 깨지 않게 마지막 메시지 끝에 붙인다
+  const u = [...(used || [])].sort((a,b) => a - b);
+  return "[Status — not spoken by the dentist] Lines already used: " + (u.length ? u.join(", ") : "none") + ". " +
+    (nextFree ? "Next unused line: " + nextFree + "." : "All lines are used: answer briefly, and close with <<END>> when the dentist closes.") +
+    (sec != null ? " Time used so far: " + mmssT(sec) + " of 10:00." : "");
+}
 const PATIENT_KR_STRICT_SYS = [
   "You play the PATIENT in a 10-minute role-play for ADC Part 2 OSCE communication practice (Australian dental licensing exam).",
   "A Korean dentist is practising the whole consultation in KOREAN first, to learn the flow before doing it in English. You speak KOREAN only (해요체).",
@@ -2620,18 +2649,19 @@ async function patientReplyKr(c, log, used, free){
     (cue.setting ? "\n\nScenario (cue card): " + cue.setting : "") +
     (pat.persona ? "\nWho you are (for voice and mood only): " + pat.persona : "") +
     (hidden.length ? "\nHidden facts about you (examiner notes; reveal only when asked):\n" + hidden.map(x => "- " + x).join("\n") : "") +
-    "\n\nPatient lines (" + ptLines.length + " in total). ✓ = already used, do not repeat it:\n" +
-    ptLines.map((t,i) => (used.has(i + 1) ? "✓ " : "  ") + (i+1) + ". " + t).join("\n") +
-    (nextFree ? "\nNext unused line: " + nextFree + "." : "\nAll lines are used: answer briefly, and close with <<END>> when the dentist closes.") +
+    "\n\nPatient lines (" + ptLines.length + " in total). Never repeat a line the [Status] note lists as used:\n" +
+    ptLines.map((t,i) => "  " + (i+1) + ". " + t).join("\n") +
     "\n\nModel script in Korean (for facts and context only — the dentist does not have to follow it):\n" +
-    T.map(t => (t.who === "dr" ? "치과의사: " : "환자: ") + koLine(t)).join("\n");
+    T.map(t => (t.who === "dr" ? "치과의사: " : "환자: ") + koLine(t)).join("\n") +
+    "\n\n" + STATUS_RULE;
+  const tail = statusNote(used, nextFree, null);
   const msgs = [];
   const push = (role, text) => { const l = msgs[msgs.length-1]; if(l && l.role === role) l.content += "\n" + text; else msgs.push({ role, content:text }); };
   if(log.length && log[0].who === "pt") push("user", "(진료가 시작됩니다. 환자가 먼저 말합니다.)");
   log.forEach(x => push(x.who === "dr" ? "user" : "assistant", x.who === "dr" ? "치과의사: " + x.en : (x.tag || "[-]") + " " + x.en));
   if(!msgs.length || msgs[msgs.length-1].role !== "user") push("user", "(치과의사가 기다리고 있습니다.)");
   // 환자 대답은 채점 설정과 상관없이 롤플레이 모델로 (빠른 모델은 긴 한국어 대본을 따라가지 못한다)
-  let txt = await claudeCall({ model:AI.rpModel, system:sys, messages:msgs, maxTok:1000, ms:30000, tries:2, allowEmpty:true });
+  let txt = await claudeCall({ model:AI.rpModel, system:sys, messages:msgs, tail:tail, cache:true, maxTok:1000, ms:30000, tries:2, allowEmpty:true });
   const end = /<<\s*END\s*>>/i.test(txt);
   txt = txt.replace(/<<\s*END\s*>>/ig, "").replace(/^\s*(환자|Patient)\s*[:：]\s*/i, "");
   let line = 0, tag = "[-]";
@@ -2932,13 +2962,14 @@ async function patientReplyFull(c, log, sec, used, free){
     "\n\nThis patient's concerns and questions (raise naturally, any order is fine):\n" + ptLines.map(t => "- " + t).join("\n") +
     "\n\nModel consultation (facts and context only — the dentist does not have to follow it):\n" +
     T.map(t => (t.who === "dr" ? "Dentist: " : "Patient: ") + untag(t.en)).join("\n") +
-    "\n\nTime used so far: " + mmssT(sec) + " of 10:00.";
+    "\n\nThe latest dentist message may end with a [Status] note with the time used. It is not spoken by the dentist.";
+  const tail = "[Status — not spoken by the dentist] Time used so far: " + mmssT(sec) + " of 10:00.";
   const msgs = [];
   const push = (role, text) => { const l = msgs[msgs.length-1]; if(l && l.role === role) l.content += "\n" + text; else msgs.push({ role, content:text }); };
   if(log.length && log[0].who === "pt") push("user", "(The consultation starts. You speak first.)");
   log.forEach(x => push(x.who === "dr" ? "user" : "assistant", x.who === "dr" ? "Dentist: " + x.en : x.en));
   if(!msgs.length || msgs[msgs.length-1].role !== "user") push("user", "(The dentist is waiting for you.)");
-  let txt = await claudeCall({ model:AI.rpModel, system:sys, messages:msgs, maxTok:1000, ms:30000, tries:2, allowEmpty:true });
+  let txt = await claudeCall({ model:AI.rpModel, system:sys, messages:msgs, tail:tail, cache:true, maxTok:1000, ms:30000, tries:2, allowEmpty:true });
   const end = /<<\s*END\s*>>/i.test(txt);
   txt = txt.replace(/<<\s*END\s*>>/ig, "").replace(/^\s*(Patient)\s*[:：]\s*/i, "").replace(/^["“]|["”]$/g, "").replace(/\*[^*]*\*/g, "").replace(/\s+/g, " ").trim();
   if(!txt && !end) throw new Error("빈 대답");
@@ -2954,18 +2985,18 @@ async function patientReplyFullStrict(c, log, sec, used){
     (cue.setting ? "\n\nScenario (cue card): " + cue.setting : "") +
     (pat.persona ? "\nWho you are (for voice and mood only): " + pat.persona : "") +
     (hidden.length ? "\nHidden facts about you (examiner notes; reveal only when asked):\n" + hidden.map(x => "- " + x).join("\n") : "") +
-    "\n\nPatient lines (" + ptLines.length + " in total). ✓ = already used, do not repeat it:\n" +
-    ptLines.map((t,i) => (used.has(i + 1) ? "✓ " : "  ") + (i+1) + ". " + t).join("\n") +
-    (nextFree ? "\nNext unused line: " + nextFree + "." : "\nAll lines are used: answer briefly, and close with <<END>> when the dentist closes.") +
+    "\n\nPatient lines (" + ptLines.length + " in total). Never repeat a line the [Status] note lists as used:\n" +
+    ptLines.map((t,i) => "  " + (i+1) + ". " + t).join("\n") +
     "\n\nModel consultation (facts and context only — the dentist does not have to follow it):\n" +
     T.map(t => (t.who === "dr" ? "Dentist: " : "Patient: ") + untag(t.en)).join("\n") +
-    "\n\nTime used so far: " + mmssT(sec) + " of 10:00.";
+    "\n\n" + STATUS_RULE;
+  const tail = statusNote(used, nextFree, sec);
   const msgs = [];
   const push = (role, text) => { const l = msgs[msgs.length-1]; if(l && l.role === role) l.content += "\n" + text; else msgs.push({ role, content:text }); };
   if(log.length && log[0].who === "pt") push("user", "(The consultation starts. You speak first.)");
   log.forEach(x => push(x.who === "dr" ? "user" : "assistant", x.who === "dr" ? "Dentist: " + x.en : (x.tag || "[-]") + " " + x.en));
   if(!msgs.length || msgs[msgs.length-1].role !== "user") push("user", "(The dentist is waiting for you.)");
-  let txt = await claudeCall({ model:AI.rpModel, system:sys, messages:msgs, maxTok:1000, ms:30000, tries:2, allowEmpty:true });
+  let txt = await claudeCall({ model:AI.rpModel, system:sys, messages:msgs, tail:tail, cache:true, maxTok:1000, ms:30000, tries:2, allowEmpty:true });
   const end = /<<\s*END\s*>>/i.test(txt);
   txt = txt.replace(/<<\s*END\s*>>/ig, "").replace(/^\s*(Patient)\s*[:：]\s*/i, "");
   let line = 0, tag = "[-]";
