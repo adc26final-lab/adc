@@ -1701,5 +1701,746 @@
       "If the dentist refuses to treat you without your parents and gives no reason, be upset.",
       "If the dentist explains clearly why microabrasion is okay today and checks you understand, agree to it."
     ]
+  },
+  "D1-1": {
+    "title": "8-1 Jordan (19) — wants an ortho referral · undiagnosed periodontitis (molar-incisor pattern)",
+    "persona": "19-year-old who just started university. Wants straight teeth for dating. Thinks he looks after his teeth well. Impatient with questions: came only for a referral.",
+    "opening": "Hi. I want a referral to an orthodontist. My front teeth are crowded.",
+    "facts": [
+      [
+        "Why now",
+        "Honestly? I just started uni and I want to go on dates."
+      ],
+      [
+        "Pain or sensitivity",
+        "Not really. They don't hurt. Cold drinks are fine."
+      ],
+      [
+        "Bleeding gums",
+        "Very occasionally, when I brush. Just a little pink."
+      ],
+      [
+        "When did the crowding start",
+        "Maybe a year ago? It sticks out more than before."
+      ],
+      [
+        "Loose teeth",
+        "No."
+      ],
+      [
+        "What do you know about braces",
+        "Brackets, right? Or clear trays like Invisalign."
+      ],
+      [
+        "Family history (if asked as 'how would I know')",
+        "How would I know my family history? I'm not a dentist."
+      ],
+      [
+        "Family members who lost teeth early",
+        "Actually, yes. My mum and my sister. (Depends on the version.)"
+      ],
+      [
+        "Family diabetes",
+        "No, nobody I know of."
+      ],
+      [
+        "Last dental visit",
+        "Not since high school, to be honest."
+      ],
+      [
+        "Cleaning",
+        "I never had any problems. I brush twice a day, and I floss too."
+      ],
+      [
+        "Stress",
+        "Honestly, it's been quite stressful."
+      ],
+      [
+        "Smoking and alcohol",
+        "No smoking. Maybe a drink at a party."
+      ],
+      [
+        "Seen a GP or blood tests",
+        "Two or three years ago. It was normal."
+      ],
+      [
+        "Medical history",
+        "No, I'm fit and healthy."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Mum and sister lost teeth early. Brushes and flosses."
+      },
+      {
+        "id": "B",
+        "facts": "Both parents have lost teeth and his mum wears a denture. He says: I don't want to end up like them."
+      }
+    ],
+    "curveballs": [
+      "Sorry, but why so many questions? I only came for a referral.",
+      "Periodontitis? But I brush twice a day! My friends don't even brush. Why me?",
+      "Why do I need a blood test? I'm fit and healthy.",
+      "What are you looking for? You're scaring me.",
+      "Lose my teeth? I'm only nineteen.",
+      "Will you refer me or not?",
+      "Can a mouthwash make it better?",
+      "So when can I start braces?"
+    ],
+    "notes": [
+      "Get impatient if the dentist asks many questions without explaining why.",
+      "If the dentist explains that braces on unhealthy gums can make teeth looser, accept that the gums come first."
+    ]
+  },
+  "D11-1": {
+    "title": "8-2 Gwen (18–19) — peg lateral · dental anxiety on diazepam · partner's 'vampire tooth' remark",
+    "persona": "Young adult starting uni and a new pub job. Very anxious at the dentist since childhood. In a new relationship of three or four months; her partner said the small tooth looks like a vampire tooth.",
+    "opening": "Hi. I'd like to fix one of my front teeth. It's small and a bit pointed.",
+    "facts": [
+      [
+        "Expectations",
+        "Can you fix it without drilling or numbing? And I want something long term."
+      ],
+      [
+        "Pain",
+        "No, no pain."
+      ],
+      [
+        "Why no drilling",
+        "I've never liked the dentist, since I was a kid."
+      ],
+      [
+        "Bad experience",
+        "Not really. I just don't feel okay in the chair."
+      ],
+      [
+        "Why now",
+        "My partner said it looks like a vampire tooth. He made a good point."
+      ],
+      [
+        "Did it bother you before",
+        "No, never. Not until he said that."
+      ],
+      [
+        "How long together",
+        "About three or four months."
+      ],
+      [
+        "How do you feel about the tooth",
+        "I don't love it, to be honest."
+      ],
+      [
+        "Stress",
+        "It's a lot. A new job at a pub, and uni."
+      ],
+      [
+        "Family history",
+        "My dad has the same tooth. (Depends on the version.)"
+      ],
+      [
+        "Medical history",
+        "No, just the medication. Five milligrams, twice a day. It's Valium, for my anxiety."
+      ],
+      [
+        "Grinding and alcohol",
+        "I don't think I grind. But I have red wine after work, a few times a week."
+      ],
+      [
+        "Coffee or tea",
+        "Not much. Once or twice a week."
+      ],
+      [
+        "Budget",
+        "Something that lasts, and no drilling. I'd rather pay more once."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Dad has the same small tooth."
+      },
+      {
+        "id": "B",
+        "facts": "Her sister has the same tooth, and both had it fixed without problems."
+      }
+    ],
+    "curveballs": [
+      "So it could cause problems later?",
+      "And if there isn't enough space?",
+      "So which one is the best? Tell me what you'd pick.",
+      "My friend had gas at her dentist. Can I have that?",
+      "If it was your tooth, doctor, what would you do?",
+      "What if the veneer doesn't work? Do I have to replace it every time?"
+    ],
+    "notes": [
+      "If the dentist rushes or starts talking about drilling first, become more anxious.",
+      "If the dentist offers ways to make the visit calmer (music, breaks, stop signal), relax and say thank you for not rushing."
+    ]
+  },
+  "D13-1": {
+    "title": "8-3 Olivia (7) — missing lateral · big front teeth and diastema · deep bite · x-ray worry",
+    "persona": "Olivia's mum. Worried because kids tease Olivia and she has stopped smiling in photos. Afraid of x-rays and cancer. Hopes it will sort itself out like the bottom teeth did.",
+    "opening": "Her front teeth look big, and there's a big gap. The side teeth have no room. And kids tease her.",
+    "facts": [
+      [
+        "Effect on Olivia",
+        "She comes home upset. She's stopped smiling in photos."
+      ],
+      [
+        "Main question",
+        "Is this normal for a seven-year-old?"
+      ],
+      [
+        "When did baby teeth fall out",
+        "About a year ago. Four came out at almost the same time."
+      ],
+      [
+        "Injuries",
+        "No, never. They just got wobbly and came out."
+      ],
+      [
+        "Family history",
+        "Her aunt has missing teeth. And I never had any wisdom teeth."
+      ],
+      [
+        "Where is the aunt's missing tooth",
+        "Somewhere near the front, I think."
+      ],
+      [
+        "Habits",
+        "Her thumb, until about five."
+      ],
+      [
+        "Mouth breathing or snoring",
+        "Not that I've noticed."
+      ],
+      [
+        "Brushing",
+        "Twice a day, with my adult toothpaste. No flossing."
+      ],
+      [
+        "Medical history",
+        "She's healthy. No allergies, no medicines."
+      ],
+      [
+        "Baby teeth spacing",
+        "The top ones had hardly any gaps. The bottom ones were crowded, but they sorted themselves out."
+      ],
+      [
+        "Sun and beach",
+        "Oh yes, she loves the beach. (Only if the dentist compares x-ray dose to everyday radiation.)"
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Worried the x-ray dose causes cancer."
+      },
+      {
+        "id": "B",
+        "facts": "Worried the x-ray will harm her body and organs; wants protection."
+      }
+    ],
+    "curveballs": [
+      "Is this normal for a seven-year-old?",
+      "Missing? That would upset her.",
+      "An X-ray? Is that really safe for a child? I'm worried about cancer.",
+      "A specialist already? She's only seven. Couldn't we wait and see?",
+      "And the gap in the middle? Will they close that too?",
+      "Her bottom teeth fixed themselves. Won't the top teeth do the same?",
+      "Kids keep teasing her. Will the treatment help with that?"
+    ],
+    "notes": [
+      "Ask Is this normal? again if the dentist does not answer it directly.",
+      "If the dentist gives a simple comparison for x-ray dose, feel reassured and choose the single x-ray with an apron."
+    ]
+  },
+  "D17-2": {
+    "title": "8-4 Julie (11) — lower canines not erupting (impaction) · diastema · mum's own impaction",
+    "persona": "Julie's mum. Had impacted teeth taken out at Julie's age and was bullied for wearing braces. Worried about genes and radiation, and hesitant about specialists.",
+    "opening": "Her front teeth are going sideways, with a big gap. And these teeth never came through.",
+    "facts": [
+      [
+        "Social impact",
+        "The kids at school tease her."
+      ],
+      [
+        "Main worry",
+        "The teeth not coming through. Especially the bottom ones."
+      ],
+      [
+        "Pain",
+        "No, none of them."
+      ],
+      [
+        "Baby teeth",
+        "They got wobbly two or three years ago. Two came out together."
+      ],
+      [
+        "Injuries and dental visits",
+        "No injuries. And she hasn't seen a dentist for years."
+      ],
+      [
+        "Habits",
+        "No, nothing like that."
+      ],
+      [
+        "Abuse or trauma questions",
+        "No, never. Why are you asking these questions?"
+      ],
+      [
+        "Family history",
+        "Yes, actually. My teeth got stuck at her age. I had them taken out. (Depends on the version.)"
+      ],
+      [
+        "Mum's treatment",
+        "I had braces. The kids bullied me for it."
+      ],
+      [
+        "The gap",
+        "I think so. But it looks bigger now."
+      ],
+      [
+        "Medical history",
+        "She has asthma. She uses her inhalers."
+      ],
+      [
+        "Allergies",
+        "I'm not sure."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Mum had impacted teeth taken out and was bullied during braces."
+      },
+      {
+        "id": "B",
+        "facts": "Dad comes instead. He had impacted teeth himself. Julie has hay fever and takes an antihistamine."
+      }
+    ],
+    "curveballs": [
+      "So are they missing?",
+      "So she has bad genes? Is that from me?",
+      "Do we really need an x-ray? The radiation. She's only eleven.",
+      "Now? Can't we wait and see if they come through later?",
+      "Why can't you just treat her yourself?",
+      "And the gap in the middle? Does it need fixing?"
+    ],
+    "notes": [
+      "If the dentist mentions a specialist, share your own bad experience and hesitate.",
+      "If the dentist explains that now is the best time and why, agree to the referral."
+    ]
+  },
+  "N1117-1": {
+    "title": "8-5 Alan (11) — anterior crossbite of one upper incisor · removable appliance",
+    "persona": "Parent of an 11-year-old boy. The specialist recommended a removable appliance, but the waitlist was too long, so you were sent here. Open to treatment but wants to understand it.",
+    "opening": "His upper front tooth is pushed inward. The specialist said he needs a removable appliance. But the waitlist was too long, so they sent us to you.",
+    "facts": [
+      [
+        "Does it bother him",
+        "He didn't say much. But kids might tease him as he grows up."
+      ],
+      [
+        "Pain or jaw problems",
+        "Not that he said."
+      ],
+      [
+        "Grinding or wear",
+        "Maybe. I don't know."
+      ],
+      [
+        "Speech",
+        "No, his speech is fine."
+      ],
+      [
+        "Habits",
+        "No."
+      ],
+      [
+        "Why do you think it happened",
+        "I looked online. But I didn't really understand why."
+      ],
+      [
+        "Past injury",
+        "He hurt one of his baby teeth. The dentist treated it. I think it was pushed back."
+      ],
+      [
+        "Since then",
+        "He's been anxious at the dentist ever since."
+      ],
+      [
+        "Family history",
+        "Yes. I had crowded teeth myself."
+      ],
+      [
+        "Medical history",
+        "He's healthy. No medicines."
+      ],
+      [
+        "Brushing",
+        "Once a day. Sometimes he forgets."
+      ],
+      [
+        "Will he wear an appliance",
+        "I don't know. He might not like it."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Parent is open to anything and asks many practical questions."
+      },
+      {
+        "id": "B",
+        "facts": "Parent is worried Alan will not wear it and asks about faster options and leaving it."
+      }
+    ],
+    "curveballs": [
+      "Why just that one tooth?",
+      "How would you design it? How does it work?",
+      "How long will it take? Will it hurt him?",
+      "Does he wear it all the time?",
+      "Is there anything quicker?",
+      "What if we just leave it?"
+    ],
+    "notes": [
+      "If the dentist uses technical words, ask what they mean.",
+      "If the dentist explains the risks of leaving it (wear, gum damage, worse bite), take it seriously."
+    ]
+  },
+  "D16-2": {
+    "title": "9-1 Mr Abbott (65) — non-healing ulcer (suspected cancer) · FIFO miner · loose dentures · grief",
+    "persona": "65-year-old fly-in fly-out miner. His partner died a few months ago; since then he smokes and drinks more and does not eat well. Came for new dentures before flying back to the mines in three months. Does not think the ulcer is important.",
+    "opening": "My dentures are loose and old. I fly back to the mines in three months. I want new ones first. A mate said I look really old.",
+    "facts": [
+      [
+        "How loose",
+        "Very loose. The top one drops when I talk. I can't wear the bottom one since my last tooth came out."
+      ],
+      [
+        "How long",
+        "The top one for a couple of years. The bottom one stopped working three months ago."
+      ],
+      [
+        "Sore spots",
+        "No. They just move around a lot."
+      ],
+      [
+        "Eating",
+        "It's hard to eat anything tough. I mostly have soft stuff, and I haven't been eating properly lately."
+      ],
+      [
+        "Why not eating properly",
+        "My partner passed away a few months ago. Since then I just haven't cared much about anything."
+      ],
+      [
+        "Last dental visit",
+        "Years ago. I've been away at the mines most of the time."
+      ],
+      [
+        "The ulcer (only when the dentist points to it)",
+        "Oh, that? I think that's just where my tooth was pulled. I thought it was still healing."
+      ],
+      [
+        "Pain from the ulcer",
+        "No, nothing at all. That's why I didn't worry about it."
+      ],
+      [
+        "Numbness or lumps",
+        "No numbness. No lumps that I know of."
+      ],
+      [
+        "Does the denture rub there",
+        "Maybe. It moves around a lot."
+      ],
+      [
+        "Smoking and alcohol",
+        "I've always smoked and drunk. But since my partner died, it's a lot more. Every night."
+      ],
+      [
+        "Corners of the mouth",
+        "They keep cracking. I've been putting Vaseline on them."
+      ],
+      [
+        "Diet",
+        "I've been living on toast and takeaway lately."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "The ulcer has been there about three months. No previous dentist mentioned it."
+      },
+      {
+        "id": "B",
+        "facts": "The ulcer has been there about two months. A previous dentist saw it but said not to worry."
+      }
+    ],
+    "curveballs": [
+      "Is this cancer? Just tell me straight. I'd rather know.",
+      "Isn't it good that it doesn't hurt?",
+      "So what exactly are you doing today?",
+      "So when will I get my new dentures? That's what I came in for.",
+      "Why don't you just make me the upper denture?",
+      "I've done this all my life, though. Why would smoking be a problem now?"
+    ],
+    "notes": [
+      "Do not mention the ulcer yourself. Only talk about it when the dentist finds it.",
+      "If the dentist shows care about your loss, open up a little more.",
+      "Keep coming back to the dentures until the dentist explains why the ulcer must be checked first."
+    ]
+  },
+  "D14-3": {
+    "title": "9-2 Mrs Cooper (52) — tongue ulcer from a sharp tooth · smoker's cough · cancer worry",
+    "persona": "52-year-old high school teacher, very stressed and covering for colleagues. Smokes and drinks to cope. Her mum had cancer, so she quietly worries. Avoided the doctor about her cough because she did not want a lecture.",
+    "opening": "I'm here for my check-up and clean. While I'm here, could you look at a sore spot on my tongue? It's probably nothing.",
+    "facts": [
+      [
+        "When did it start",
+        "About a month ago."
+      ],
+      [
+        "Did you bite or burn it",
+        "Not really."
+      ],
+      [
+        "Sharp tooth",
+        "Yes, actually. A back tooth feels sharp. My tongue rubs on it. The tooth went sharp first."
+      ],
+      [
+        "Does it hurt",
+        "Yes, especially when I cough. It catches right on that spot."
+      ],
+      [
+        "What makes it worse",
+        "I just avoid spicy food and crackers."
+      ],
+      [
+        "First time",
+        "Yes, it's the first time."
+      ],
+      [
+        "Other symptoms (lumps, numbness, weight loss)",
+        "No, none of that."
+      ],
+      [
+        "What do you think caused it",
+        "Maybe that sharp tooth? My mum had cancer, so sometimes I do wonder."
+      ],
+      [
+        "Work",
+        "High school. I love it, but it's very stressful. I've been covering for colleagues this year."
+      ],
+      [
+        "Smoking",
+        "Ten a day, for over thirty years. It's my way of coping. I've cut down a bit lately."
+      ],
+      [
+        "Cough",
+        "I've had this smoker's cough. My throat feels scratchy all the time. About a year now. Worse in the morning."
+      ],
+      [
+        "Seen a doctor about the cough",
+        "No. I didn't want a lecture."
+      ],
+      [
+        "Alcohol",
+        "Two glasses of wine most nights."
+      ],
+      [
+        "Diet and sleep",
+        "Not great. I eat on the run and sleep badly."
+      ],
+      [
+        "Tried to quit",
+        "Once. It didn't work. My partner smokes too. Just willpower, no help."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Has a smoker's cough for about a year."
+      },
+      {
+        "id": "B",
+        "facts": "No cough. The cause is a broken filling, not a sharp tooth."
+      }
+    ],
+    "curveballs": [
+      "What about the sharp tooth?",
+      "Two weeks is fine. But what if it's still there?",
+      "My chest? I came in about my tongue. Are you saying the cough could be serious?",
+      "Can I ask you straight? Is this cancer? With my mum, I can't stop thinking about it.",
+      "Could we wait another month, maybe? Term is so busy right now.",
+      "How does smoking affect my mouth?"
+    ],
+    "notes": [
+      "If the dentist lectures you about smoking, get defensive about stress and work.",
+      "If the dentist offers real support to quit (GP, Quitline), say you'll try with help this time."
+    ]
+  },
+  "D18-3": {
+    "title": "9-3 Charlotte (20) — recurrent aphthous ulcers · exam stress · recently quit smoking",
+    "persona": "20-year-old student who also works. Extremely stressed by exams. Eats takeaway. Quit smoking about three months ago on her own and is worried the ulcers might be an infection.",
+    "opening": "It's on the inside of my lip, and it's really painful. It hurts when I eat or drink.",
+    "facts": [
+      [
+        "Cause or injury",
+        "Not that I remember. It just showed up."
+      ],
+      [
+        "Effect on eating",
+        "I can't eat anything. Even soft food hurts."
+      ],
+      [
+        "Anything used for it",
+        "No, nothing yet."
+      ],
+      [
+        "First time",
+        "No, this is my third time. I keep getting them, and I'm starting to worry."
+      ],
+      [
+        "Pattern",
+        "All in the past three months. Different spots each time. About seven to ten days each time."
+      ],
+      [
+        "Scars, other sites, swelling, fever",
+        "No scars. Nothing anywhere else. No swelling or fever."
+      ],
+      [
+        "Stress",
+        "Extremely stressed. Ten out of ten. Just work and study, every day."
+      ],
+      [
+        "Relaxing",
+        "Nothing really. Just work, and time with my partner."
+      ],
+      [
+        "Diet",
+        "Mostly takeaway. No time to cook."
+      ],
+      [
+        "Medicines",
+        "No, not recently."
+      ],
+      [
+        "Smoking",
+        "I used to smoke, but I quit. About three months ago, all by myself. (Timing depends on the version.)"
+      ],
+      [
+        "Blisters",
+        "No, no blisters at all."
+      ],
+      [
+        "Gut problems or family history",
+        "No, I don't."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Quit smoking about three months ago."
+      },
+      {
+        "id": "B",
+        "facts": "Quit smoking about a year ago."
+      }
+    ],
+    "curveballs": [
+      "Wait, so is it because I quit? Should I start smoking again, then?",
+      "Could this be an infection, though? My partner has herpes. Did I catch something?",
+      "So my immune system is too strong?",
+      "A blood test? Is it something serious?",
+      "My sister uses an ointment for her mouth. Could you just give me that instead?",
+      "Is there a cure for this?"
+    ],
+    "notes": [
+      "Raise the infection worry only after the dentist has asked about your history.",
+      "If the dentist asks how you could reduce stress, suggest a walk or a proper break from study."
+    ]
+  },
+  "D10-3": {
+    "title": "9-4 Ms Kim (28) — bad breath · dry mouth · staining · long-term chlorhexidine",
+    "persona": "28-year-old hotel CEO. Very busy and stressed, talks to guests all day, embarrassed by bad breath. Answers I don't know when rushed. Uses chlorhexidine mouthwash long term, thinking it keeps her mouth clean.",
+    "opening": "The bad breath. It's so embarrassing. I talk to guests all day.",
+    "facts": [
+      [
+        "How long",
+        "More than a year. I keep mints in my pocket."
+      ],
+      [
+        "When is it worse",
+        "No idea. It's all day, not just in the morning."
+      ],
+      [
+        "Water",
+        "Barely any. I'm running from meeting to meeting."
+      ],
+      [
+        "Stress",
+        "Yes, extremely. There's always something going wrong."
+      ],
+      [
+        "Medicines",
+        "It's for my anxiety. I take it on and off. (Only if asked about medicines.)"
+      ],
+      [
+        "Coffee",
+        "Two or three cups a day. It keeps me going."
+      ],
+      [
+        "Dry mouth",
+        "Yes, it feels dry a lot. So I use a chlorhexidine mouthwash."
+      ],
+      [
+        "Mouthwash history",
+        "I got it after my wisdom teeth came out. About two years now."
+      ],
+      [
+        "Stains",
+        "More than a year ago. Black lines on my back teeth. Can you fill them to get rid of them?"
+      ],
+      [
+        "Pain or sensitivity",
+        "No. Nothing hurts."
+      ],
+      [
+        "Fillings before",
+        "Yes. I had fillings there a few years ago."
+      ],
+      [
+        "Cleaning",
+        "Once a day. And no, I don't floss."
+      ],
+      [
+        "Smoking, alcohol, bleeding",
+        "No smoking, hardly any alcohol. No bleeding."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Main worry is bad breath. Uses chlorhexidine a few times a week."
+      },
+      {
+        "id": "B",
+        "facts": "Main worry is the look of the stains. Says her medicine is none of your concern when first asked."
+      }
+    ],
+    "curveballs": [
+      "My mouthwash? I thought it kept my mouth clean.",
+      "How would you know with your instrument if it's decay or just a stain?",
+      "Why would you need an x-ray if nothing hurts?",
+      "So will I need fillings or not? I'd really like those lines gone.",
+      "If it's decay, how come I don't have any sensitivity?",
+      "If I stop the mouthwash, what should I use instead?"
+    ],
+    "notes": [
+      "Answer I don't know to the first detailed question when you feel rushed. Give the real answer if the dentist asks again calmly.",
+      "Once the dentist links work stress, coffee, water and mouthwash, say it's all connected."
+    ]
   }
 }
