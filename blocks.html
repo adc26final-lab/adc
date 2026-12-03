@@ -30,6 +30,14 @@
   textarea{min-height:110px;font-size:14px}
   .note{font-size:13px;color:var(--ink-soft);margin-top:10px;line-height:1.5}
   .hide{display:none!important}
+  .hero{display:block;width:100%;height:auto;border-radius:4px;margin:0 0 14px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+  .fold{margin-top:22px;border-top:1px solid var(--rule)}
+  .fold>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:12px 2px;cursor:pointer;font-size:13.5px;color:var(--ink-soft);border-bottom:1px solid var(--rule)}
+  .fold>summary::-webkit-details-marker{display:none}
+  .fold>summary .fn{flex:1;text-align:right;font-size:12px;color:var(--ink-soft);opacity:.8;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .fold>summary .fa{transition:transform .2s}
+  .fold[open]>summary .fa{transform:rotate(180deg)}
+  .fold .foldbody{padding-top:6px}
   .back{font-size:14px;color:var(--teal);padding:4px 0;margin-bottom:10px}
   .btn{display:block;width:100%;padding:15px;border-radius:3px;background:var(--ink);color:#fff;font-weight:600;text-align:center;margin-top:16px}
   .btn.ghost{background:none;color:var(--teal);border:1px solid var(--rule);font-weight:500}
@@ -233,6 +241,7 @@
 
 <!-- 홈 -->
 <section id="s-home" class="stage on">
+  <img class="hero" src="canberra_lounge.jpg" alt="Canberra Lounge · ADC 27 Candidate" width="1000" height="545">
   <a class="back" href="app.html">← OSCE 확인 (app.html)</a>
   <h1>블록 연습</h1>
   <p class="lede">케이스를 블록 단위로 쪼개서 듣기 · 따라 읽기 · 한→영 · 통으로 말하기를 연습합니다. 케이스 데이터는 OSCE 확인(app.html)과 같은 것을 씁니다.</p>
@@ -248,6 +257,13 @@
       <button class="ent typ" id="goType"><div class="t">블록 종류별</div><div class="d">57케이스의 같은 종류 블록을 모아서</div></button>
       <button class="ent rnd" id="goRand"><div class="t">랜덤으로 하기</div><div class="d">과목 · 블록 종류를 고르면 무작위로 출제 (놓친 것 위주 가능)</div></button>
     </div>
+  </div>
+
+  <!-- 첫 화면 아래쪽(예전 메뉴 · 설정 · 케이스 데이터)은 접어 둔다. 누르면 펼쳐진다 -->
+  <details id="homeMore" class="fold">
+  <summary><span>설정 · 케이스 데이터 · 예전 메뉴</span><span class="fn" id="homeMoreNote"></span><span class="fa">▾</span></summary>
+  <div class="foldbody">
+  <div id="haveData2" class="hide">
     <details style="margin:4px 0 8px"><summary class="linkbtn">메뉴부터 고르기 (예전 방식)</summary>
     <div class="entry" style="margin-top:8px">
       <button class="ent kr wide" id="goKr"><div class="t">한글 롤플레이 (10분 전체)</div><div class="d">10분 롤플레이를 처음부터 끝까지 한국어로 — AI 환자와 대화하고 Claude가 채점, 그다음 영어로</div></button>
@@ -309,6 +325,8 @@
   <p class="note" id="phInfo"></p>
   <button class="btn ghost hide" id="phClear">큐카드 사진 지우기</button>
   <button class="btn ghost hide" id="resetStats">블록 연습 기록 모두 지우기</button>
+  </div>
+  </details>
 </section>
 
 <!-- 골라서: 블록 목록 -->
@@ -1233,6 +1251,8 @@ function home(){
   const has = SECS.length > 0;
   $("needData").classList.toggle("hide", has);
   $("haveData").classList.toggle("hide", !has);
+  $("haveData2").classList.toggle("hide", !has);
+  if(!has) $("homeMore").open = true;   // 케이스가 없으면 데이터 넣는 곳을 바로 보여 준다
   $("resetStats").classList.toggle("hide", !has);
   $("rate").value = String(opt.rate);
   if(![...$("rate").options].some(o => o.value === $("rate").value)) $("rate").value = "1";
@@ -1298,6 +1318,9 @@ function srcBoxDraw(){
   if(SRC.warn.length) h += '<br><span style="color:var(--amber)">문서에서 확인할 곳 ' + SRC.warn.length + '개: ' + esc(SRC.warn.slice(0,5).join(" · ")) + (SRC.warn.length > 5 ? " …" : "") + "</span>";
   b.innerHTML = h;
   const sb = $("srcSync"); if(sb){ sb.disabled = !u || SRC.busy; sb.classList.toggle("hide", !u); }
+  const fn = $("homeMoreNote");   // 접힌 줄에도 불러오기 상태를 짧게
+  if(fn) fn.textContent = SRC.busy ? "원본 읽는 중… " + Math.round((Date.now() - SRC.t0) / 1000) + "초"
+    : SRC.err ? "⚠ 불러오기 실패" : (u && SRC.at ? "불러온 때 " + fmtTime(SRC.at) : "");
 }
 async function syncSrc(why){
   const u = SRC.url;
