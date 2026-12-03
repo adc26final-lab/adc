@@ -366,6 +366,7 @@
   <button class="back" id="secBack">← 목록</button>
   <h1 id="secTitle"></h1>
   <p class="lede" id="secSub"></p>
+  <div id="secCue"></div>
   <div class="meta" id="secMeta"></div>
   <div class="modes" id="secModes"></div>
   <div class="nav2"><button id="secPrev">‹ 이전 블록</button><button id="secNext">다음 블록 ›</button></div>
@@ -375,6 +376,7 @@
 <section id="s-run" class="stage">
   <h1 id="runTitle"></h1>
   <p class="lede" id="runHow"></p>
+  <div id="runCue"></div>
   <div id="runBody"></div>
 </section>
 
@@ -1593,6 +1595,7 @@ function openSec(code){
   show("s-sec");
   $("secTitle").textContent = s.label + ". " + s.title;
   $("secSub").textContent = s.partTitle + "  ·  " + (CAT_T[s.cat] || "");
+  $("secCue").innerHTML = cueBoxHTML(caseOfSec(s));
   const drN = s.script.filter(t => t.who === "dr").length, ptN = s.script.length - drN;
   const mustN = s.variants.filter(v => v.label === "must-say").length, cbN = s.variants.length - mustN;
   $("secMeta").innerHTML =
@@ -1616,13 +1619,25 @@ function openSec(code){
 $("secBack").onclick = () => FROM === "rand" ? drawRand() : drawPick(FROM);
 function backToSec(){ dropRec(); if(R.sec) openSec(R.sec.code); else home(); }
 function runMode(id){
-  R.random = false;
+  R.random = false; CUEC = caseOfSec(R.sec);
   ({ whole:runWhole, dialog:runDialog, listen:runListen, shadow:runShadow, vars:() => runDeck(varItems(R.sec), R.sec.label + " · 카드", backToSec), checks:runChecks })[id]();
 }
+/* 큐카드는 어느 화면에서든 펼친 채로 위에 보여 준다 (상황 · Task · 큐카드 사진) */
+let CUEC = null;   // 지금 화면의 케이스 — 연습을 시작하는 곳에서 정하고, 결과 화면까지 그대로 쓴다
+function cueBoxHTML(c){
+  if(!c) return "";
+  const cue = c.cueCard || {}, ph = phOfCase(c), tasks = cue.tasks && cue.tasks.length;
+  if(!cue.setting && !tasks && !ph) return "";
+  return '<div class="topic" style="margin-bottom:14px"><div class="cd">CUE CARD</div>' +
+    (cue.setting || tasks ? '<div class="sc" style="margin-top:6px;padding-top:0;border-top:none;font-size:14.5px;color:var(--ink);line-height:1.55">'+esc(cue.setting || "") +
+      (tasks ? (cue.setting ? '<br>' : '')+'<b>Task:</b> '+cue.tasks.map(esc).join(" ") : "")+'</div>' : "") + ph + '</div>';
+}
+const caseOfSec = s => s && CASES.find(x => x.id === s.caseId) || null;
 function openRun(title, how){
   show("s-run");
   $("runTitle").textContent = title;
   $("runHow").textContent = how || "";
+  $("runCue").innerHTML = cueBoxHTML(CUEC);
 }
 const mustTag = t => t.must ? '<span class="must">필수</span>' : "";
 const koOf = t => t.ko ? esc(t.ko) : '<span style="color:var(--red)">(한국어 뜻 없음 — 새 JSON을 넣으세요)</span>';
@@ -2396,7 +2411,7 @@ function runAll(caseId, from){
   const T = [];                                   // 전체 대사를 한 줄로: {b, t}
   c.blocks.forEach((b, bi) => (b.turns || []).forEach(t => T.push({ b: bi, t: t })));
   const firstOf = bi => T.findIndex(x => x.b === bi);
-  openRun(cpre(c) + "스크립트 전체 듣기", shortTitle(c));
+  CUEC = c; openRun(cpre(c) + "스크립트 전체 듣기", shortTitle(c));
   const A = { i: 0, j: 1, playing: false, gen: 0, t0: 0, acc: 0, timer: null };
   R.A = A;
   const bname = (b, i) => (CIRC_A[i] || (i + 1) + ".") + " " + (b.name || "블록 " + (i + 1));
@@ -2422,7 +2437,6 @@ function runAll(caseId, from){
     if(R.A !== A) return;
     const cue = c.cueCard || {};
     let h = head() +
-      (cue.setting ? '<details style="margin:8px 0"><summary class="linkbtn">Cue card 보기</summary><div class="meta" style="margin-top:6px">'+esc(cue.setting)+(cue.tasks && cue.tasks.length ? '<br><b>Task:</b> '+cue.tasks.map(esc).join(" ") : "")+'</div>'+phOfCase(c)+'</details>' : "") +
       '<details'+(A.i === 0 && !A.playing ? " open" : "")+'><summary class="linkbtn">'+(NZ ? '시간분배표 (단계 '+planCount(NZ).st+' · 블록 '+planCount(NZ).bl+')' : '시간 분배 · 키워드 ('+c.blocks.length+'블록)')+'</summary>' + plan() + '</details>' +
       '<div class="seg" id="aKo" style="margin:10px 0 4px"><button data-v="1" class="'+(AOPT.ko?"on":"")+'">영어 + 한국어</button><button data-v="0" class="'+(!AOPT.ko?"on":"")+'">영어만</button></div>';
     let last = -1, lastStg = null;
@@ -2589,7 +2603,7 @@ function runKr(caseId, from){
   R.krFrom = from || "kr";
   LS.set("chk.case", c.id);
   const segs = krSegs(c), tgt = caseSec(c);
-  openRun(cpre(c) + "한글 롤플레이", shortTitle(c));
+  CUEC = c; openRun(cpre(c) + "한글 롤플레이", shortTitle(c));
   const K = { state:"ready", i:0, t0:0, sec:0, timer:null, veil:true };
   R.K = K;
   readTimerStart();
@@ -2604,7 +2618,7 @@ function runKr(caseId, from){
     if(K.state === "ready"){
       const cue = c.cueCard || {};
       h = readTimerHTML() + '<div class="topic"><div class="cd">'+esc(cpre(c))+'10분 롤플레이 전체 · '+mmss(tgt)+'</div><div class="en">'+esc(shortTitle(c))+'</div>' +
-        (cue.setting ? '<div class="sc">'+esc(cue.setting)+(cue.tasks && cue.tasks.length ? '<br><b>Task:</b> '+cue.tasks.map(esc).join(" ") : "")+'</div>' : "") + phOfCase(c) + '</div>' +
+        '</div>' +
         planPeek(n3OfCase(c)) +
         '<label>방식</label><div class="seg" id="kMode">' +
         '<button data-v="1" class="'+(KOPT.ai?"on":"")+'">AI 환자와 대화<br><small>음성 인식 · Claude 채점</small></button>' +
@@ -2911,7 +2925,7 @@ function runKrAI(caseId){
   const tgt = caseSec(c), T = krTurns(c), checks = krChecks(c);
   const PT_N = T.filter(t => t.who === "pt").length;
   const NZ = n3OfCase(c);
-  openRun(cpre(c) + "한글 롤플레이 (AI 환자)", shortTitle(c));
+  CUEC = c; openRun(cpre(c) + "한글 롤플레이 (AI 환자)", shortTitle(c));
   resetAttempt();
   const W = { state:"pt", acc:0, seg:0, sec:0, timer:null, log:[], tok:0, ending:false, userStop:false, note:"", thinkMsg:"", ptEnd:false,
               used:new Set(), free:KOPT.free };
@@ -3305,7 +3319,7 @@ function runFull(caseId, from){
   const T = krTurns(c), checks = fullChecks(c);
   const PT_N = T.filter(t => t.who === "pt").length;
   const NZ = n3OfCase(c);                           // 과목별 PDF 시간분배표 (단계 → 블록)
-  openRun(cpre(c) + "전체 롤플레이", shortTitle(c));
+  CUEC = c; openRun(cpre(c) + "전체 롤플레이", shortTitle(c));
   resetAttempt();
   const W = { state:"ready", acc:0, seg:0, sec:0, timer:null, log:[], tok:0, ending:false, userStop:false, note:"", thinkMsg:"", ptEnd:false, warned:false, used:new Set(), free:FOPT.free };
   R.W = W;
@@ -3318,7 +3332,7 @@ function runFull(caseId, from){
   const drawReady = () => {
     const cue = c.cueCard || {};
     let h = readTimerHTML() + '<div class="topic"><div class="cd">'+esc(cpre(c))+'10분 롤플레이 전체 · 영어</div><div class="en">'+esc(shortTitle(c))+'</div>' +
-      (cue.setting ? '<div class="sc">'+esc(cue.setting)+(cue.tasks && cue.tasks.length ? '<br><b>Task:</b> '+cue.tasks.map(esc).join(" ") : "")+'</div>' : "") + phOfCase(c) + '</div>' + planPeek(NZ);
+      '</div>' + planPeek(NZ);
     if(!fullAIok()){
       h += '<p class="note" style="color:var(--red)">' + (!canMic() ? "이 브라우저는 음성 인식이 안 됩니다(크롬 · Edge 권장)." :
            !AI.key ? "Claude 키가 없습니다. 롤플레이 페이지(index.html)나 OSCE 확인 페이지에서 먼저 넣으세요." :
@@ -3942,7 +3956,7 @@ function runN3(code, from, blind){
   const LIMIT = 180;
   const N = { state:"ready", t0:0, sec:0, timer:null, note:"", blind:!!blind };
   R.N = N;
-  openRun("Reading time", "");          // 시험장처럼: 케이스 번호 · 이름 · 블록 수를 보여 주지 않는다
+  CUEC = null; openRun("Reading time", "");          // 시험장처럼: 케이스 번호 · 이름 · 블록 수를 보여 주지 않는다
   const back = () => R.n3From === "case" ? drawPick("case") : drawN3();
   const clock = () => {
     const left = Math.max(0, LIMIT - N.sec), cls = left <= 0 ? "over" : (left <= 30 ? "warn" : "");
@@ -4017,7 +4031,7 @@ function runN3(code, from, blind){
         (G.chatMsg ? '<span class="'+(/못|없/.test(G.chatMsg) ? "er" : "ok")+'" style="font-size:13px">'+esc(G.chatMsg)+'</span>' : "") + '</div></div></details>';
       h += '<h2>시간분배표와 비교 — 초록 = 씀, 빨강 = 빠짐</h2>' + n3KeyHTML(n, G.hit);
       h += '<h2>내 노트</h2><div class="heard" style="white-space:pre-wrap;font-family:var(--serif)">'+(note ? esc(note) : '<span class="er">쓴 내용이 없습니다.</span>')+'</div>' +
-        '<details style="margin-top:10px"><summary class="linkbtn">cue card 다시 보기</summary>'+cueHTML()+'</details>';
+        '<h2>Cue card</h2>' + cueHTML();
       $("runBody").innerHTML = h;
       document.querySelectorAll("#runBody .n3k").forEach(b => b.onclick = () => {
         if(G.busy) return;
@@ -4133,14 +4147,14 @@ function nextRandom(){
   if(!cand.length) cand = secs;
   const s = weightedPick(cand, x => weightOf(x.code, true), 1)[0];
   lastRand.push(s.code); lastRand = lastRand.slice(-Math.min(10, Math.floor(secs.length/2)));
-  R.sec = s; R.random = true; FROM = "rand";
+  R.sec = s; R.random = true; FROM = "rand"; CUEC = caseOfSec(s);
   opt.rKind === "whole" ? runWhole() : runDialog();
 }
 function startRandom(){
   const pool = randPool();
   if(opt.rKind === "sec" || opt.rKind === "whole") return nextRandom();
   const pick = weightedPick(pool.items, it => weightOf(it.id, false), 20);
-  R.random = true;
+  R.random = true; CUEC = null;   // 여러 케이스가 섞여 있어 큐카드 없음
   runDeck(shuffle(pick), opt.rKind === "var" ? "랜덤 · must-say · curveball" : "랜덤 · Dentist 문장", drawRand);
 }
 
