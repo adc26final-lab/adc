@@ -6,6 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#E9EDEC">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>ADC OSCE</title>
 <style>
   :root{
@@ -4159,6 +4162,9 @@ function startRandom(){
 }
 
 /* ── 시작 ── */
+if("serviceWorker" in navigator && location.protocol === "https:"){   // 설치형 앱(홈 화면 아이콘)용
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
 srcFromQuery();
 loadData();
 phLoad().then(() => {   // 사진을 다 읽기 전에 케이스 화면이 먼저 떴으면 다시 그려서 사진을 붙인다
