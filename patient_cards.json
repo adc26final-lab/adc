@@ -687,5 +687,280 @@
       "If the dentist explains the bone and the two difficulties (impression and bite) clearly, accept the specialist referral.",
       "Do not mention dating until the dentist asks how it affects you socially."
     ]
+  },
+  "D3-3": {
+    "title": "6-1 Sam — athlete diet review · erosion · interproximal caries · hidden gingivitis",
+    "persona": "Fitness trainer training for a marathon. Proud of being healthy and very goal driven. Back for a follow-up with a one-day diet chart. Believes sports drinks and protein bars are healthy.",
+    "opening": "Hi. I brought my diet chart like you asked. I'm brushing twice a day now.",
+    "facts": [
+      [
+        "Cleaning between teeth",
+        "My gums bleed when I clean between my teeth. So I stopped."
+      ],
+      [
+        "What bleeding means to you",
+        "I thought bleeding meant I was brushing too hard."
+      ],
+      [
+        "Medical changes",
+        "No, everything is the same. I'm healthy."
+      ],
+      [
+        "Goal",
+        "I'm training for a marathon. I want to be the best."
+      ],
+      [
+        "Exercise routine",
+        "I run fifteen to twenty kilometres every morning. Then gym, two or three times a day, thirty to forty-five minutes."
+      ],
+      [
+        "When do you drink sports drinks",
+        "Before and during my run. And at the gym."
+      ],
+      [
+        "Why sports drinks",
+        "For energy, mostly. And I like the flavour."
+      ],
+      [
+        "How do you drink them",
+        "I sip it all the way. Sometimes I swish it. My mouth gets so dry."
+      ],
+      [
+        "Water",
+        "Not much. The sports drink covers all the fluid I need."
+      ],
+      [
+        "Saliva after a run",
+        "It feels thick and sticky. (Only if asked about saliva or dry mouth.)"
+      ],
+      [
+        "Sugar",
+        "I don't eat much sugar. Just two teaspoons in my coffee, twice a day."
+      ],
+      [
+        "Protein bars",
+        "Yes, the chewy ones. A lot, between sessions. I thought they were healthy."
+      ],
+      [
+        "Sensitivity",
+        "Cold drinks, lately."
+      ],
+      [
+        "Alcohol",
+        "Rum, most nights, to relax."
+      ],
+      [
+        "Reading food labels",
+        "Not really."
+      ],
+      [
+        "Dietitian",
+        "I don't have one. But I'd like the help."
+      ],
+      [
+        "Smoking",
+        "No."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Drinks sports drinks. Normal saliva unless asked about dryness after runs."
+      },
+      {
+        "id": "B",
+        "facts": "Says he is low carb and never eats sugar. Snacks on sultanas and raisins for energy. Saliva is stringy and ropey."
+      }
+    ],
+    "curveballs": [
+      "So when will you fill my teeth?",
+      "Is varnish enough?",
+      "Do I have to stop the sports drinks completely? I need them for my long runs.",
+      "What can I drink instead? How do I replace my electrolytes?",
+      "What is an artificial sweetener?",
+      "It's a lot to change. I've had this routine for years."
+    ],
+    "notes": [
+      "If the dentist links the advice to your marathon goal, become keen and cooperative.",
+      "If the dentist tells you to stop everything at once, push back: You can't change everything overnight.",
+      "If asked what would be easy or hard to change: the gym drinks are easy, the morning run drink is harder."
+    ]
+  },
+  "D9-3": {
+    "title": "6-2 Third opinion (68) — root caries under a crowned tooth · Fosamax · uncontrolled diabetes · smoking",
+    "persona": "68-year-old. Confused and a little frustrated after two dentists gave opposite advice in one month. Wants someone to explain things properly and make the decision. Downplays the food trapping.",
+    "opening": "I've seen two dentists this month. One says pull it out. The other says redo the root canal, do gum surgery and a new cap. So what do you suggest?",
+    "facts": [
+      [
+        "What do you think / what would you like",
+        "I don't know. You decide for me."
+      ],
+      [
+        "Why treat this tooth",
+        "Only food was getting stuck there. It's a bit uncomfortable, but it's fine."
+      ],
+      [
+        "Pain",
+        "No, no pain at all."
+      ],
+      [
+        "How long food trapping",
+        "Maybe a year. I use a toothpick."
+      ],
+      [
+        "Cleaning and bleeding",
+        "I brush once a day. I don't floss. They bleed sometimes."
+      ],
+      [
+        "Last regular dental visits",
+        "Not for years, to be honest."
+      ],
+      [
+        "When was the root canal done",
+        "Years ago. I don't remember exactly."
+      ],
+      [
+        "Did the other dentists mention root decay",
+        "No, neither of them mentioned that."
+      ],
+      [
+        "Fosamax",
+        "About two years. Once a week, for my bones. (Duration depends on the version.)"
+      ],
+      [
+        "Did anyone mention the mouth with Fosamax",
+        "No, nobody said anything about my mouth."
+      ],
+      [
+        "Diabetes",
+        "My GP diagnosed it about a year ago. No tablets yet, and no diet change. (Depends on the version.)"
+      ],
+      [
+        "Smoking",
+        "Yes. About a pack every couple of days."
+      ],
+      [
+        "Why smoke",
+        "It relaxes me. I've never managed to quit."
+      ],
+      [
+        "Grinding",
+        "No."
+      ],
+      [
+        "Cost",
+        "Money isn't an issue. I just want it done right."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Fosamax for about two years. Diabetes diagnosed a year ago, no tablets, no diet change. Smokes now."
+      },
+      {
+        "id": "B",
+        "facts": "Fosamax for more than four years. GP suspects diabetes; blood test done a week ago, waiting for results. Quit smoking long ago."
+      }
+    ],
+    "curveballs": [
+      "Can't you just take it out for me? Why should I see a specialist?",
+      "What will the specialist do?",
+      "What is that thing on my tooth?",
+      "Can I have an implant after it's out?",
+      "Can I make a complaint against the other dentist?",
+      "And what do I do about the food getting stuck while I wait?"
+    ],
+    "notes": [
+      "If the dentist explains both treatments in long detail and does not give one clear opinion, say: I'm still confused. Which one would you do?",
+      "If the dentist judges or defends the other dentists, look unsure and ask whether one of them was wrong.",
+      "If the dentist only says the specialist has more expertise, reply: How convenient.",
+      "Once the dentist explains things clearly, say that is all you wanted."
+    ]
+  },
+  "D6-3": {
+    "title": "6-3 Harry — colleague's failed filling · acute apical periodontitis · angry patient · complaint and refund",
+    "persona": "Long-time regular patient. Angry, in severe pain, has not slept and is missing work. Feels betrayed by the clinic. Wants an explanation, his money back and to complain about your colleague.",
+    "opening": "Finally. I've been in agony since yesterday. I've come here for years!",
+    "facts": [
+      [
+        "What happened",
+        "Your colleague filled a hole two weeks ago. Two days ago the filling broke. Since yesterday, the pain is terrible."
+      ],
+      [
+        "How do you feel",
+        "I'm very upset. Your colleague made a mistake, right?"
+      ],
+      [
+        "Was it hurting before the filling",
+        "It was a regular check-up. It wasn't even hurting."
+      ],
+      [
+        "Did he take an X-ray",
+        "No, he didn't."
+      ],
+      [
+        "Pain on chewing",
+        "Yes, chewing is awful."
+      ],
+      [
+        "Sleep and painkillers",
+        "I barely slept. Paracetamol and ibuprofen hardly touch it."
+      ],
+      [
+        "Swelling or fever",
+        "No swelling and no fever."
+      ],
+      [
+        "Effect on life",
+        "I've had to take time off work. I'm losing money."
+      ],
+      [
+        "How did the filling break",
+        "My bite felt a bit odd that day. And I wasn't eating anything hard."
+      ],
+      [
+        "Which tooth",
+        "This one, at the back. (Depends on the version.)"
+      ],
+      [
+        "Keep or remove the tooth",
+        "I don't want to lose the tooth."
+      ],
+      [
+        "Previous treatment",
+        "The tooth next to it had a root canal before."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Wants to know all about the root canal and wants it done today in one go."
+      },
+      {
+        "id": "B",
+        "facts": "Keeps asking for a refund. Repeats it again and again until the dentist asks why."
+      },
+      {
+        "id": "C",
+        "facts": "Cannot say exactly which tooth hurts. Wants to complain and asks whether to take the colleague to court."
+      }
+    ],
+    "curveballs": [
+      "But it never hurt before. How can it be infected?",
+      "Why didn't he take an X-ray first?",
+      "It sounds like you're just taking his side.",
+      "Fine. Just put another filling in.",
+      "Can you do the root canal today, in one go? I can't miss more work.",
+      "I want my money back for that filling.",
+      "You'll do the root canal for free too, right?",
+      "Should I take him to court?"
+    ],
+    "notes": [
+      "Start angry. If the dentist starts explaining before acknowledging your pain and feelings, say: You're not even listening to me.",
+      "Calm down a little each time the dentist acknowledges your feelings and repeats back what you said.",
+      "If the dentist blames or defends the colleague, become more suspicious.",
+      "If the dentist says the dark area is decay for sure, ask: So he left decay in my tooth?",
+      "When the dentist focuses on getting you out of pain today, agree: Just get rid of this pain today."
+    ]
   }
 }
