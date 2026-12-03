@@ -2917,12 +2917,12 @@ function runKrAI(caseId){
   };
   const myTurn = () => {
     if(!alive()) return;
-    W.state = "me"; W.userStop = false; clockOn(); draw();
+    W.state = "me"; W.userStop = false; clockOn(); W.meAt = now(); W.meEnd = null; draw();
     listenStart({ ko:"", en:"" }, draw, { onFinish: onMyTurn, lang:"ko-KR" });
   };
   const myDone = () => {
     if(A.phase !== "listen") return;
-    W.userStop = true; clockOff();
+    W.meEnd = now(); W.userStop = true; clockOff();
     W.state = "think"; W.thinkMsg = AI.stt === "scribe" ? "받아쓰는 중…" : "환자가 생각 중…"; draw();
     A.redraw = () => { if(A.phase === "busy"){ W.thinkMsg = A.busyMsg || W.thinkMsg; draw(); } else if(A.phase === "idle" && A.err){ A.onFinish = null; onMyTurn(""); } };
     listenStop();
@@ -2931,17 +2931,17 @@ function runKrAI(caseId){
     said = (said || "").trim();
     if(!alive()) return;
     if(!W.userStop){                       // 인식이 저절로 멈췄다
-      if(said){ W.userStop = true; clockOff(); }
+      if(said){ W.meEnd = now(); W.userStop = true; clockOff(); }
       else { A.phase = "idle"; clockOff(); W.note = A.err || "음성 인식이 멈췄습니다. 다시 말해 주세요."; W.state = "idleMic"; draw(); return; }
     }
     W.note = "";
     if(!said){ W.note = A.err || "말을 알아듣지 못했습니다. 다시 말해 주세요."; W.state = "idleMic"; draw(); return; }
-    W.log.push({ who:"dr", en:said });
+    W.log.push(drRec(W, said, now()));
     W.state = "think"; W.thinkMsg = "환자가 생각 중…"; draw();
     warmStart("ko");
     let tok = 0;                           // 첫 문장이 오면 바로 말하기 시작 (나머지는 다 받은 뒤 이어서)
     const E = earlySpeaker("ko", f => { if(!alive()) return; W.state = "pt"; W.ptEnd = false; tok = ++W.tok; clockOn();
-      W.log.push({ who:"pt", en:f, early:true }); draw(); });
+      W.ptAt = now(); W.log.push({ who:"pt", en:f, early:true, at:W.ptAt }); draw(); });
     let reply;
     try{ reply = await patientReplyKr(c, W.log.filter(x => !x.early), W.used, W.free, E.feed); }
     catch(e){ warmStop(); if(!alive()) return; W.log = W.log.filter(x => !x.early); W.note = "환자 대답 실패: " + e.message; W.state = "idleMic"; draw(); return; }
@@ -2951,7 +2951,7 @@ function runKrAI(caseId){
     // 마무리: 내 말이 3번 이상일 때만 환자의 <<END>>를 받는다. 안전장치로 환자 차례가 너무 많아지면 끝낸다.
     const drN = W.log.filter(x => x.who === "dr").length;
     const end = (reply.end && drN >= 3) || W.log.filter(x => x.who === "pt").length + 1 >= PT_N + (W.free ? 25 : 15);
-    if(reply.text) W.log.push({ who:"pt", en:reply.text, tag:reply.tag });
+    if(reply.text) W.log.push({ who:"pt", en:reply.text, tag:reply.tag, at:E.started ? W.ptAt : now() });
     if(E.started){
       if(tok !== W.tok || W.state !== "pt") return;      // 그 사이 건너뛰기를 눌렀다
       W.ptEnd = !!end; draw();
@@ -2962,9 +2962,9 @@ function runKrAI(caseId){
   const endAll = () => {
     if(!alive()) return;
     W.tok++; stopSpeak();
-    if(A.phase === "listen" && W.state === "me"){   // 내 차례에 말하던 중이면 지금까지 말한 것을 기록하고 끝낸다 (환자가 마무리할 때 마지막 말이 두 번 남지 않게)
+    if(A.phase === "listen" && W.state === "me"){ W.meEnd = now();   // 내 차례에 말하던 중이면 지금까지 말한 것을 기록하고 끝낸다 (환자가 마무리할 때 마지막 말이 두 번 남지 않게)
       W.state = "think"; W.thinkMsg = "마무리 중…"; draw();
-      A.onFinish = said => { said = (said || "").trim(); if(said) W.log.push({ who:"dr", en:said }); finishAll(); };
+      A.onFinish = said => { said = (said || "").trim(); if(said) W.log.push(drRec(W, said, now())); finishAll(); };
       A.redraw = () => { if(A.phase === "idle" && A.err){ A.onFinish = null; finishAll(); } };
       listenStop();
     }else finishAll();
@@ -2981,7 +2981,7 @@ function runKrAI(caseId){
     saveST();
     openRun(cpre(c) + "한글 롤플레이 결과", shortTitle(c));
     R.W = W;
-    const copyTexts = { conv: () => "[한국어 롤플레이 대화] " + cpre(c) + shortTitle(c) + " · " + mmssT(W.sec) + "\n\n" + convText(W.log),
+    const copyTexts = { conv: () => "[한국어 롤플레이 대화] " + cpre(c) + shortTitle(c) + " · " + mmssT(W.sec) + "\n\n" + convText(W.log, null, true),
                         prompt: () => krCopyPrompt(c, checks, W.log, W.sec) };
     const said = W.log.some(x => x.who === "dr");
     const first = SECS.find(x => x.caseId === c.id && x.idx === 0);
@@ -3036,7 +3036,7 @@ function runKrAI(caseId){
   W.timer = setInterval(() => { W.sec = now(); krTick(W.sec, tgt); }, 250);
   clockOn();
   const first = T[0];
-  if(first && first.who === "pt"){ const t = koLine(first); W.used.add(1); W.log.push({ who:"pt", en:t, tag:"[1]" }); patientSays(t, false); }
+  if(first && first.who === "pt"){ const t = koLine(first); W.used.add(1); W.log.push({ who:"pt", en:t, tag:"[1]", at:0 }); patientSays(t, false); }
   else myTurn();
 }
 
@@ -3342,12 +3342,12 @@ function runFull(caseId, from){
   };
   const myTurn = () => {
     if(!alive()) return;
-    W.state = "me"; W.userStop = false; clockOn(); draw();
+    W.state = "me"; W.userStop = false; clockOn(); W.meAt = now(); W.meEnd = null; draw();
     listenStart({ ko:"", en:"" }, draw, { onFinish: onMyTurn });
   };
   const myDone = () => {
     if(A.phase !== "listen") return;
-    W.userStop = true; clockOff();
+    W.meEnd = now(); W.userStop = true; clockOff();
     W.state = "think"; W.thinkMsg = AI.stt === "scribe" ? "받아쓰는 중…" : "환자가 생각 중…"; draw();
     A.redraw = () => { if(A.phase === "busy"){ W.thinkMsg = A.busyMsg || W.thinkMsg; draw(); } else if(A.phase === "idle" && A.err){ A.onFinish = null; onMyTurn(""); } };
     listenStop();
@@ -3356,17 +3356,17 @@ function runFull(caseId, from){
     said = (said || "").trim();
     if(!alive()) return;
     if(!W.userStop){                       // 인식이 저절로 멈췄다
-      if(said){ W.userStop = true; clockOff(); }
+      if(said){ W.meEnd = now(); W.userStop = true; clockOff(); }
       else { A.phase = "idle"; clockOff(); W.note = A.err || "음성 인식이 멈췄습니다. 다시 말해 주세요."; W.state = "idleMic"; draw(); return; }
     }
     W.note = "";
     if(!said){ W.note = A.err || "말을 알아듣지 못했습니다. 다시 말해 주세요."; W.state = "idleMic"; draw(); return; }
-    W.log.push({ who:"dr", en:said });
+    W.log.push(drRec(W, said, now()));
     W.state = "think"; W.thinkMsg = "환자가 생각 중…"; draw();
     warmStart("pt");
     let tok = 0;                           // 첫 문장이 오면 바로 말하기 시작 (나머지는 다 받은 뒤 이어서)
     const E = earlySpeaker("pt", f => { if(!alive()) return; W.state = "pt"; W.ptEnd = false; tok = ++W.tok; clockOn();
-      W.log.push({ who:"pt", en:f, early:true }); draw(); });
+      W.ptAt = now(); W.log.push({ who:"pt", en:f, early:true, at:W.ptAt }); draw(); });
     let reply;
     try{ reply = await patientReplyFull(c, W.log.filter(x => !x.early), now(), W.used, W.free, E.feed); }
     catch(e){ warmStop(); if(!alive()) return; W.log = W.log.filter(x => !x.early); W.note = "환자 대답 실패: " + e.message; W.state = "idleMic"; draw(); return; }
@@ -3375,7 +3375,7 @@ function runFull(caseId, from){
     const drN = W.log.filter(x => x.who === "dr").length;
     if(reply.line) W.used.add(reply.line);
     const end = (reply.end && drN >= 3) || W.log.filter(x => x.who === "pt").length + 1 >= PT_N + (W.free ? 30 : 15);
-    if(reply.text) W.log.push({ who:"pt", en:reply.text, tag:reply.tag });
+    if(reply.text) W.log.push({ who:"pt", en:reply.text, tag:reply.tag, at:E.started ? W.ptAt : now() });
     if(E.started){
       if(tok !== W.tok || W.state !== "pt") return;      // 그 사이 건너뛰기를 눌렀다
       W.ptEnd = !!end; draw();
@@ -3386,9 +3386,9 @@ function runFull(caseId, from){
   const endAll = () => {
     if(!alive()) return;
     W.tok++; stopSpeak();
-    if(A.phase === "listen" && W.state === "me"){   // 말하던 중이면 지금까지 말한 것을 기록하고 끝낸다
+    if(A.phase === "listen" && W.state === "me"){ W.meEnd = now();   // 말하던 중이면 지금까지 말한 것을 기록하고 끝낸다
       W.state = "think"; W.thinkMsg = "마무리 중…"; draw();
-      A.onFinish = said => { said = (said || "").trim(); if(said) W.log.push({ who:"dr", en:said }); finishAll(); };
+      A.onFinish = said => { said = (said || "").trim(); if(said) W.log.push(drRec(W, said, now())); finishAll(); };
       A.redraw = () => { if(A.phase === "idle" && A.err){ A.onFinish = null; finishAll(); } };
       listenStop();
     }else finishAll();
@@ -3404,7 +3404,7 @@ function runFull(caseId, from){
     saveST();
     openRun(cpre(c) + "전체 롤플레이 결과", shortTitle(c));
     R.W = W;
-    const copyTexts = { conv: () => "[영어 롤플레이 대화] " + cpre(c) + shortTitle(c) + " · " + mmssT(W.sec) + "\n\n" + convText(W.log),
+    const copyTexts = { conv: () => "[영어 롤플레이 대화] " + cpre(c) + shortTitle(c) + " · " + mmssT(W.sec) + "\n\n" + convText(W.log, null, true),
                         prompt: () => fullCopyPrompt(c, checks, W.log, W.sec) };
     const said = W.log.some(x => x.who === "dr");
     const showGrading = msg => {
@@ -3446,7 +3446,7 @@ function runFull(caseId, from){
     W.timer = setInterval(tick, 250);
     clockOn();
     const first = T[0];
-    if(first && first.who === "pt"){ const t = untag(first.en); W.log.push({ who:"pt", en:t, tag:"[1]" }); W.used.add(1); patientSays(t, false); }
+    if(first && first.who === "pt"){ const t = untag(first.en); W.log.push({ who:"pt", en:t, tag:"[1]", at:0 }); W.used.add(1); patientSays(t, false); }
     else myTurn();
   };
   readTimerStart();
@@ -3834,8 +3834,24 @@ function wireCopy(texts){
     setTimeout(() => { b.textContent = lb; }, 2500);
   });
 }
-function convText(log, me){
-  return log.map(x => (x.who === "dr" ? (me || "Dentist") + ": " : "Patient: ") + x.en).join("\n");
+/* 롤플레이 내 말 기록: at = 말하기 시작한 때(10분 시계, 환자 생각하는 동안은 시계가 멈춤), dur = 말한 시간(초) */
+function drRec(W, said, t){
+  const at = typeof W.meAt === "number" ? W.meAt : null;
+  const end = typeof W.meEnd === "number" ? W.meEnd : t;
+  W.meEnd = null;
+  return at === null ? { who:"dr", en:said } : { who:"dr", en:said, at:at, dur:Math.max(0, end - at) };
+}
+/* timed: 대화 복사 때만 — 줄마다 [시작 시각], 내 말에는 말한 시간, 끝에 합계 */
+function convText(log, me, timed){
+  const ts = x => timed && typeof x.at === "number" ? "[" + mmss(x.at) + "] " : "";
+  const body = log.map(x => ts(x) + (x.who === "dr" ? (me || "Dentist") + (timed && typeof x.dur === "number" ? " (" + Math.round(x.dur) + "초)" : "") + ": " : "Patient: ") + x.en).join("\n");
+  if(!timed) return body;
+  const mine = log.filter(x => x.who === "dr" && typeof x.dur === "number");
+  if(!mine.length) return body;
+  const tot = mine.reduce((a, x) => a + Math.round(x.dur), 0), words = mine.reduce((a, x) => a + (x.en.match(/\S+/g) || []).length, 0);
+  return body + "\n\n[시간] 시각은 10분 타이머 기준 (환자가 생각하는 동안은 멈춤) · 괄호 안은 내가 말한 시간\n" +
+    "내가 말한 시간 합계 " + mmss(tot) + " · " + mine.length + "차례 · 한 차례 평균 " + Math.round(tot / mine.length) + "초" +
+    (tot > 0 ? " · 분당 " + Math.round(words / (tot / 60)) + "단어(어절)" : "");
 }
 function convHTML(log, open){
   return '<details'+(open ? " open" : "")+' style="margin-top:10px"><summary class="linkbtn">오늘 대화 전체 ('+log.length+'줄)</summary>' +
