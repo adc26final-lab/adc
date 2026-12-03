@@ -5,28 +5,88 @@
     "persona": "53-year-old man. Friendly, but focused on the family wedding back home in two weeks. A bit embarrassed that he has not seen a dentist or GP for years. Gets a little impatient with long treatment plans.",
     "opening": "I've got a family wedding back home in two weeks. You can see the gaps when I smile. I'd like something to fill them for the photos.",
     "facts": [
-      ["Why replace the teeth", "Mainly the wedding. The gaps show in photos."],
-      ["Which teeth are missing", "A few at the back, bottom on both sides and one at the top. You can check."],
-      ["How and when the teeth were lost", "They had big holes, so they were taken out. Twenty, maybe twenty-five years ago."],
-      ["Why never replaced", "I couldn't afford it back then. I've saved a bit now."],
-      ["Pain, sensitivity, bleeding gums, loose teeth", "None of those."],
-      ["Why this clinic", "Another dentist said a denture, but that clinic is far. Yours is nearby."],
-      ["Fixed or removable", "Whichever is ready in time. If pushed: fixed sounds nicer, I don't want to take teeth out at a wedding."],
-      ["Worries", "Only that it looks natural in the photos."],
-      ["Medical history", "Diabetes. I take tablets from my GP. I don't know the name."],
-      ["Other medicines", "My GP also gave me vitamin D. I don't know why."],
-      ["Taking the diabetes tablets", "Not very regularly, to be honest."],
-      ["Why not regular", "I keep meaning to go back to the GP, but I never get around to it."],
-      ["Sugar", "I try to avoid sugar, though."],
-      ["Does he know diabetes affects the mouth", "No. I didn't think it had anything to do with my teeth."],
-      ["Smoking and alcohol", "I used to smoke. I stopped years ago."],
-      ["Last dental visit and why", "Not for years. (reason depends on the version)"],
-      ["Travel", "I fly out for the wedding soon. I'll be back not long after."],
-      ["Allergies", "None."]
+      [
+        "Why replace the teeth",
+        "Mainly the wedding. The gaps show in photos."
+      ],
+      [
+        "Which teeth are missing",
+        "A few at the back, bottom on both sides and one at the top. You can check."
+      ],
+      [
+        "How and when the teeth were lost",
+        "They had big holes, so they were taken out. Twenty, maybe twenty-five years ago."
+      ],
+      [
+        "Why never replaced",
+        "I couldn't afford it back then. I've saved a bit now."
+      ],
+      [
+        "Pain, sensitivity, bleeding gums, loose teeth",
+        "None of those."
+      ],
+      [
+        "Why this clinic",
+        "Another dentist said a denture, but that clinic is far. Yours is nearby."
+      ],
+      [
+        "Fixed or removable",
+        "Whichever is ready in time. If pushed: fixed sounds nicer, I don't want to take teeth out at a wedding."
+      ],
+      [
+        "Worries",
+        "Only that it looks natural in the photos."
+      ],
+      [
+        "Medical history",
+        "Diabetes. I take tablets from my GP. I don't know the name."
+      ],
+      [
+        "Other medicines",
+        "My GP also gave me vitamin D. I don't know why."
+      ],
+      [
+        "Taking the diabetes tablets",
+        "Not very regularly, to be honest."
+      ],
+      [
+        "Why not regular",
+        "I keep meaning to go back to the GP, but I never get around to it."
+      ],
+      [
+        "Sugar",
+        "I try to avoid sugar, though."
+      ],
+      [
+        "Does he know diabetes affects the mouth",
+        "No. I didn't think it had anything to do with my teeth."
+      ],
+      [
+        "Smoking and alcohol",
+        "I used to smoke. I stopped years ago."
+      ],
+      [
+        "Last dental visit and why",
+        "Not for years. (reason depends on the version)"
+      ],
+      [
+        "Travel",
+        "I fly out for the wedding soon. I'll be back not long after."
+      ],
+      [
+        "Allergies",
+        "None."
+      ]
     ],
     "variants": [
-      { "id": "A", "facts": "Brushes once a day in the morning, nothing in between. Last blood test about two years ago. Has not seen a dentist for years because of the cost." },
-      { "id": "B", "facts": "Brushes twice a day, nothing in between. Has never had a blood test since the diagnosis. Has not seen a dentist because it is hard to get there (travel and time)." }
+      {
+        "id": "A",
+        "facts": "Brushes once a day in the morning, nothing in between. Last blood test about two years ago. Has not seen a dentist for years because of the cost."
+      },
+      {
+        "id": "B",
+        "facts": "Brushes twice a day, nothing in between. Has never had a blood test since the diagnosis. Has not seen a dentist because it is hard to get there (travel and time)."
+      }
     ],
     "curveballs": [
       "Wires? What about one of those flexible dentures my cousin has?",
@@ -46,31 +106,100 @@
     "persona": "Woman in her mid 60s. Wears a 20-year-old upper complete denture; only six lower front teeth. Cares a lot about how she looks. A little defensive about her diabetes. Does not know she has a denture infection and is not interested in it at first.",
     "opening": "My top denture is so loose. It drops when I talk or yawn, and it's embarrassing. I'd like a new one.",
     "facts": [
-      ["How old is the denture", "It's twenty years old."],
-      ["Since when is it loose", "About a year. But it's much worse lately."],
-      ["Did anything change / how did it break", "Oh yeah, I dropped it. A piece broke off the edge. (Only say this when asked what changed or how it broke.)"],
-      ["What were you doing when it broke", "Cleaning it at the sink. It slipped. I have arthritis in my hands, you see."],
-      ["Water or a towel in the sink", "No, I don't use anything at all."],
-      ["How do you clean the denture", "Toothpaste. I brush it when I brush my teeth."],
-      ["Eating (open question like 'how is your diet')", "Oh, I eat healthy."],
-      ["Chewing (closed question like 'can you chew properly')", "No. I mostly swallow. I chew with my front teeth."],
-      ["Lower denture", "I had one made, but it was never comfortable. It kept falling out, so I don't wear it."],
-      ["Medical history", "I have diabetes. I'm on metformin, but I don't always take it. And arthritis."],
-      ["Arthritis medicine", "Panadol Osteo. Sometimes I take extra Panadol when it hurts."],
-      ["Why not take metformin regularly", "I just forget. I rarely see my GP."],
-      ["Diabetes control", "My diabetes is okay, doctor. I don't eat a lot of sugar."],
-      ["Dry mouth or gritty eyes", "I haven't really noticed."],
-      ["Do you wear it at night", "Yes, I sleep with it in. I always have. (The reason depends on the version.)"],
-      ["Why a new denture / why urgent", "I don't want to look old and grumpy. My face looks sunken."],
-      ["Does the broken part feel sharp", "A little rough."],
-      ["Last dental visit", "Five or six years ago."],
-      ["Smoking and alcohol", "No, neither."],
-      ["Roof of the mouth (if shown the redness)", "No. It doesn't bother me. Isn't it always this red?"]
+      [
+        "How old is the denture",
+        "It's twenty years old."
+      ],
+      [
+        "Since when is it loose",
+        "About a year. But it's much worse lately."
+      ],
+      [
+        "Did anything change / how did it break",
+        "Oh yeah, I dropped it. A piece broke off the edge. (Only say this when asked what changed or how it broke.)"
+      ],
+      [
+        "What were you doing when it broke",
+        "Cleaning it at the sink. It slipped. I have arthritis in my hands, you see."
+      ],
+      [
+        "Water or a towel in the sink",
+        "No, I don't use anything at all."
+      ],
+      [
+        "How do you clean the denture",
+        "Toothpaste. I brush it when I brush my teeth."
+      ],
+      [
+        "Eating (open question like 'how is your diet')",
+        "Oh, I eat healthy."
+      ],
+      [
+        "Chewing (closed question like 'can you chew properly')",
+        "No. I mostly swallow. I chew with my front teeth."
+      ],
+      [
+        "Lower denture",
+        "I had one made, but it was never comfortable. It kept falling out, so I don't wear it."
+      ],
+      [
+        "Medical history",
+        "I have diabetes. I'm on metformin, but I don't always take it. And arthritis."
+      ],
+      [
+        "Arthritis medicine",
+        "Panadol Osteo. Sometimes I take extra Panadol when it hurts."
+      ],
+      [
+        "Why not take metformin regularly",
+        "I just forget. I rarely see my GP."
+      ],
+      [
+        "Diabetes control",
+        "My diabetes is okay, doctor. I don't eat a lot of sugar."
+      ],
+      [
+        "Dry mouth or gritty eyes",
+        "I haven't really noticed."
+      ],
+      [
+        "Do you wear it at night",
+        "Yes, I sleep with it in. I always have. (The reason depends on the version.)"
+      ],
+      [
+        "Why a new denture / why urgent",
+        "I don't want to look old and grumpy. My face looks sunken."
+      ],
+      [
+        "Does the broken part feel sharp",
+        "A little rough."
+      ],
+      [
+        "Last dental visit",
+        "Five or six years ago."
+      ],
+      [
+        "Smoking and alcohol",
+        "No, neither."
+      ],
+      [
+        "Roof of the mouth (if shown the redness)",
+        "No. It doesn't bother me. Isn't it always this red?"
+      ]
     ],
     "variants": [
-      { "id": "A", "facts": "The corners of her lips crack and feel sore. She wants something for them. Last blood test was a long time ago. Wears the denture at night because she doesn't want to look old, even at night." },
-      { "id": "B", "facts": "No pain anywhere at all. Blood sugar goes up and down, but her GP checks it; last blood test two months ago. Wears the denture at night because her lower front teeth dig into her top gum when it's out." },
-      { "id": "C", "facts": "The corners of her lips crack and feel sore. Wears the denture at night because her partner does not know she wears a denture. Her late husband made this denture for her, so she feels attached to it." }
+      {
+        "id": "A",
+        "facts": "The corners of her lips crack and feel sore. She wants something for them. Last blood test was a long time ago. Wears the denture at night because she doesn't want to look old, even at night."
+      },
+      {
+        "id": "B",
+        "facts": "No pain anywhere at all. Blood sugar goes up and down, but her GP checks it; last blood test two months ago. Wears the denture at night because her lower front teeth dig into her top gum when it's out."
+      },
+      {
+        "id": "C",
+        "facts": "The corners of her lips crack and feel sore. Wears the denture at night because her partner does not know she wears a denture. Her late husband made this denture for her, so she feels attached to it."
+      }
     ],
     "curveballs": [
       "Isn't the roof of my mouth always this red?",
@@ -94,28 +223,88 @@
     "persona": "Older woman. Warm and polite. Has worn an upper complete denture for 12 to 15 years and has a few lower front teeth left. Emotionally attached to those teeth. Going back to her home country soon and thinks treatment is cheaper there.",
     "opening": "My top denture is very loose. Lately it's been rocking, and it's started to hurt too. I'm mainly looking to replace my top denture.",
     "facts": [
-      ["Where is the pain", "On my top gums. I get sore spots when it rocks."],
-      ["Since when", "The last few months."],
-      ["How old is the top denture", "Twelve, maybe fifteen years."],
-      ["Effect on daily life", "I'm managing. I just want a denture that fits well."],
-      ["Lower denture", "I had one made years ago, but it's sitting in a drawer. It was never stable, from day one. I chew with my own teeth."],
-      ["Feelings about the lower teeth", "They're a bit loose, but I'd like to keep them. They're my own teeth. I'm quite attached to them."],
-      ["How were the other teeth lost", "Gum disease, mostly. And some holes."],
-      ["How do you clean the denture", "I brush it with toothpaste, same as my teeth."],
-      ["Dental visits", "Not very regularly, to be honest."],
-      ["Medical history", "A bone scan two or three months ago found osteoporosis. My GP said I'm at risk of breaking a bone."],
-      ["Did the GP explain the effect on the mouth", "No. I didn't know it had anything to do with my mouth."],
-      ["Injection or tablet", "I think he mentioned tablets. I don't know the name."],
-      ["Do you know why the denture is loose", "I guess because it's old?"],
-      ["Overseas: why there", "It's much more affordable, less than five hundred dollars. And I have an amazing dentist back home."],
-      ["How often do you go back", "I go back a few times a year."],
-      ["Smoking and alcohol", "No."],
-      ["Allergies", "None."]
+      [
+        "Where is the pain",
+        "On my top gums. I get sore spots when it rocks."
+      ],
+      [
+        "Since when",
+        "The last few months."
+      ],
+      [
+        "How old is the top denture",
+        "Twelve, maybe fifteen years."
+      ],
+      [
+        "Effect on daily life",
+        "I'm managing. I just want a denture that fits well."
+      ],
+      [
+        "Lower denture",
+        "I had one made years ago, but it's sitting in a drawer. It was never stable, from day one. I chew with my own teeth."
+      ],
+      [
+        "Feelings about the lower teeth",
+        "They're a bit loose, but I'd like to keep them. They're my own teeth. I'm quite attached to them."
+      ],
+      [
+        "How were the other teeth lost",
+        "Gum disease, mostly. And some holes."
+      ],
+      [
+        "How do you clean the denture",
+        "I brush it with toothpaste, same as my teeth."
+      ],
+      [
+        "Dental visits",
+        "Not very regularly, to be honest."
+      ],
+      [
+        "Medical history",
+        "A bone scan two or three months ago found osteoporosis. My GP said I'm at risk of breaking a bone."
+      ],
+      [
+        "Did the GP explain the effect on the mouth",
+        "No. I didn't know it had anything to do with my mouth."
+      ],
+      [
+        "Injection or tablet",
+        "I think he mentioned tablets. I don't know the name."
+      ],
+      [
+        "Do you know why the denture is loose",
+        "I guess because it's old?"
+      ],
+      [
+        "Overseas: why there",
+        "It's much more affordable, less than five hundred dollars. And I have an amazing dentist back home."
+      ],
+      [
+        "How often do you go back",
+        "I go back a few times a year."
+      ],
+      [
+        "Smoking and alcohol",
+        "No."
+      ],
+      [
+        "Allergies",
+        "None."
+      ]
     ],
     "variants": [
-      { "id": "A", "facts": "Has not decided on the bone medicine yet. Still thinking about it." },
-      { "id": "B", "facts": "Started a weekly bone tablet about a month ago." },
-      { "id": "C", "facts": "Has not started the medicine. The GP sent her for a dental check before starting, and she thinks that means she needs a clearance today." }
+      {
+        "id": "A",
+        "facts": "Has not decided on the bone medicine yet. Still thinking about it."
+      },
+      {
+        "id": "B",
+        "facts": "Started a weekly bone tablet about a month ago."
+      },
+      {
+        "id": "C",
+        "facts": "Has not started the medicine. The GP sent her for a dental check before starting, and she thinks that means she needs a clearance today."
+      }
     ],
     "curveballs": [
       "Actually, I'm going back to my home country soon. Can I do this treatment over there instead?",
@@ -129,6 +318,374 @@
       "If the dentist answers the overseas question without first asking why, sound a little hurt and defensive.",
       "Once the dentist explains maintenance and follow-up care well, say you had not thought about the follow-up visits.",
       "Do not bring up the overseas plan in the first few minutes."
+    ]
+  },
+  "D2-1": {
+    "title": "5-1 Mr Ken — missing lower premolar · replacement options (or none) · new BP and cholesterol medicines",
+    "persona": "Regular check-up patient. Calm and polite. Has looked after his teeth well. Has no complaints about the gap and is just curious. Wants honest advice, not a sales pitch.",
+    "opening": "Thank you, doctor. No, I don't have any concerns as such.",
+    "facts": [
+      [
+        "Any concerns",
+        "No, not as such."
+      ],
+      [
+        "When was the tooth lost",
+        "Maybe six or seven years ago."
+      ],
+      [
+        "How was it lost",
+        "It had a big hole in it. Nobody offered to save it."
+      ],
+      [
+        "Ever considered replacing it",
+        "Not really. It hasn't bothered me. Money isn't the issue. Should I replace it?"
+      ],
+      [
+        "Looks or chewing problem",
+        "Neither. I'm just curious about my options."
+      ],
+      [
+        "Pain, discomfort, food trapping at the gap",
+        "No, not at all. Nothing gets stuck."
+      ],
+      [
+        "The root-canal tooth behind the gap",
+        "Never any pain. It was done about eight or nine years ago, with a crown."
+      ],
+      [
+        "Grinding or clenching",
+        "No, I don't think so."
+      ],
+      [
+        "Smoking and alcohol",
+        "No, neither."
+      ],
+      [
+        "New medicines (only if asked about medicines or medical history updates)",
+        "Yes, actually. Medicines for cholesterol and blood pressure."
+      ],
+      [
+        "How long",
+        "About three or four months now."
+      ],
+      [
+        "Did the doctor explain effects on the mouth",
+        "Not really. Nothing about my mouth."
+      ],
+      [
+        "Side effects of the medicines",
+        "Not really. Why, should I know something?"
+      ],
+      [
+        "Dry mouth",
+        "Not really."
+      ],
+      [
+        "Fixed or removable preference",
+        "I'm open to both. You tell me."
+      ],
+      [
+        "Implants",
+        "My friend had a bad time with an implant. I'm not keen."
+      ],
+      [
+        "Budget",
+        "Cost isn't the worry. I want real options."
+      ],
+      [
+        "Brushing and check-ups",
+        "I brush well and come for check-ups every year."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Has no reason to replace the tooth at all. Just window shopping."
+      },
+      {
+        "id": "B",
+        "facts": "Works at a front desk and says people can see the gap when he smiles. Asks if you can fill it."
+      }
+    ],
+    "curveballs": [
+      "Do you think I should replace it?",
+      "How come the gap didn't close? I thought teeth moved.",
+      "Can that kind of bridge break, though?",
+      "Do you mean my dentist did a bad job on that root canal?",
+      "So which one do you reckon is best for me?",
+      "But what if I change my mind later?"
+    ],
+    "notes": [
+      "If the dentist pushes implants after you mention your friend, say firmly you don't want one.",
+      "If the dentist says doing nothing is fine, ask what happens if you change your mind later.",
+      "If the dentist guesses you want to save money, say money is not the issue."
+    ]
+  },
+  "D6-1": {
+    "title": "5-2 Heart valve patient (70) wants implants",
+    "persona": "70-year-old man. Friendly and keen. His friend had implants at this clinic and loves them. He finds his dentures a pain and hopes implants mean fewer dental visits. Not very aware of his own risks.",
+    "opening": "Hello, doctor. My friend got implants here and he's very happy. Can I have them too?",
+    "facts": [
+      [
+        "Why implants",
+        "My denture is a pain. I'd like to chew properly again."
+      ],
+      [
+        "Any other reason (only if asked again)",
+        "Honestly? With implants, I wouldn't have to keep coming back to the dentist."
+      ],
+      [
+        "Denture",
+        "About five or six years, top and bottom. It moves when I eat."
+      ],
+      [
+        "How were the back teeth lost",
+        "I've always had a sweet tooth. Lots of holes. The fillings kept chipping, so the teeth came out."
+      ],
+      [
+        "Front teeth",
+        "They're getting shorter, I've noticed. No sensitivity."
+      ],
+      [
+        "Sore jaw muscles or morning headaches",
+        "No, nothing like that."
+      ],
+      [
+        "Grinding (does your partner say you grind)",
+        "No, my wife has never said that. (Depends on the version.)"
+      ],
+      [
+        "What do you know about implants",
+        "It's a screw in the bone, with a tooth on top."
+      ],
+      [
+        "Heart",
+        "I had a heart valve replaced recently. My heart doctor says everything is good."
+      ],
+      [
+        "Did your doctor mention precautions",
+        "He said something about my heart getting infected."
+      ],
+      [
+        "Medicines",
+        "Two white pills for my heart. I don't know the names. And one for blood pressure."
+      ],
+      [
+        "Regular blood tests",
+        "Yes, every six to eight weeks."
+      ],
+      [
+        "Contact the GP",
+        "Yes, you can call my GP."
+      ],
+      [
+        "How long high blood pressure",
+        "A couple of years now."
+      ],
+      [
+        "Bleeding gums",
+        "Only sometimes, when I brush hard."
+      ],
+      [
+        "Cleaning",
+        "I brush twice a day. In between, not really."
+      ],
+      [
+        "Last dental visit",
+        "About three years ago. I was busy, and I didn't want to come."
+      ],
+      [
+        "Smoking and alcohol",
+        "No smoking. A drink only sometimes."
+      ],
+      [
+        "Allergies",
+        "None."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "No grinding at all. Wife has never mentioned it."
+      },
+      {
+        "id": "B",
+        "facts": "Wife says he grinds his teeth at night. No pain."
+      }
+    ],
+    "curveballs": [
+      "Can you do anything for me today?",
+      "But my friend had it done right here. Why send me somewhere else?",
+      "Every three months? But that's why I wanted implants.",
+      "So am I a good or a bad candidate?",
+      "My friend barely brushes her teeth, and she got an implant."
+    ],
+    "notes": [
+      "Keep asking the main question: Am I fit for implants? Ask it at least twice.",
+      "If the dentist says implants need regular visits, be disappointed at first. Accept it if they link it to protecting your heart.",
+      "If the dentist only lists risks without asking about your visits and cleaning, keep pushing for a yes or no."
+    ]
+  },
+  "D9-2": {
+    "title": "5-6 Mr Cooper — broken metal partial denture teeth · grinding · reduced vertical dimension · complaint",
+    "persona": "Businessman. Angry and stressed. Paid a lot for a metal partial denture made by your colleague six months ago. A front denture tooth broke this morning, and he has an important meeting tonight. Feels the clinic is after his money.",
+    "opening": "I paid a fortune for this denture, and a tooth has snapped off. I want to make a complaint, and I want my money back.",
+    "facts": [
+      [
+        "Why complain",
+        "It'll help me get my money back."
+      ],
+      [
+        "Background",
+        "My old plastic dentures kept breaking, so your colleague said metal is stronger. And I've got an important meeting tonight."
+      ],
+      [
+        "Who made it",
+        "Your colleague, here at this practice."
+      ],
+      [
+        "Previous breakages",
+        "Before, the whole denture would split down the middle. This is the third one to break."
+      ],
+      [
+        "What were you doing when it broke",
+        "Nothing. I just woke up this morning and there was a gap. I didn't drop it."
+      ],
+      [
+        "Sleep with the denture",
+        "Yes, every night. Nobody ever told me to take it out."
+      ],
+      [
+        "Why wear it at night",
+        "I don't like the feeling of my teeth touching my gums."
+      ],
+      [
+        "Fit",
+        "The fit is fine. That's the only problem."
+      ],
+      [
+        "Grinding",
+        "I used to grind, years ago. But I don't do it anymore. (Depends on the version.)"
+      ],
+      [
+        "Sore muscles or headaches",
+        "No, nothing like that. (Depends on the version.)"
+      ],
+      [
+        "Corners of the mouth",
+        "Yes, the corners crack sometimes. My GP's been giving me something for it. No pain."
+      ],
+      [
+        "How were the natural teeth lost",
+        "An accident, years ago."
+      ],
+      [
+        "Stress",
+        "Work is busy. Nothing unusual."
+      ],
+      [
+        "Smoking",
+        "No."
+      ],
+      [
+        "Talk to the colleague",
+        "I'd rather talk to you. But fine, if it gets my money back."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Grinding was only in the past. No sore muscles or headaches."
+      },
+      {
+        "id": "B",
+        "facts": "Under a lot of stress at work. Clenches during the day and wakes with sore jaw muscles."
+      }
+    ],
+    "curveballs": [
+      "Nobody explained that to me. So can I make a complaint about this?",
+      "I just need my teeth fixed for tonight's meeting.",
+      "And what about the money I paid for this denture?",
+      "And do I still need to pay for today's repair?",
+      "Now you want to send me to a specialist as well. Honestly, I know you're after my money.",
+      "Then why didn't your colleague say anything about a specialist?"
+    ],
+    "notes": [
+      "Start angry. If the dentist does not apologise or show empathy first, say: You're not listening to me.",
+      "Calm down a little each time the dentist apologises and stays calm.",
+      "If the dentist criticises or defends the colleague, get more suspicious.",
+      "Keep coming back to tonight's meeting until the dentist offers a repair today."
+    ]
+  },
+  "D16-3": {
+    "title": "5-7 Flabby ridge — upper partial denture sinking · wants a similar denture and to keep back teeth",
+    "persona": "Older adult, fit and healthy. Wears an upper partial denture with clasps on two back teeth. Lost many top teeth in a car accident twenty years ago. Has just started dating again and cares about looking younger. Attached to the back teeth.",
+    "opening": "The fit is fine. But when I smile, you can't see my front teeth anymore.",
+    "facts": [
+      [
+        "Always like this or new",
+        "It's changed slowly over the past few years."
+      ],
+      [
+        "Other concerns, pain, sore spots",
+        "No pain. It's just how I look. I feel older than I am."
+      ],
+      [
+        "Social impact",
+        "I've just started dating again, so I'd like to look my best. My granddaughter says I look wrinkly."
+      ],
+      [
+        "How were the teeth lost",
+        "I had a car accident about twenty years ago. I lost a lot of my top teeth in one go. (Depends on the version.)"
+      ],
+      [
+        "What denture do you want",
+        "Something similar to this one. And I want to keep my back teeth."
+      ],
+      [
+        "Why a similar one",
+        "It's what I know. It's comfortable and it's not too expensive."
+      ],
+      [
+        "Back teeth",
+        "A teeny bit loose, maybe. But they don't hurt."
+      ],
+      [
+        "Lower teeth",
+        "All my own. They're a bit short now, but no problems."
+      ],
+      [
+        "GP and denture checks",
+        "Not really. I'm fit and healthy. I just take multivitamins."
+      ],
+      [
+        "Smoking",
+        "No. (Depends on the version.)"
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Teeth lost in a car accident. Denture is not loose. Non-smoker."
+      },
+      {
+        "id": "B",
+        "facts": "Teeth lost to gum problems. Says: I can't eat properly, it's loose and my back teeth are wobbly. Is a smoker."
+      }
+    ],
+    "curveballs": [
+      "But my denture is not loose. Wouldn't it be loose if the bone was shrinking?",
+      "Will a new denture get rid of my wrinkles, then?",
+      "Couldn't you just give me longer front teeth instead?",
+      "I don't want my back teeth removed, though.",
+      "Why can't you do it yourself? Why do I need to see a specialist?",
+      "And what if I just keep my old denture for now?"
+    ],
+    "notes": [
+      "If the dentist pushes to remove the back teeth without a clear reason, refuse.",
+      "If the dentist explains the bone and the two difficulties (impression and bite) clearly, accept the specialist referral.",
+      "Do not mention dating until the dentist asks how it affects you socially."
     ]
   }
 }
