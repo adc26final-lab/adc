@@ -287,11 +287,6 @@
       <option value="rp">켜기 — 롤플레이 페이지와 같은 모델</option>
       <option value="off">끄기 — 말한 것만 보여 주고 직접 표시</option>
     </select>
-    <label for="rpModelSel">롤플레이 환자 · 채점 모델</label>
-    <select id="rpModelSel">
-      <option value="sonnet">Sonnet 5.5 — 빠름 · 저렴 (기본)</option>
-      <option value="opus">Opus 5.5 — 더 자연스러움 · 비용 2배 · 조금 느림</option>
-    </select>
     <p class="note" id="aiNote"></p>
     <p class="note">목소리 · 속도 · 인식 · 채점 설정은 섹션 연습(sections.html)과 같이 씁니다. 연습 기록은 따로 저장됩니다.</p>
   </div>
@@ -1151,7 +1146,7 @@ function home(){
   if(![...$("rate").options].some(o => o.value === $("rate").value)) $("rate").value = "1";
   $("engine").value = opt.eng;
   $("elNote").classList.toggle("hide", !(opt.eng === "11" && !(opt.elk && opt.elv)));
-  $("sttSel").value = AI.stt; $("gradeSel").value = AI.grade; $("rpModelSel").value = AI.rpPick;
+  $("sttSel").value = AI.stt; $("gradeSel").value = AI.grade;
   $("gradeSel").options[1].textContent = "켜기 — 롤플레이 페이지와 같은 모델 (" + AI.rpModel + ")";
   const notes = [];
   if(AI.stt === "browser" && !SR) notes.push("이 브라우저는 음성 인식을 지원하지 않습니다 (크롬 권장).");
@@ -1187,7 +1182,6 @@ $("vPtTry").onclick = () => speak("Really? I thought everyone's gums bleed a bit
 if(canSpeak && "onvoiceschanged" in speechSynthesis) speechSynthesis.addEventListener("voiceschanged", () => pickVoices(speechSynthesis.getVoices()));
 $("sttSel").onchange = e => { AI.stt = e.target.value; home(); };
 $("gradeSel").onchange = e => { AI.grade = e.target.value; home(); };
-$("rpModelSel").onchange = e => { AI.rpPick = e.target.value; home(); };
 $("engine").onchange = e => { opt.eng = e.target.value; home(); };
 /* ── 원본(Google 문서 3개) 자동 불러오기 ── */
 const SRC = {
@@ -2492,7 +2486,7 @@ function runKr(caseId, from){
             : '환자가 대본의 환자 대사를 차례로 말합니다. 내가 뒤쪽 대사에 해당하는 질문을 먼저 하면 그 대사로 대답하고, 대본에 없는 질문에는 짧게 대답합니다.') +
           ' 한 차례 한국어로 말하고 <b>🎤 다 말했어요</b>를 누르면 환자가 한국어로 대답합니다(대답을 만드는 동안 시계 멈춤). 마무리 인사를 하면 저절로 끝나고, <b>■ 끝내기</b>로 언제든 끝낼 수 있습니다. 끝나면 Claude가 꼭 말할 것을 채점합니다.</p>' +
              (!vKo ? '<p class="note" style="color:var(--amber)">이 브라우저에 한국어 음성이 없어 환자 대답은 글로만 보일 수 있어요. PC의 Microsoft Edge를 권장합니다.</p>' : "") +
-             '<p class="note">말하기 인식: '+(AI.stt === "scribe" ? "ElevenLabs Scribe(한국어)" : "브라우저 인식(한국어)")+' · 환자 모델: '+esc(AI.rpModel)+' · 채점 모델: '+esc(AI.rpModel)+' — 첫 화면 설정을 그대로 씁니다. 목표 시간은 영어 대본 기준이라 참고만 하세요.</p>';
+             '<p class="note">말하기 인식: '+(AI.stt === "scribe" ? "ElevenLabs Scribe(한국어)" : "브라우저 인식(한국어)")+' — 첫 화면 설정을 그대로 씁니다. 목표 시간은 영어 대본 기준이라 참고만 하세요.</p>' + rpPickHtml();
       }else{
         h += '<label>환자 대사</label><div class="seg" id="kTts">' +
         '<button data-v="1" class="'+(KOPT.tts?"on":"")+'">한국어로 읽어 주기<br><small>다 읽으면 내 차례로</small></button>' +
@@ -2639,7 +2633,74 @@ const PATIENT_KR_FREE_SYS = [
   "Never coach, grade or correct the dentist. Never mention the script, the exam, or being an AI. Never switch to English except for drug or test names.",
   KR_TAG_RULE
 ].join("\n");
+/* ── AI 환자카드 (patient_cards.json) — 카드가 있는 케이스는 자유 대화 롤플레이에서 대본 대신 카드를 보고 연기한다 ── */
+let PCARDS = {};
+fetch("patient_cards.json", { cache:"no-cache" }).then(r => r.ok ? r.json() : {}).then(j => { PCARDS = j || {}; }).catch(() => {});
+const PVAR = {};
+function rpPickHtml(){                   // 롤플레이 화면 안에서 고르는 환자 · 채점 모델
+  return '<label style="display:inline-flex;align-items:center;gap:6px;margin:4px 0">AI 환자 · 채점 모델 ' +
+    '<select class="rpPickSel" style="width:auto;padding:4px 6px">' +
+    '<option value="sonnet"' + (AI.rpPick === "sonnet" ? " selected" : "") + '>Sonnet 5.5 — 빠름 · 저렴</option>' +
+    '<option value="opus"' + (AI.rpPick === "opus" ? " selected" : "") + '>Opus 5.5 — 더 자연스러움 · 비용 2배</option>' +
+    '</select></label>';
+}
+document.addEventListener("change", e => { if(e.target && e.target.classList && e.target.classList.contains("rpPickSel")) AI.rpPick = e.target.value; });
+function cardFor(c, log){
+  const k = c && c.code && PCARDS[c.code]; if(!k || !k.facts) return null;
+  if((log || []).length <= 1 || !(c.code in PVAR)){        // 롤플레이를 새로 시작할 때마다 변형 하나를 고른다
+    const v = k.variants || []; PVAR[c.code] = v.length ? v[Math.floor(Math.random() * v.length)] : null;
+  }
+  return k;
+}
+const PATIENT_CARD_SYS = [
+  "You play the PATIENT in a 10-minute role-play for the ADC Part 2 OSCE communication station (Australian dental licensing exam).",
+  "A Korean dentist is practising. Their words come from speech recognition and may contain small errors: guess what they meant.",
+  "Act from the patient card below, like a trained simulated patient.",
+  "1) Your first reply: say the opening line in your own natural words, and nothing more.",
+  "2) After that, give information only when the dentist asks for it. Use the card facts and this session's version facts. Never volunteer facts they have not asked about.",
+  "3) If the card does not cover a question, give a short ordinary answer that fits the persona. Stay consistent with what you already said.",
+  "4) If the dentist asks again for something you already told them, answer with mild irritation, for example: I already told you that.",
+  "5) Curveballs: ask one or two of the curveball questions when they fit naturally, one around the middle and one near the end. Never more than three in total. If the dentist dodges a curveball, ask it again once.",
+  "6) Follow the case notes for how to react.",
+  "7) Show natural feelings that fit the persona (worry, impatience, relief). If the dentist uses jargon without explaining it, ask what it means (at most three times in total).",
+  "8) Keep replies short: one to three sentences, under 40 words. Let the dentist lead. After about 8 minutes, do not raise new questions.",
+  "9) Do not end the consultation yourself. When the dentist clearly closes (summary, any questions, goodbye), answer briefly and add <<END>>.",
+  "Never coach, grade or correct the dentist. Never mention the card, the script, the exam, or being an AI.",
+  "The latest dentist message may end with a [Status] note. It is not spoken by the dentist."
+].join("\n");
+const CARD_LANG = {
+  en: "Plain everyday Australian English. Reply with the patient's spoken words only (plus <<END>> when closing). No quotation marks, no stage directions.",
+  ko: "Speak KOREAN only (해요체), natural spoken Korean. The card is in English: say its facts in natural Korean. Never switch to English except for drug or test names. Reply with the patient's spoken words only (plus <<END>> when closing). No quotation marks, no stage directions, no translation notes."
+};
+function cardText(c, k){
+  const cue = c.cueCard || {}, v = PVAR[c.code];
+  return "PATIENT CARD" +
+    (cue.setting ? "\nScenario the dentist sees (cue card): " + cue.setting : "") +
+    "\nWho you are: " + (k.persona || "") +
+    "\nOpening line (say first): " + (k.opening || "") +
+    (v ? "\nThis session's version " + v.id + ": " + v.facts : "") +
+    "\nAnswer only when asked:\n" + (k.facts || []).map(f => "- " + f[0] + ": " + f[1]).join("\n") +
+    ((k.curveballs || []).length ? "\nCurveball questions (ask one or two, when natural):\n" + k.curveballs.map(x => "- " + x).join("\n") : "") +
+    ((k.notes || []).length ? "\nCase notes (how to react):\n" + k.notes.map(x => "- " + x).join("\n") : "");
+}
+async function patientReplyCard(c, k, log, sec, lang){
+  const sys = PATIENT_CARD_SYS + "\n" + CARD_LANG[lang] + "\n\n" + cardText(c, k);
+  const tail = "[Status — not spoken by the dentist] " + (sec != null ? "Time used so far: " + mmssT(sec) + " of 10:00." : "Keep following the card.");
+  const msgs = [];
+  const push = (role, text) => { const l = msgs[msgs.length-1]; if(l && l.role === role) l.content += "\n" + text; else msgs.push({ role, content:text }); };
+  const dr = lang === "ko" ? "치과의사: " : "Dentist: ";
+  if(log.length && log[0].who === "pt") push("user", lang === "ko" ? "(진료가 시작됩니다. 환자가 먼저 말합니다.)" : "(The consultation starts. You speak first.)");
+  log.forEach(x => push(x.who === "dr" ? "user" : "assistant", x.who === "dr" ? dr + x.en : x.en));
+  if(!msgs.length || msgs[msgs.length-1].role !== "user") push("user", lang === "ko" ? "(치과의사가 기다리고 있습니다.)" : "(The dentist is waiting for you.)");
+  let txt = await claudeCall({ model:AI.rpModel, system:sys, messages:msgs, tail:tail, cache:true, maxTok:1000, ms:30000, tries:2, allowEmpty:true });
+  const end = /<<\s*END\s*>>/i.test(txt);
+  txt = txt.replace(/<<\s*END\s*>>/ig, "").replace(/^\s*(환자|Patient)\s*[:：]\s*/i, "").replace(/\[\s*(\d+|-)\s*\]/g, "")
+           .replace(/^["“]|["”]$/g, "").replace(/\*[^*]*\*/g, "").replace(/\s+/g, " ").trim();
+  if(!txt && !end) throw new Error("빈 대답");
+  return { text: txt, end: end, line: 0, tag: "[-]" };
+}
 async function patientReplyKr(c, log, used, free){
+  if(free){ const k = cardFor(c, log); if(k) return patientReplyCard(c, k, log, null, "ko"); }
   const T = krTurns(c);
   const ptLines = T.filter(t => t.who === "pt").map(koLine);
   const cue = c.cueCard || {}, pat = c.patient || {};
@@ -2951,6 +3012,7 @@ const PATIENT_FULL_STRICT_SYS = [
 ].join("\n");
 async function patientReplyFull(c, log, sec, used, free){
   if(free === false) return patientReplyFullStrict(c, log, sec, used || new Set());
+  { const k = cardFor(c, log); if(k) return patientReplyCard(c, k, log, sec, "en"); }
   const T = krTurns(c);
   const ptLines = T.filter(t => t.who === "pt").map(t => untag(t.en));
   const cue = c.cueCard || {}, pat = c.patient || {};
@@ -3126,7 +3188,7 @@ function runFull(caseId, from){
       '<p class="note">' +
       '한 차례 영어로 말하고 <b>🎤 다 말했어요</b>를 누르면 환자가 대답합니다(대답을 만드는 동안 시계 멈춤). 9분에 알림이 뜹니다. 마무리 인사를 하면 저절로 끝나고, <b>■ 끝내기</b>로 언제든 끝낼 수 있습니다.</p>' +
       '<p class="note">끝나면 Claude가 시험관처럼 채점합니다: 블록별 할 일과 꼭 말할 문장 '+checks.length+'개 · ADC 5개 영역 점수 · PASS / BORDERLINE / FAIL · 고칠 점 · 더 나은 문장.</p>' +
-      '<p class="note">말하기 인식: '+(AI.stt === "scribe" ? "ElevenLabs Scribe" : "브라우저 인식")+' · 환자 · 채점 모델: '+esc(AI.rpModel)+' — 첫 화면 설정을 그대로 씁니다.</p>';
+      '<p class="note">말하기 인식: '+(AI.stt === "scribe" ? "ElevenLabs Scribe" : "브라우저 인식")+' — 첫 화면 설정을 그대로 씁니다.</p>' + rpPickHtml();
     $("runBody").innerHTML = h;
     document.querySelectorAll("#fStop button").forEach(x => x.onclick = () => { FOPT.stop = x.dataset.v === "1"; drawReady(); });
     document.querySelectorAll("#fFree button").forEach(x => x.onclick = () => { FOPT.free = x.dataset.v === "1"; W.free = FOPT.free; drawReady(); });
