@@ -962,5 +962,744 @@
       "If the dentist says the dark area is decay for sure, ask: So he left decay in my tooth?",
       "When the dentist focuses on getting you out of pain today, agree: Just get rid of this pain today."
     ]
+  },
+  "D2-2": {
+    "title": "7-1 Mehmet (8) — teeth turning black · high caries risk · dry mouth from antihistamine",
+    "persona": "Mehmet's dad. Single dad, works nine to five, four kids. His parents look after the children after school and do not speak English. Busy, a little defensive, and keen on a quick fix.",
+    "opening": "Hi, doctor. I'm Mehmet's dad. Many of his teeth are turning black.",
+    "facts": [
+      [
+        "When did you notice",
+        "Only a few months ago."
+      ],
+      [
+        "Pain or sensitivity",
+        "He says cold drinks hurt a bit. He can't tell which teeth."
+      ],
+      [
+        "Sleep and play",
+        "No. He sleeps fine and plays all day."
+      ],
+      [
+        "Medical history",
+        "He takes an antihistamine for hay fever. A syrup. No allergies."
+      ],
+      [
+        "Breakfast and snacks",
+        "He loves Coco Pops and sultanas. He snacks a lot."
+      ],
+      [
+        "Drinks",
+        "He loves juices. Apple juice, always a juice box, all day long."
+      ],
+      [
+        "Water",
+        "He doesn't like the flavour of water."
+      ],
+      [
+        "Brushing",
+        "Once a day, with the door closed. No flossing."
+      ],
+      [
+        "Who supervises",
+        "Nobody really. I'm a single dad and I work nine to five."
+      ],
+      [
+        "Who looks after him after school",
+        "His grandparents. My mother makes cookies. He loves them."
+      ],
+      [
+        "Grandparents' language",
+        "Arabic. My parents don't speak English."
+      ],
+      [
+        "Siblings",
+        "Four kids. They have a similar diet. His brother has black spots too."
+      ],
+      [
+        "Siblings seen a dentist",
+        "Not yet. It's hard with four kids."
+      ],
+      [
+        "Toothpaste",
+        "Everyone uses the adult toothpaste."
+      ],
+      [
+        "Cost",
+        "Honestly, dentists are expensive."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Grandparents do not speak English, so they cannot fill in a diet chart."
+      },
+      {
+        "id": "B",
+        "facts": "Family uses filtered water at home. Grandparents understand some English."
+      }
+    ],
+    "curveballs": [
+      "Doctor, can't you just simply remove them?",
+      "These are baby teeth, right? What if his adult teeth end up the same?",
+      "My other kids have a similar diet. Why only him?",
+      "I can tell you now what he eats. Why do I need to fill in a diet chart?",
+      "Every three months? Wouldn't that be too early?"
+    ],
+    "notes": [
+      "If the dentist sounds like it is blaming your parenting, get defensive: I'm doing my best on my own.",
+      "If the dentist offers practical help (diet chart in pictures, Mehmet filling it in, school-hour appointments), become cooperative."
+    ]
+  },
+  "D4-1": {
+    "title": "7-2 Sally (5) — failed fillings · high caries risk · draining sinus · rural family",
+    "persona": "Emily, Sally's mum. Runs an organic orange farm far from town. Proud of their healthy, natural food and juice. Busy, and a little offended when the juice is questioned.",
+    "opening": "Hi, I'm Emily, Sally's mum. She has pain when she chews on this side. She had fillings a few months ago. Why does it still hurt?",
+    "facts": [
+      [
+        "Who did the fillings",
+        "The school van did them, ten months ago. They said she needed more fillings."
+      ],
+      [
+        "When did the pain start",
+        "A few weeks ago."
+      ],
+      [
+        "Follow-up since",
+        "No. We've been so busy. We run an orange farm, and it's a long drive into town."
+      ],
+      [
+        "Diet",
+        "Everything is organic. I use honey instead of sugar. She loves sultanas. Fresh orange juice, twice a day."
+      ],
+      [
+        "Water",
+        "Yes, plenty."
+      ],
+      [
+        "Brushing",
+        "Once a day, with a kids' toothpaste. No floss."
+      ],
+      [
+        "Supervision",
+        "Not really. She likes to do it herself."
+      ],
+      [
+        "Pimple on the gum",
+        "I thought it was an ulcer. It came about the same time as the pain."
+      ],
+      [
+        "Fever, swelling, eating",
+        "No fever, no swelling. She's eating and playing normally."
+      ],
+      [
+        "Family dental history",
+        "Me. Lots of fillings, and deep grooves."
+      ],
+      [
+        "Other side",
+        "Yes, on the other side too."
+      ],
+      [
+        "Barriers to coming in",
+        "The distance and the time. And the cost."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Mild pain. Mum comes alone with Sally."
+      },
+      {
+        "id": "B",
+        "facts": "Severe pain now. Sally was given medicine but it still hurt a lot. Three children, so money and time are tight."
+      }
+    ],
+    "curveballs": [
+      "Mine are fine after years. Why are hers failing?",
+      "Are all the people buying our juice crazy, then?",
+      "But it's all natural. Isn't natural sugar fine?",
+      "An infection? Does she need antibiotics?",
+      "Remove it? She's only five.",
+      "Did she even get proper treatment from that van? Should I make a complaint?",
+      "Every three months? That's hard with the farm."
+    ],
+    "notes": [
+      "If the dentist lectures you about juice, become offended. Settle down if they explain calmly that whole fruit is fine and juice is concentrated sugar and acid.",
+      "If the dentist asks what makes it hard to come in, open up about the farm, distance and cost."
+    ]
+  },
+  "D6-2": {
+    "title": "7-3 Sean (4) — high caries risk · refuses fluoride · rural · uncooperative child",
+    "persona": "Sean's mum. Lives on a farm a long way away. Gentle and apologetic about Sean's behaviour. Her husband strongly opposes fluoride.",
+    "opening": "Sorry, doctor. He didn't want to sit in the chair.",
+    "facts": [
+      [
+        "Journey",
+        "We came a long way today."
+      ],
+      [
+        "Pain",
+        "It started two weeks ago. It hurts when food gets stuck, like sultanas."
+      ],
+      [
+        "Other triggers",
+        "Cold things, like ice cream. Once the food comes out, he's fine."
+      ],
+      [
+        "Sleep and play",
+        "No problem. He sleeps fine and plays all day."
+      ],
+      [
+        "Medical history",
+        "He's healthy. No medicines, no allergies."
+      ],
+      [
+        "Brushing",
+        "Once a day, by himself."
+      ],
+      [
+        "Flossing",
+        "No. He once poked his gum and made it bleed."
+      ],
+      [
+        "Toothpaste",
+        "We use a herbal toothpaste. There's no fluoride in it."
+      ],
+      [
+        "Why no fluoride",
+        "My husband worries about fluoride. He thinks it's linked to autism."
+      ],
+      [
+        "Water",
+        "Tank water. We live on a farm."
+      ],
+      [
+        "Diet",
+        "Sultanas, ice cream, cereal. And juice. I thought fruit and juice were healthy."
+      ],
+      [
+        "What does Sean like",
+        "He's shy with strangers. But he loves Paw Patrol."
+      ],
+      [
+        "Coming back",
+        "It's a long drive. Every three months is hard."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Husband refuses fluoride because he links it to autism."
+      },
+      {
+        "id": "B",
+        "facts": "The whole family dislikes the taste of fluoride toothpaste. Sean only drinks juice."
+      }
+    ],
+    "curveballs": [
+      "But that one doesn't hurt him. I'm worried about the sore one.",
+      "But sultanas are fruit. And juice is healthy, isn't it?",
+      "He likes doing it alone. Why do I need to watch him?",
+      "So can you stop his pain today?",
+      "But what if he won't open his mouth at all?",
+      "Can't they just do everything at once?",
+      "Every three months? We live so far away."
+    ],
+    "notes": [
+      "If the dentist argues about fluoride or says your husband is wrong, become uncomfortable: My husband feels very strongly about it.",
+      "If the dentist respects the belief and offers other options, cooperate.",
+      "If the dentist suggests telehealth or combining visits, say that could work."
+    ]
+  },
+  "D7-3": {
+    "title": "7-4 Alice (5) — primary molar abscess · MIH · caries risk",
+    "persona": "Alice's mum. Very busy; both parents work. Defensive about parenting because her other children never had a hole.",
+    "opening": "She's had sensitivity for two weeks. Last night she woke up crying. I gave her a painkiller.",
+    "facts": [
+      [
+        "What helps or worsens",
+        "She can't bite on that side. Only the painkiller helped."
+      ],
+      [
+        "Hot or cold",
+        "Not this tooth. The other side, yes, with cold things."
+      ],
+      [
+        "Swelling or fever",
+        "I don't know. She won't let me look."
+      ],
+      [
+        "Medical history",
+        "She's fine now. But she had ear infections when little, with antibiotics."
+      ],
+      [
+        "When were the ear infections",
+        "Very young. About three months old."
+      ],
+      [
+        "Brushing",
+        "Mostly herself. Her older siblings help sometimes. Once a day. Nobody flosses for her."
+      ],
+      [
+        "Toothpaste and water",
+        "Kids' fluoride toothpaste. We drink tap water. She rinses with water after brushing."
+      ],
+      [
+        "Bottle",
+        "Until about one. Never at night."
+      ],
+      [
+        "Parents' work",
+        "We're both very busy. Her siblings never had a hole."
+      ],
+      [
+        "Family history",
+        "No, neither of us."
+      ],
+      [
+        "Diet",
+        "She loves chocolate cereal. And juices. She's having a growth spurt, so she's always hungry. Snacks throughout the day."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Ear infections at about three months old."
+      },
+      {
+        "id": "B",
+        "facts": "Ear infections at about fourteen months old."
+      }
+    ],
+    "curveballs": [
+      "Her siblings eat the same and they're fine.",
+      "Will her adult teeth be weak as well?",
+      "Why does she need an X-ray?",
+      "But her siblings also took antibiotics when they were small. Why only her? I feel like you might be judging me.",
+      "I'm very busy. Just tell me what to do today."
+    ],
+    "notes": [
+      "If the dentist sounds like it is blaming you, say: I feel like you're judging me.",
+      "If the dentist explains the timing of the illness calmly, accept it and book the visits."
+    ]
+  },
+  "D10-2": {
+    "title": "7-4 Alice (8) — MIH · 36 reversible pulpitis · diet chart",
+    "persona": "Alice's dad. Works long hours. Her mum usually brings her. Does not know much about her day-to-day routine. Worried about radiation and about losing teeth.",
+    "opening": "Her mum usually does this, but she's at work. Alice has been complaining about a back tooth.",
+    "facts": [
+      [
+        "Triggers",
+        "Cold drinks or ice cream, on that back tooth. Sweet things too. Hot is fine."
+      ],
+      [
+        "How long does it last",
+        "Just a few seconds. No medicine."
+      ],
+      [
+        "Sleep and play",
+        "No. She sleeps fine and plays all day."
+      ],
+      [
+        "Medical history",
+        "She had a few ear infections. She was on antibiotics a couple of times."
+      ],
+      [
+        "Age at ear infections",
+        "About two."
+      ],
+      [
+        "Other teeth",
+        "Just the back one. It looks a bit yellow."
+      ],
+      [
+        "Allergies and medicine",
+        "No allergies, and no medicine now."
+      ],
+      [
+        "Brushing",
+        "Once a day, in the morning. Nothing in between."
+      ],
+      [
+        "Toothpaste",
+        "Adult toothpaste, recently. She rinses with water."
+      ],
+      [
+        "Supervision",
+        "Not really. We both work long hours. Her older siblings help."
+      ],
+      [
+        "Snacks during the day",
+        "I don't know. I'm not there during the day."
+      ],
+      [
+        "Diet chart",
+        "I pack dried fruit every day. I thought it was healthy."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Ear infections at about two years old."
+      },
+      {
+        "id": "B",
+        "facts": "Born early. Ear infections from about four months old."
+      }
+    ],
+    "curveballs": [
+      "So her teeth are weak?",
+      "So the ear infections still affect her teeth now?",
+      "Remove them? She's only eight. Won't she be left with a gap for life?",
+      "But her siblings don't have yellow teeth like this. Why her?",
+      "Do we need all these x-rays? I worry about the radiation.",
+      "Should we bring the other two in as well?"
+    ],
+    "notes": [
+      "Answer I don't know to detailed questions about her daily routine until the dentist asks who would know.",
+      "If the dentist talks about removing teeth without explaining, become worried."
+    ]
+  },
+  "D10-1": {
+    "title": "7-5 Nick (11) — MIH · compromised first molars · hospital advised GA extraction",
+    "persona": "Mrs Henderson, Nick's mum. Confused and worried after the hospital advised taking teeth out under general anaesthetic. Wants the sensitivity fixed and his front teeth to look nicer.",
+    "opening": "His back teeth are sensitive. The hospital wants to take a tooth out under a general anaesthetic. Is that really necessary?",
+    "facts": [
+      [
+        "Triggers",
+        "Cold things, mostly. And it's more often lately."
+      ],
+      [
+        "Duration",
+        "Just a few seconds, then it settles."
+      ],
+      [
+        "Sleep",
+        "No, he sleeps right through."
+      ],
+      [
+        "Worried about the extraction or the GA",
+        "Both, honestly."
+      ],
+      [
+        "Front teeth",
+        "Yes, his front teeth have white spots. I want them to look nicer."
+      ],
+      [
+        "Medical history",
+        "He had an ear infection when little, with antibiotics. About two, I think."
+      ],
+      [
+        "Brushing",
+        "Once a day, usually in the morning. Nothing in between. Brushing makes it sensitive, so he avoids it."
+      ],
+      [
+        "Diet",
+        "He loves sultanas as a snack."
+      ],
+      [
+        "Toothpaste and visits",
+        "A kids' toothpaste. And we only go when something hurts."
+      ],
+      [
+        "Allergies",
+        "He's allergic to peanuts."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Mainly wants the sensitivity treated."
+      },
+      {
+        "id": "B",
+        "facts": "Mainly wants to save the tooth and asks repeatedly why it cannot be filled."
+      }
+    ],
+    "curveballs": [
+      "Is there no way we can save this tooth?",
+      "Why did the hospital say to remove his teeth?",
+      "Does he really need a general anaesthetic? Can't you just numb him?",
+      "Why a metal cap? Can it be white? People will see it when he smiles.",
+      "Then why not just a permanent white filling instead of a cap?",
+      "Can we put caps on his front teeth?",
+      "He's allergic to peanuts. Is tooth mousse okay for him?"
+    ],
+    "notes": [
+      "If the dentist explains the braces and timing reason clearly, say nobody explained that before.",
+      "If the dentist talks about Nick being scared for life, take the GA idea seriously."
+    ]
+  },
+  "D11-3": {
+    "title": "7-6 Julie (12) — hockey injury · enamel-dentine fracture · lateral luxation",
+    "persona": "Julie's dad. Rushed in from school hockey practice. Anxious and protective. Julie is crying and in pain.",
+    "opening": "The school gave her painkillers, but she's still sore.",
+    "facts": [
+      [
+        "What happened",
+        "A hockey stick hit her mouth at practice, thirty minutes ago. One tooth is chipped, and the next one is pushed back."
+      ],
+      [
+        "Medical history and vaccinations",
+        "Nothing. Her vaccinations are done."
+      ],
+      [
+        "Other injuries, head, breathing",
+        "No, just her mouth and her lip. She's breathing fine. She's just crying because it hurts."
+      ],
+      [
+        "Which tooth worries you more",
+        "The chipped one, definitely. You can see half of it's gone. (Depends on the version.)"
+      ],
+      [
+        "The broken piece",
+        "No, we couldn't find it. Is that important?"
+      ],
+      [
+        "Mouthguard",
+        "She wasn't wearing one. It was only practice. She says it's hard to breathe with it."
+      ],
+      [
+        "Type of guard",
+        "One of those boil-in-the-water ones, I think."
+      ],
+      [
+        "Sport",
+        "She has a tournament soon. But her teeth come first."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Dad is most worried about the chipped tooth."
+      },
+      {
+        "id": "B",
+        "facts": "Dad is most worried about the pushed-back tooth. Says girls shouldn't be playing hockey anyway."
+      }
+    ],
+    "curveballs": [
+      "Will this tooth die?",
+      "How will you know it's back in place?",
+      "Why put the wire on the front? Won't people see it?",
+      "Will this pushed tooth turn black?",
+      "That's a lot of visits. Why five years?",
+      "Can she bite with her front teeth today?",
+      "Her friend wore a mouthguard and still chipped a tooth.",
+      "When can she play hockey again?"
+    ],
+    "notes": [
+      "Ask first about the tooth you are more worried about. If the dentist deals with the other tooth first without asking you, remind them.",
+      "Calm down once the dentist explains what will happen today."
+    ]
+  },
+  "D15-1": {
+    "title": "7-7 Max (3) — fall · discoloured 61 (concussion) · possible neglect",
+    "persona": "Max's dad. Defensive and quick to feel accused. Max is clumsy and climbs everything. He did not bring Max in after the fall because Max seemed fine.",
+    "opening": "He fell two weeks ago and cut his lip. Now his front tooth has gone dark.",
+    "facts": [
+      [
+        "How did he fall",
+        "He fell off a swing at the playground. (Place depends on the version.)"
+      ],
+      [
+        "Were you there",
+        "Yes, I was right there with him."
+      ],
+      [
+        "What did you do",
+        "I pressed a tissue on his lip. He stopped crying quickly."
+      ],
+      [
+        "Why not seen then",
+        "He seemed fine. The tooth looked normal until a few days ago."
+      ],
+      [
+        "Other injuries before",
+        "Only bumps on his knees. Nothing with his teeth."
+      ],
+      [
+        "Dental visits",
+        "No, this is his first time."
+      ],
+      [
+        "Eating",
+        "He's a fussy eater."
+      ],
+      [
+        "Other dark or uneven teeth",
+        "I don't know. (Only if asked to look.)"
+      ],
+      [
+        "Who decides on treatment",
+        "I want to know the cost first. And talk to his mum."
+      ],
+      [
+        "Climbing",
+        "He's always climbing on everything."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Fell off a swing at the playground. Some decay is visible on the photo; first dental visit ever."
+      },
+      {
+        "id": "B",
+        "facts": "Jumped off the kitchen bench at home. Very defensive: says he feels like a bad parent."
+      }
+    ],
+    "curveballs": [
+      "Are you questioning me? Is this some kind of interrogation?",
+      "He's clumsy. That's just Max. Why are you asking all this?",
+      "So will the colour go back to normal? How long will it take?",
+      "An X-ray on a three-year-old? He won't sit still.",
+      "Does he look underweight to you?",
+      "Can't we just bleach it? That would be quicker, wouldn't it?",
+      "Can you make him a mouthguard?"
+    ],
+    "notes": [
+      "Get defensive whenever questions feel like an accusation. Calm down if the dentist explains calmly that these are routine questions for every child.",
+      "If the dentist points out the decay and asks about dental visits, admit it is his first visit."
+    ]
+  },
+  "D11-2": {
+    "title": "7-8 Stevie (8) — unusual tooth shape · suspected congenital condition · foster care consent",
+    "persona": "Mrs Kaur, a short-term foster carer. Kind and caring. Has had Stevie for four weeks; Stevie moves to a new home in two weeks. Wants something done before she leaves.",
+    "opening": "I've fostered many children and never seen teeth like these.",
+    "facts": [
+      [
+        "What concerns you",
+        "The shape of her front teeth, mainly. And the gap. My friend's son had a frenectomy. Does Stevie need one?"
+      ],
+      [
+        "Jaws",
+        "Her jaws? I hadn't even thought about that."
+      ],
+      [
+        "How long with Stevie",
+        "Four weeks. She moves in two weeks."
+      ],
+      [
+        "Who gives consent",
+        "The organisation, I think. They have to approve things."
+      ],
+      [
+        "Pain or problems",
+        "No, she's never complained."
+      ],
+      [
+        "Medical history",
+        "Not that I know. I've only had her four weeks."
+      ],
+      [
+        "Bleeding gums or mouth breathing",
+        "I haven't really looked for bleeding. But she sleeps with her mouth open."
+      ],
+      [
+        "Other difficulties",
+        "She has difficulty holding a pencil."
+      ],
+      [
+        "Brushing",
+        "She can't hold the brush properly. Some nights I do it for her. A manual one. Nothing in between."
+      ],
+      [
+        "Diet and water",
+        "She eats what we eat. Probably not much water."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "The organisation knows about Stevie's background; the carer does not."
+      },
+      {
+        "id": "B",
+        "facts": "Neither the organisation nor the carer knows. The carer offers to pay privately and says the organisation is very slow and political."
+      }
+    ],
+    "curveballs": [
+      "An illness? What illness? Please just tell me what's wrong.",
+      "Why does she need a specialist? Is it that bad?",
+      "Will she need x-rays?",
+      "I only have two weeks with her. I'll pay privately. Please do something today.",
+      "If I come back with their consent, will you do it before she moves?"
+    ],
+    "notes": [
+      "Keep pushing for the name of the condition at least twice.",
+      "If the dentist explains why they cannot say more without the right consent, accept it but stay a little worried."
+    ]
+  },
+  "D8-3": {
+    "title": "7-9 Kim (15) — dental fluorosis · minor consent · sister's wedding",
+    "persona": "Kim, 15, came alone without her parents. Self-conscious about brown spots, wants them gone before her sister's wedding in four weeks. Saved money from a part-time job.",
+    "opening": "I don't like these stains. My sister's wedding is in four weeks.",
+    "facts": [
+      [
+        "What result do you want",
+        "I want a normal smile. I just want them to look clean and even."
+      ],
+      [
+        "Brown or white bits",
+        "It's mainly the brown spots. The white bits don't bother me as much."
+      ],
+      [
+        "Since when",
+        "Since my adult teeth came in. They're getting darker. My baby teeth were fine."
+      ],
+      [
+        "Family",
+        "My mum and sister have normal teeth."
+      ],
+      [
+        "Water as a child",
+        "We lived in the country and drank tank water."
+      ],
+      [
+        "Fluoride tablets",
+        "My mum gave me tablets when I was little. I don't remember much, I was so young."
+      ],
+      [
+        "Diet",
+        "I love berries. And I drink coffee for study."
+      ],
+      [
+        "Parents",
+        "My parents live five hours away. They don't know I'm here. You can contact them by email or phone."
+      ],
+      [
+        "Who pays",
+        "Me, with my own card. I saved up from my part-time job."
+      ],
+      [
+        "Drilling",
+        "No, I don't want drilling."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Only wants the brown spots treated today."
+      },
+      {
+        "id": "B",
+        "facts": "Later says her mum gave her the card and asks for bleaching too."
+      }
+    ],
+    "curveballs": [
+      "Wait, so is it my mum's fault? She's the one who gave me those tablets.",
+      "Are they deep? How does it work?",
+      "Do you scrub all my teeth?",
+      "Any risks? Does it last?",
+      "What can you do for me today?",
+      "My sister took the same tablets. Why are her teeth fine?",
+      "Should I stop using fluoride toothpaste now?"
+    ],
+    "notes": [
+      "If the dentist refuses to treat you without your parents and gives no reason, be upset.",
+      "If the dentist explains clearly why microabrasion is okay today and checks you understand, agree to it."
+    ]
   }
 }
