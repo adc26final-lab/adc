@@ -629,6 +629,58 @@ function wakeAudio(){
   return new Promise(r => setTimeout(r, 400));
 }
 const isCold = () => Date.now() - lastSound > 2000;
+let warmSrc = null, warmTm = null;
+function warmStart(who){            // 환자가 생각하는 동안: 들리지 않는 잡음을 계속 흘리고 음성 엔진도 미리 깨운다
+  warmStop();
+  try{
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if(Ctx){
+      if(!AC) AC = new Ctx();
+      if(AC.state === "suspended") AC.resume().catch(() => {});
+      const buf = AC.createBuffer(1, Math.floor(AC.sampleRate * 1), AC.sampleRate);
+      const ch = buf.getChannelData(0); for(let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * 0.0005;
+      warmSrc = AC.createBufferSource(); warmSrc.buffer = buf; warmSrc.loop = true; warmSrc.connect(AC.destination); warmSrc.start();
+    }
+  }catch(e){ warmSrc = null; }
+  if(canSpeak && !speechSynthesis.speaking){
+    try{ const v = who === "ko" ? vKo : vPt; const w = new SpeechSynthesisUtterance(".");
+         w.volume = 0; if(v){ w.voice = v; w.lang = v.lang; } speechSynthesis.speak(w); }catch(e){}
+  }
+  markSound(); warmTm = setInterval(markSound, 500);
+}
+function warmStop(){
+  if(warmTm){ clearInterval(warmTm); warmTm = null; }
+  if(warmSrc){ try{ warmSrc.stop(); }catch(e){} warmSrc = null; }
+}
+/* 환자 대답을 받는 대로 첫 문장을 먼저 말하고, 나머지는 대답이 다 오면 이어서 말한다 */
+function cleanPartial(raw){
+  let t = String(raw || "");
+  if(/^\s*\[/.test(t)){ const k = t.indexOf("]"); if(k < 0) return ""; t = t.slice(k + 1); }
+  const lt = t.indexOf("<"); if(lt >= 0) t = t.slice(0, lt);
+  t = t.replace(/^\s*(환자|Patient)\s*[:：]\s*/i, "").replace(/\*[^*]*\*/g, "");
+  const st = t.indexOf("*"); if(st >= 0) t = t.slice(0, st);
+  return t.replace(/\[\s*(\d+|-)\s*\]/g, "").replace(/^\s*["“]/, "").replace(/\s+/g, " ").trimStart();
+}
+const firstSentence = t => { const m = String(t || "").match(/^(.{2,}?[.!?。？！])(?=\s)/); return m ? m[1].replace(/["”]$/, "").trim() : ""; };
+function earlySpeaker(who, onStart){
+  const E = { first:"", started:false, firstDone:false, pending:null };
+  E.feed = raw => {
+    if(E.started) return;
+    const f = firstSentence(cleanPartial(raw));
+    if(!f) return;
+    E.started = true; E.first = f;
+    onStart && onStart(f);
+    speak(f, who, () => { E.firstDone = true; if(E.pending){ const p = E.pending; E.pending = null; p(); } });
+  };
+  E.finish = (text, onEnd) => {       // 다 받은 대답 — 첫 문장 뒤 나머지를 이어서 말한다
+    const full = String(text || "").trim();
+    let rest = full.startsWith(E.first) ? full.slice(E.first.length) : full.slice((firstSentence(full) || "").length);
+    rest = rest.replace(/^["”]/, "").trim();
+    const go = () => rest ? speak(rest, who, onEnd) : onEnd();
+    E.firstDone ? go() : (E.pending = go);
+  };
+  return E;
+}
 async function playUrl(url, rate){      // 녹음 · ElevenLabs 파일 재생도 같은 방식으로
   if(isCold()) await wakeAudio();
   const a = new Audio(url); if(rate) a.playbackRate = rate;
@@ -637,6 +689,7 @@ async function playUrl(url, rate){      // 녹음 · ElevenLabs 파일 재생도
   return a;
 }
 function speak(text, who, onEnd){
+  warmStop();
   const t = clean(text);
   const tok = ++speakToken;
   if(!canSpeak || !t){ setTimeout(() => { if(tok === speakToken) onEnd && onEnd(); }, 300); return; }
@@ -718,7 +771,7 @@ async function elErr(res, what){
   }
   return new Error(what + " 오류 " + res.status + (st ? " · " + st : "") + (msg ? " — " + msg : ""));
 }
-function stopSpeak(){ speakToken++; stopKeepAlive(); if(canSpeak) speechSynthesis.cancel(); if(elAudio){ try{ elAudio.pause(); }catch(e){} } }
+function stopSpeak(){ warmStop(); speakToken++; stopKeepAlive(); if(canSpeak) speechSynthesis.cancel(); if(elAudio){ try{ elAudio.pause(); }catch(e){} } }
 async function elevenPlay(text){
   const key = opt.elk, vid = opt.elv;
   if(!key || !vid) throw new Error("ElevenLabs 설정이 비어 있습니다.");
@@ -780,18 +833,19 @@ function dropRec(){ if(REC.on) recStop(); if(REC.url){ URL.revokeObjectURL(REC.u
 
 /* ── 말하기 인식 · Claude 채점 (키는 롤플레이 페이지와 같은 것을 쓴다) ── */
 const FAST_MODEL = "claude-haiku-4-5-20251001";
-const RP_MODELS = { sonnet:"claude-sonnet-5-5", opus:"claude-opus-5-5" };   // 롤플레이 환자 대답 · 롤플레이 채점 모델 (설정에서 고름)
+const RP_MODELS = { haiku:FAST_MODEL, sonnet:"claude-sonnet-5-5", opus:"claude-opus-5-5" };   // 롤플레이 환자 대답 · 롤플레이 채점 모델 (설정에서 고름)
 const AI = {
   get key(){ return LS.raw("osce.key") || ""; },
   get rpPick(){ const v = LS.get("blk.rpmodel", "sonnet"); return RP_MODELS[v] ? v : "sonnet"; },
   set rpPick(v){ LS.set("blk.rpmodel", RP_MODELS[v] ? v : "sonnet"); },
-  get rpModel(){ return RP_MODELS[AI.rpPick]; },   // 한글·영어 롤플레이 환자 · 채점 모델
+  get rpModel(){ return RP_MODELS[AI.rpPick]; },   // 한글·영어 롤플레이 환자 모델
+  get rpGradeModel(){ return AI.rpPick === "haiku" ? RP_MODELS.sonnet : RP_MODELS[AI.rpPick]; },   // 채점은 Haiku를 고르면 Sonnet으로
   get srl(){ return LS.raw("osce.srlang") || "en-AU"; },
   get stt(){ const v = LS.get("sec.stt", null); return v || (LS.raw("osce.stt") === "scribe" ? "scribe" : "browser"); },
   set stt(v){ LS.set("sec.stt", v); },
   get grade(){ return LS.get("sec.grade", "fast"); },
   set grade(v){ LS.set("sec.grade", v); },
-  get model(){ return AI.grade === "rp" ? AI.rpModel : FAST_MODEL; },
+  get model(){ return AI.grade === "rp" ? AI.rpGradeModel : FAST_MODEL; },
   get on(){ return AI.grade !== "off" && !!AI.key; }
 };
 /* ── Claude 호출 공통 ──
@@ -860,6 +914,7 @@ async function claudeCall(o){
     let res;
     try{
       const body = o.cache ? cacheBody(o, maxTok) : { model:o.model || AI.model, max_tokens:maxTok, system:o.system, messages:o.messages };
+      if(o.onPartial) body.stream = true;
       res = await fetch("https://api.anthropic.com/v1/messages", {
         method:"POST", signal: ac ? ac.signal : undefined,
         headers:{ "content-type":"application/json", "x-api-key":AI.key, "anthropic-version":"2023-06-01",
@@ -881,7 +936,14 @@ async function claudeCall(o){
       lastErr = new Error(res.status === 529 ? "Claude 서버가 붐빕니다" : res.status === 429 ? "요청 한도에 걸렸습니다" : "API 오류 " + res.status);
       continue;
     }
-    let data; try{ data = await res.json(); }catch(e){ lastErr = new Error("응답을 읽지 못했습니다"); continue; }
+    let data;
+    if(o.onPartial){                    // 스트리밍: 글자가 오는 대로 o.onPartial(지금까지 받은 글)
+      const got = await readStream(res, o.onPartial, o.ms || 45000);
+      if(got.err && !got.text){ lastErr = new Error(got.err); continue; }
+      if(got.err) return got.text;      // 중간에 끊겼어도 이미 말하기 시작했으면 받은 데까지 쓴다
+      data = { content:[{ type:"text", text:got.text }], stop_reason:got.stop };
+    }
+    else{ try{ data = await res.json(); }catch(e){ lastErr = new Error("응답을 읽지 못했습니다"); continue; } }
     const txt = (data.content || []).filter(b => b.type === "text").map(b => b.text).join("\n").trim();
     // 길이 제한(max_tokens)에 걸려 잘린 대답은 쓰지 않는다 — 한도를 늘려 바로 다시 묻는다 (시도 횟수에 세지 않음, 최대 2번)
     if(data.stop_reason === "max_tokens" && bumps < 2 && maxTok < 4000){ bumps++; maxTok = Math.min(4000, maxTok * 3); k--; wait = 1; lastErr = new Error("대답이 잘렸습니다"); continue; }
@@ -895,6 +957,29 @@ async function claudeCall(o){
     if(data.stop_reason === "max_tokens") maxTok = Math.min(8000, maxTok * 2);
   }
   throw new Error((lastErr ? lastErr.message : "알 수 없는 오류") + (tries > 1 ? " (" + tries + "번 시도)" : ""));
+}
+async function readStream(res, onPartial, ms){
+  const rd = res.body && res.body.getReader ? res.body.getReader() : null;
+  if(!rd){ try{ const j = await res.json(); const t = (j.content || []).filter(b => b.type === "text").map(b => b.text).join(""); onPartial(t); return { text:t, stop:j.stop_reason }; }catch(e){ return { text:"", err:"응답을 읽지 못했습니다" }; } }
+  const dec = new TextDecoder(); let buf = "", text = "", stop = null, err = null;
+  const bell = setTimeout(() => { err = "응답이 너무 늦습니다"; try{ rd.cancel(); }catch(e){} }, ms);
+  try{
+    for(;;){
+      const { value, done } = await rd.read(); if(done) break;
+      buf += dec.decode(value, { stream:true });
+      let k;
+      while((k = buf.indexOf("\n")) >= 0){
+        const line = buf.slice(0, k).trim(); buf = buf.slice(k + 1);
+        if(!line.startsWith("data:")) continue;
+        let ev; try{ ev = JSON.parse(line.slice(5)); }catch(e){ continue; }
+        if(ev.type === "content_block_delta" && ev.delta && ev.delta.type === "text_delta"){ text += ev.delta.text; try{ onPartial(text); }catch(e){} }
+        else if(ev.type === "message_delta" && ev.delta && ev.delta.stop_reason) stop = ev.delta.stop_reason;
+        else if(ev.type === "error") err = (ev.error && ev.error.type === "overloaded_error") ? "Claude 서버가 붐빕니다" : "API 오류";
+      }
+    }
+  }catch(e){ err = err || "응답이 끊겼습니다"; }
+  finally{ clearTimeout(bell); }
+  return { text: text.trim(), stop, err };
 }
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const canMic = () => AI.stt === "scribe" ? !!(navigator.mediaDevices && window.MediaRecorder) : !!SR;
@@ -1147,7 +1232,7 @@ function home(){
   $("engine").value = opt.eng;
   $("elNote").classList.toggle("hide", !(opt.eng === "11" && !(opt.elk && opt.elv)));
   $("sttSel").value = AI.stt; $("gradeSel").value = AI.grade;
-  $("gradeSel").options[1].textContent = "켜기 — 롤플레이 페이지와 같은 모델 (" + AI.rpModel + ")";
+  $("gradeSel").options[1].textContent = "켜기 — 롤플레이 페이지와 같은 모델 (" + AI.rpGradeModel + ")";
   const notes = [];
   if(AI.stt === "browser" && !SR) notes.push("이 브라우저는 음성 인식을 지원하지 않습니다 (크롬 권장).");
   if(AI.stt === "scribe" && !opt.elk) notes.push("ElevenLabs 키가 없습니다 — OSCE 확인 · 롤플레이 페이지에서 넣으세요.");
@@ -2640,7 +2725,8 @@ const PVAR = {};
 function rpPickHtml(){                   // 롤플레이 화면 안에서 고르는 환자 · 채점 모델
   return '<label style="display:inline-flex;align-items:center;gap:6px;margin:4px 0">AI 환자 · 채점 모델 ' +
     '<select class="rpPickSel" style="width:auto;padding:4px 6px">' +
-    '<option value="sonnet"' + (AI.rpPick === "sonnet" ? " selected" : "") + '>Sonnet 5.5 — 빠름 · 저렴</option>' +
+    '<option value="haiku"' + (AI.rpPick === "haiku" ? " selected" : "") + '>Haiku 4.5 — 대답 가장 빠름 (채점은 Sonnet)</option>' +
+    '<option value="sonnet"' + (AI.rpPick === "sonnet" ? " selected" : "") + '>Sonnet 5.5 — 기본</option>' +
     '<option value="opus"' + (AI.rpPick === "opus" ? " selected" : "") + '>Opus 5.5 — 더 자연스러움 · 비용 2배</option>' +
     '</select></label>';
 }
@@ -2683,7 +2769,7 @@ function cardText(c, k){
     ((k.curveballs || []).length ? "\nCurveball questions (ask one or two, when natural):\n" + k.curveballs.map(x => "- " + x).join("\n") : "") +
     ((k.notes || []).length ? "\nCase notes (how to react):\n" + k.notes.map(x => "- " + x).join("\n") : "");
 }
-async function patientReplyCard(c, k, log, sec, lang){
+async function patientReplyCard(c, k, log, sec, lang, onPartial){
   const sys = PATIENT_CARD_SYS + "\n" + CARD_LANG[lang] + "\n\n" + cardText(c, k);
   const tail = "[Status — not spoken by the dentist] " + (sec != null ? "Time used so far: " + mmssT(sec) + " of 10:00." : "Keep following the card.");
   const msgs = [];
@@ -2692,15 +2778,15 @@ async function patientReplyCard(c, k, log, sec, lang){
   if(log.length && log[0].who === "pt") push("user", lang === "ko" ? "(진료가 시작됩니다. 환자가 먼저 말합니다.)" : "(The consultation starts. You speak first.)");
   log.forEach(x => push(x.who === "dr" ? "user" : "assistant", x.who === "dr" ? dr + x.en : x.en));
   if(!msgs.length || msgs[msgs.length-1].role !== "user") push("user", lang === "ko" ? "(치과의사가 기다리고 있습니다.)" : "(The dentist is waiting for you.)");
-  let txt = await claudeCall({ model:AI.rpModel, system:sys, messages:msgs, tail:tail, cache:true, maxTok:1000, ms:30000, tries:2, allowEmpty:true });
+  let txt = await claudeCall({ model:AI.rpModel, system:sys, messages:msgs, tail:tail, cache:true, maxTok:1000, ms:30000, tries:2, allowEmpty:true, onPartial:onPartial });
   const end = /<<\s*END\s*>>/i.test(txt);
   txt = txt.replace(/<<\s*END\s*>>/ig, "").replace(/^\s*(환자|Patient)\s*[:：]\s*/i, "").replace(/\[\s*(\d+|-)\s*\]/g, "")
            .replace(/^["“]|["”]$/g, "").replace(/\*[^*]*\*/g, "").replace(/\s+/g, " ").trim();
   if(!txt && !end) throw new Error("빈 대답");
   return { text: txt, end: end, line: 0, tag: "[-]" };
 }
-async function patientReplyKr(c, log, used, free){
-  if(free){ const k = cardFor(c, log); if(k) return patientReplyCard(c, k, log, null, "ko"); }
+async function patientReplyKr(c, log, used, free, onPartial){
+  if(free){ const k = cardFor(c, log); if(k) return patientReplyCard(c, k, log, null, "ko", onPartial); }
   const T = krTurns(c);
   const ptLines = T.filter(t => t.who === "pt").map(koLine);
   const cue = c.cueCard || {}, pat = c.patient || {};
@@ -2722,7 +2808,7 @@ async function patientReplyKr(c, log, used, free){
   log.forEach(x => push(x.who === "dr" ? "user" : "assistant", x.who === "dr" ? "치과의사: " + x.en : (x.tag || "[-]") + " " + x.en));
   if(!msgs.length || msgs[msgs.length-1].role !== "user") push("user", "(치과의사가 기다리고 있습니다.)");
   // 환자 대답은 채점 설정과 상관없이 롤플레이 모델로 (빠른 모델은 긴 한국어 대본을 따라가지 못한다)
-  let txt = await claudeCall({ model:AI.rpModel, system:sys, messages:msgs, tail:tail, cache:true, maxTok:1000, ms:30000, tries:2, allowEmpty:true });
+  let txt = await claudeCall({ model:AI.rpModel, system:sys, messages:msgs, tail:tail, cache:true, maxTok:1000, ms:30000, tries:2, allowEmpty:true, onPartial:onPartial });
   const end = /<<\s*END\s*>>/i.test(txt);
   txt = txt.replace(/<<\s*END\s*>>/ig, "").replace(/^\s*(환자|Patient)\s*[:：]\s*/i, "");
   let line = 0, tag = "[-]";
@@ -2763,7 +2849,7 @@ function krCopyPrompt(c, checks, log, sec){
 }
 async function gradeKr(c, checks, log){
   // 채점은 롤플레이 페이지(index.html)에서 고른 모델로 — 빠른 모델(Haiku)은 10분 한국어 대화 전체를 맞춰 보기에 약하다
-  const j = await claudeCall({ model:AI.rpModel, system:KR_GRADE_SYS, messages:[{ role:"user", content:krGradeUser(c, checks, log) }],
+  const j = await claudeCall({ model:AI.rpGradeModel, system:KR_GRADE_SYS, messages:[{ role:"user", content:krGradeUser(c, checks, log) }],
                                maxTok:3000, ms:150000, json:true,
                                check: j => j && (Array.isArray(j.got) || Array.isArray(j.hit)) });
   return { hit: gotToHit(j, checks.length), note: j.note || "", miss: j.miss || "" };
@@ -2839,16 +2925,26 @@ function runKrAI(caseId){
     if(!said){ W.note = A.err || "말을 알아듣지 못했습니다. 다시 말해 주세요."; W.state = "idleMic"; draw(); return; }
     W.log.push({ who:"dr", en:said });
     W.state = "think"; W.thinkMsg = "환자가 생각 중…"; draw();
+    warmStart("ko");
+    let tok = 0;                           // 첫 문장이 오면 바로 말하기 시작 (나머지는 다 받은 뒤 이어서)
+    const E = earlySpeaker("ko", f => { if(!alive()) return; W.state = "pt"; W.ptEnd = false; tok = ++W.tok; clockOn();
+      W.log.push({ who:"pt", en:f, early:true }); draw(); });
     let reply;
-    try{ reply = await patientReplyKr(c, W.log, W.used, W.free); }
-    catch(e){ if(!alive()) return; W.note = "환자 대답 실패: " + e.message; W.state = "idleMic"; draw(); return; }
+    try{ reply = await patientReplyKr(c, W.log.filter(x => !x.early), W.used, W.free, E.feed); }
+    catch(e){ warmStop(); if(!alive()) return; W.log = W.log.filter(x => !x.early); W.note = "환자 대답 실패: " + e.message; W.state = "idleMic"; draw(); return; }
     if(!alive()) return;
+    W.log = W.log.filter(x => !x.early);
     if(reply.line) W.used.add(reply.line);
     // 마무리: 내 말이 3번 이상일 때만 환자의 <<END>>를 받는다. 안전장치로 환자 차례가 너무 많아지면 끝낸다.
     const drN = W.log.filter(x => x.who === "dr").length;
     const end = (reply.end && drN >= 3) || W.log.filter(x => x.who === "pt").length + 1 >= PT_N + (W.free ? 25 : 15);
     if(reply.text) W.log.push({ who:"pt", en:reply.text, tag:reply.tag });
-    patientSays(reply.text || "감사합니다.", end);
+    if(E.started){
+      if(tok !== W.tok || W.state !== "pt") return;      // 그 사이 건너뛰기를 눌렀다
+      W.ptEnd = !!end; draw();
+      E.finish(reply.text, () => { if(!alive() || tok !== W.tok || W.state !== "pt") return; end ? endAll() : myTurn(); });
+    }
+    else patientSays(reply.text || "감사합니다.", end);
   };
   const endAll = () => {
     if(!alive()) return;
@@ -2880,7 +2976,7 @@ function runKrAI(caseId){
     const showGrading = msg => {
       dock([{ label:"채점 중…", off:true, go:() => {} }]);
       $("runBody").innerHTML = '<div class="score">'+mmss(W.sec)+'</div><div class="heard"><div class="lb">'+msg+'</div>' +
-        '<p class="note" style="margin:6px 0 0">채점 모델: '+esc(AI.rpModel)+' · 1분 넘게 걸리면 아래 버튼으로 복사해 다른 곳에서 채점해도 돼요.</p></div>' +
+        '<p class="note" style="margin:6px 0 0">채점 모델: '+esc(AI.rpGradeModel)+' · 1분 넘게 걸리면 아래 버튼으로 복사해 다른 곳에서 채점해도 돼요.</p></div>' +
         copyBoxHTML() + convHTML(W.log, false);
       wireCopy(copyTexts);
     };
@@ -3010,9 +3106,9 @@ const PATIENT_FULL_STRICT_SYS = [
   "Add <<END>> at the very end only when you are closing the consultation.",
   "Plain everyday Australian English. No quotation marks, no stage directions, nothing after the words."
 ].join("\n");
-async function patientReplyFull(c, log, sec, used, free){
-  if(free === false) return patientReplyFullStrict(c, log, sec, used || new Set());
-  { const k = cardFor(c, log); if(k) return patientReplyCard(c, k, log, sec, "en"); }
+async function patientReplyFull(c, log, sec, used, free, onPartial){
+  if(free === false) return patientReplyFullStrict(c, log, sec, used || new Set(), onPartial);
+  { const k = cardFor(c, log); if(k) return patientReplyCard(c, k, log, sec, "en", onPartial); }
   const T = krTurns(c);
   const ptLines = T.filter(t => t.who === "pt").map(t => untag(t.en));
   const cue = c.cueCard || {}, pat = c.patient || {};
@@ -3031,13 +3127,13 @@ async function patientReplyFull(c, log, sec, used, free){
   if(log.length && log[0].who === "pt") push("user", "(The consultation starts. You speak first.)");
   log.forEach(x => push(x.who === "dr" ? "user" : "assistant", x.who === "dr" ? "Dentist: " + x.en : x.en));
   if(!msgs.length || msgs[msgs.length-1].role !== "user") push("user", "(The dentist is waiting for you.)");
-  let txt = await claudeCall({ model:AI.rpModel, system:sys, messages:msgs, tail:tail, cache:true, maxTok:1000, ms:30000, tries:2, allowEmpty:true });
+  let txt = await claudeCall({ model:AI.rpModel, system:sys, messages:msgs, tail:tail, cache:true, maxTok:1000, ms:30000, tries:2, allowEmpty:true, onPartial:onPartial });
   const end = /<<\s*END\s*>>/i.test(txt);
   txt = txt.replace(/<<\s*END\s*>>/ig, "").replace(/^\s*(Patient)\s*[:：]\s*/i, "").replace(/^["“]|["”]$/g, "").replace(/\*[^*]*\*/g, "").replace(/\s+/g, " ").trim();
   if(!txt && !end) throw new Error("빈 대답");
   return { text: txt, end: end };
 }
-async function patientReplyFullStrict(c, log, sec, used){
+async function patientReplyFullStrict(c, log, sec, used, onPartial){
   const T = krTurns(c);
   const ptLines = T.filter(t => t.who === "pt").map(t => untag(t.en));
   const cue = c.cueCard || {}, pat = c.patient || {};
@@ -3058,7 +3154,7 @@ async function patientReplyFullStrict(c, log, sec, used){
   if(log.length && log[0].who === "pt") push("user", "(The consultation starts. You speak first.)");
   log.forEach(x => push(x.who === "dr" ? "user" : "assistant", x.who === "dr" ? "Dentist: " + x.en : (x.tag || "[-]") + " " + x.en));
   if(!msgs.length || msgs[msgs.length-1].role !== "user") push("user", "(The dentist is waiting for you.)");
-  let txt = await claudeCall({ model:AI.rpModel, system:sys, messages:msgs, tail:tail, cache:true, maxTok:1000, ms:30000, tries:2, allowEmpty:true });
+  let txt = await claudeCall({ model:AI.rpModel, system:sys, messages:msgs, tail:tail, cache:true, maxTok:1000, ms:30000, tries:2, allowEmpty:true, onPartial:onPartial });
   const end = /<<\s*END\s*>>/i.test(txt);
   txt = txt.replace(/<<\s*END\s*>>/ig, "").replace(/^\s*(Patient)\s*[:：]\s*/i, "");
   let line = 0, tag = "[-]";
@@ -3109,7 +3205,7 @@ function fullCopyPrompt(c, checks, log, sec){
     fullGradeUser(c, checks, log, sec);
 }
 async function gradeFull(c, checks, log, sec){
-  const j = await claudeCall({ model:AI.rpModel, system:FULL_GRADE_SYS, messages:[{ role:"user", content:fullGradeUser(c, checks, log, sec) }],
+  const j = await claudeCall({ model:AI.rpGradeModel, system:FULL_GRADE_SYS, messages:[{ role:"user", content:fullGradeUser(c, checks, log, sec) }],
                                maxTok:4000, ms:180000, json:true,
                                check: j => j && (Array.isArray(j.got) || Array.isArray(j.hit)) && Array.isArray(j.dom) });
   const dom = FULL_DOM.map((_, i) => Math.max(1, Math.min(5, Math.round(+j.dom[i] || 1))));
@@ -3253,15 +3349,25 @@ function runFull(caseId, from){
     if(!said){ W.note = A.err || "말을 알아듣지 못했습니다. 다시 말해 주세요."; W.state = "idleMic"; draw(); return; }
     W.log.push({ who:"dr", en:said });
     W.state = "think"; W.thinkMsg = "환자가 생각 중…"; draw();
+    warmStart("pt");
+    let tok = 0;                           // 첫 문장이 오면 바로 말하기 시작 (나머지는 다 받은 뒤 이어서)
+    const E = earlySpeaker("pt", f => { if(!alive()) return; W.state = "pt"; W.ptEnd = false; tok = ++W.tok; clockOn();
+      W.log.push({ who:"pt", en:f, early:true }); draw(); });
     let reply;
-    try{ reply = await patientReplyFull(c, W.log, now(), W.used, W.free); }
-    catch(e){ if(!alive()) return; W.note = "환자 대답 실패: " + e.message; W.state = "idleMic"; draw(); return; }
+    try{ reply = await patientReplyFull(c, W.log.filter(x => !x.early), now(), W.used, W.free, E.feed); }
+    catch(e){ warmStop(); if(!alive()) return; W.log = W.log.filter(x => !x.early); W.note = "환자 대답 실패: " + e.message; W.state = "idleMic"; draw(); return; }
     if(!alive()) return;
+    W.log = W.log.filter(x => !x.early);
     const drN = W.log.filter(x => x.who === "dr").length;
     if(reply.line) W.used.add(reply.line);
     const end = (reply.end && drN >= 3) || W.log.filter(x => x.who === "pt").length + 1 >= PT_N + (W.free ? 30 : 15);
     if(reply.text) W.log.push({ who:"pt", en:reply.text, tag:reply.tag });
-    patientSays(reply.text || "Thank you.", end);
+    if(E.started){
+      if(tok !== W.tok || W.state !== "pt") return;      // 그 사이 건너뛰기를 눌렀다
+      W.ptEnd = !!end; draw();
+      E.finish(reply.text, () => { if(!alive() || tok !== W.tok || W.state !== "pt") return; end ? endAll() : myTurn(); });
+    }
+    else patientSays(reply.text || "Thank you.", end);
   };
   const endAll = () => {
     if(!alive()) return;
@@ -3290,7 +3396,7 @@ function runFull(caseId, from){
     const showGrading = msg => {
       dock([{ label:"채점 중…", off:true, go:() => {} }]);
       $("runBody").innerHTML = '<div class="score">'+mmss(W.sec)+'</div><div class="heard"><div class="lb">'+msg+'</div>' +
-        '<p class="note" style="margin:6px 0 0">채점 모델: '+esc(AI.rpModel)+' · 1분 넘게 걸리면 아래 버튼으로 복사해 다른 곳에서 채점해도 돼요.</p></div>' +
+        '<p class="note" style="margin:6px 0 0">채점 모델: '+esc(AI.rpGradeModel)+' · 1분 넘게 걸리면 아래 버튼으로 복사해 다른 곳에서 채점해도 돼요.</p></div>' +
         copyBoxHTML() + convHTML(W.log, false);
       wireCopy(copyTexts);
     };
