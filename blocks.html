@@ -483,7 +483,7 @@ function deckFor(c){
   return out;
 }
 
-let CASES = [], SECS = [], NOKO = 0;
+let CASES = [], SECS = [], NOKO = 0, HASDUP = false;
 function loadData(){
   CASES = []; SECS = []; NOKO = 0;
   let idx = LS.get("osce.index", []);
@@ -492,6 +492,7 @@ function loadData(){
     const c = LS.get("osce.c." + id, null);
     if(c && Array.isArray(c.blocks) && c.blocks.length) CASES.push(cleanCase(c));
   });
+  const seen = {}; HASDUP = CASES.some(c => c.code && (seen[c.code] = (seen[c.code] || 0) + 1) > 1);
   const dn = c => { const k = String(c.code||"").match(/\d+/g); return k ? (+k[0])*100 + (+(k[1]||0)) : 9999; };
   CASES.forEach(c => { c._subj = subjOf(c); });
   CASES.sort((a,b) => (a._subj - b._subj) || ((a.order||999) - (b.order||999)) || (dn(a) - dn(b)));
@@ -589,6 +590,19 @@ function chunkText(text, max){
   }
   if(rest) out.push(rest);
   return out;
+}
+/* 듣기용: i번째 줄부터 같은 사람이 이어서 말하는 줄을 한 번에 묶는다 (170자 이하 · same(k)가 false면 끊음).
+   문장마다 음성을 따로 부르면 (특히 Edge 온라인 Natural 음성은 문장마다 서버에 요청해서) 문장 사이가 끊긴다.
+   한 번에 말하게 하면 음성 엔진이 문장 사이를 자연스럽게 쉰다. → { j: 다음 시작 줄, text } */
+function runOf(T, i, turnOf, same){
+  const who = turnOf(i).who; let j = i, text = "";
+  while(j < T.length && turnOf(j).who === who && (j === i || !same || same(j))){
+    let s = clean(turnOf(j).en); if(!s){ j++; continue; }
+    if(!/[.!?…]["'”’)]*$/.test(s)) s += ".";
+    if(j > i && text && (text + " " + s).length > 170) break;
+    text = text ? text + " " + s : s; j++;
+  }
+  return { j: Math.max(j, i + 1), text, who };
 }
 let keepAlive = null, speakToken = 0;
 function startKeepAlive(){ stopKeepAlive(); keepAlive = setInterval(() => {
@@ -1158,6 +1172,7 @@ const SRC = {
   get url(){ return LS.get("blk.src", ""); }, set url(v){ LS.set("blk.src", v); },
   get at(){ return LS.get("blk.srcAt", 0); }, set at(v){ LS.set("blk.srcAt", v); },
   get rev(){ return LS.get("blk.srcRev", ""); }, set rev(v){ LS.set("blk.srcRev", v); },
+  get dupRev(){ return LS.get("blk.dupRev", ""); }, set dupRev(v){ LS.set("blk.dupRev", v); },   // 중복 정리를 위해 전체를 다시 받은 버전
   busy:false, msg:"", err:"", warn:[], t0:0
 };
 function fmtTime(ts){ if(!ts) return ""; const d = new Date(ts); return (d.getMonth()+1)+"/"+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
@@ -1183,7 +1198,8 @@ async function syncSrc(why){
   const tickBox = setInterval(() => { if(SRC.busy) srcBoxDraw(); }, 1000);
   const ac = typeof AbortController === "function" ? new AbortController() : null;
   const bell = ac ? setTimeout(() => ac.abort(), 240000) : null;
-  const haveRev = CASES.length && SRC.rev ? SRC.rev : "";
+  const force = HASDUP && SRC.dupRev !== SRC.rev;           // 중복 케이스가 있으면 이 버전에서 한 번만 전체를 다시 받아 정리한다
+  const haveRev = CASES.length && SRC.rev && !force ? SRC.rev : "";
   let v = null;
   const done = () => { SRC.busy = false; clearInterval(tickBox); if(bell) clearTimeout(bell); };
   try{
@@ -1207,11 +1223,12 @@ async function syncSrc(why){
   done();
   SRC.warn = Array.isArray(v.warnings) ? v.warnings : [];
   try{ storeCases(v.cases); }catch(e){ SRC.err = e.message || "저장하지 못했습니다."; srcBoxDraw(); return false; }
+  const gone = dropStale(v.cases);
   const first = !SRC.rev;
-  SRC.rev = v.rev || ""; SRC.at = Date.now();
+  SRC.rev = v.rev || ""; SRC.dupRev = SRC.rev; SRC.at = Date.now();
   loadData();
   const fromDoc = v.cases.filter(c => c.src === "gdoc").length;
-  SRC.msg = (first ? "불러왔어요" : "바뀐 내용을 반영했어요") + " · 케이스 " + CASES.length + "개 (원본 문서에서 " + fromDoc + "개) · 블록 " + SECS.length + "개";
+  SRC.msg = (first ? "불러왔어요" : "바뀐 내용을 반영했어요") + " · 케이스 " + CASES.length + "개 (원본 문서에서 " + fromDoc + "개) · 블록 " + SECS.length + "개" + (gone ? " · 예전 중복 " + gone + "개 정리" : "");
   if($("s-home").classList.contains("on")) home(); else srcBoxDraw();
   return true;
 }
@@ -1237,6 +1254,25 @@ $("srcSave").onclick = async () => {
   await syncSrc("save");
 };
 $("srcSync").onclick = () => syncSrc("button");
+
+/* 원본 문서에서 받은 케이스와 강의 코드(D2-3 등)는 같은데 id만 다른 예전 케이스를 지운다.
+   대본을 다시 만들면 id가 바뀌는데, 예전 것이 저장 공간에 남아 같은 케이스가 두 번 보이던 문제. 연습 기록(코드 기준)은 그대로 남는다 */
+function dropStale(list){
+  const ids = new Set(list.map(c => c.id)), codes = new Set(list.map(c => c.code).filter(Boolean));
+  let idx = LS.get("osce.index", []); if(!Array.isArray(idx)) return 0;
+  let n = 0;
+  idx = idx.filter(x => {
+    const id = typeof x === "string" ? x : x && x.id;
+    if(!id) return false;
+    if(ids.has(id)) return true;
+    let code = x && typeof x === "object" ? x.code : "";
+    if(!code){ const c = LS.get("osce.c." + id, null); code = c && c.code; }
+    if(code && codes.has(code)){ LS.del("osce.c." + id); n++; return false; }
+    return true;
+  });
+  LS.set("osce.index", idx);
+  return n;
+}
 
 /* 케이스 JSON 넣기 — OSCE 확인(app.html)과 똑같은 방식으로 osce. 에 저장한다 */
 function storeCases(list){
@@ -1442,10 +1478,10 @@ const koOf = t => t.ko ? esc(t.ko) : '<span style="color:var(--red)">(한국어 
 function runListen(){
   const s = R.sec, T = s.script;
   openRun(s.label + " · 스크립트 듣기", "흐름만 익히세요. 영어와 한국어를 같이 따라갑니다. 대사를 누르면 거기서부터 듣습니다.");
-  R.i = 0; R.playing = false; R.gen = 0;
+  R.i = 0; R.j = 1; R.playing = false; R.gen = 0;
   const draw = () => {
     $("runBody").innerHTML = T.map((t,i) =>
-      '<div class="turn tap '+t.who+(R.playing && i===R.i ? " now" : "")+'" id="t'+i+'" data-i="'+i+'"><div class="who">'+(t.who==="dr"?"Dentist":"Patient")+mustTag(t)+'</div>' +
+      '<div class="turn tap '+t.who+(R.playing && i >= R.i && i < R.j ? " now" : "")+'" id="t'+i+'" data-i="'+i+'"><div class="who">'+(t.who==="dr"?"Dentist":"Patient")+mustTag(t)+'</div>' +
       '<div class="en">'+tagify(t.en)+'</div><div class="ko">'+koOf(t)+'</div></div>').join("");
     document.querySelectorAll("#runBody .turn.tap").forEach(e => e.onclick = () => jump(+e.dataset.i));
     bar(R.i / T.length);
@@ -1454,10 +1490,12 @@ function runListen(){
   };
   const step = (gen) => {
     if(!R.playing || gen !== R.gen) return;
-    if(R.i >= T.length){ R.playing = false; R.i = 0; bar(1); draw(); markSec(s.code, null); return; }
+    if(R.i >= T.length){ R.playing = false; R.i = 0; R.j = 1; bar(1); draw(); markSec(s.code, null); return; }
+    const run = runOf(T, R.i, k => T[k]);          // 같은 사람의 연속 대사는 한 번에
+    R.j = run.j;
     draw();
     const el = $("t"+R.i); if(el) el.scrollIntoView({ block:"center", behavior:"smooth" });
-    speak(T[R.i].en, T[R.i].who, () => { if(!R.playing || gen !== R.gen) return; R.i++; setTimeout(() => step(gen), 350); });
+    speak(run.text, run.who, () => { if(!R.playing || gen !== R.gen) return; R.i = run.j; setTimeout(() => step(gen), 200); });
   };
   const jump = (i) => {                      // 누른 대사부터 다시 재생
     stopSpeak(); R.gen++; R.i = i; R.playing = true; step(R.gen);
@@ -2206,7 +2244,7 @@ function runAll(caseId, from){
   c.blocks.forEach((b, bi) => (b.turns || []).forEach(t => T.push({ b: bi, t: t })));
   const firstOf = bi => T.findIndex(x => x.b === bi);
   openRun(cpre(c) + "스크립트 전체 듣기", shortTitle(c));
-  const A = { i: 0, playing: false, gen: 0, t0: 0, acc: 0, timer: null };
+  const A = { i: 0, j: 1, playing: false, gen: 0, t0: 0, acc: 0, timer: null };
   R.A = A;
   const bname = (b, i) => (CIRC_A[i] || (i + 1) + ".") + " " + (b.name || "블록 " + (i + 1));
   const elapsed = () => A.acc + (A.t0 ? (Date.now() - A.t0) / 1000 : 0);
@@ -2247,7 +2285,7 @@ function runAll(caseId, from){
           (kk.fromN3 && b.todo ? '<div class="ad">할 일: '+esc(b.todo)+'</div>' : "") + '</div>';
       }
       const t = x.t;
-      h += '<div class="turn tap '+t.who+(A.playing && k === A.i ? " now" : "")+'" id="at'+k+'" data-i="'+k+'"><div class="who">'+(t.who === "dr" ? "Dentist" : "Patient")+mustTag({ must:t.ms })+'</div>' +
+      h += '<div class="turn tap '+t.who+(A.playing && k >= A.i && k < (A.j || A.i + 1) ? " now" : "")+'" id="at'+k+'" data-i="'+k+'"><div class="who">'+(t.who === "dr" ? "Dentist" : "Patient")+mustTag({ must:t.ms })+'</div>' +
         '<div class="en">'+tagify(t.en)+'</div>'+(AOPT.ko && t.ko ? '<div class="ko">'+esc(t.ko)+'</div>' : "")+'</div>';
     });
     $("runBody").innerHTML = h;
@@ -2269,16 +2307,18 @@ function runAll(caseId, from){
   const step = gen => {
     if(R.A !== A || !A.playing || gen !== A.gen) return;
     if(A.i >= T.length){
-      A.playing = false; clockOff(); A.i = 0; A.acc = 0; bar(1);
+      A.playing = false; clockOff(); A.i = 0; A.j = 1; A.acc = 0; bar(1);
       ST.all = ST.all || {}; ST.all[c.id] = (ST.all[c.id] || []).concat(Date.now()).slice(-10); saveST();
       draw(); return;
     }
-    draw(); scrollNow();
     const x = T[A.i];
-    speak(x.t.en, x.t.who, () => {
+    const run = runOf(T, A.i, k => T[k].t, k => T[k].b === x.b);   // 같은 블록 · 같은 사람의 연속 대사는 한 번에
+    A.j = run.j;
+    draw(); scrollNow();
+    speak(run.text, run.who, () => {
       if(R.A !== A || !A.playing || gen !== A.gen) return;
-      const nb = T[A.i + 1] && T[A.i + 1].b !== x.b;      // 블록이 바뀌면 조금 더 쉰다
-      A.i++; setTimeout(() => step(gen), nb ? 1100 : 350);
+      const nb = T[run.j] && T[run.j].b !== x.b;      // 블록이 바뀌면 조금 더 쉰다
+      A.i = run.j; setTimeout(() => step(gen), nb ? 700 : 200);
     });
   };
   const jump = k => { stopSpeak(); A.gen++; A.i = k; A.playing = true; clockOn(); step(A.gen); };
