@@ -1464,15 +1464,32 @@ function drawCaseMenu(c){
   show("s-pick");
   $("pickTitle").textContent = cpre(c) + shortTitle(c);
   const cue = c.cueCard || {};
-  $("pickLede").textContent = cue.setting || "";
+  $("pickLede").textContent = "";
   const rows = SECS.filter(x => x.caseId === c.id), done = rows.filter(x => isDone(x.code)).length;
-  let h = '<button class="linkbtn" id="toCases" style="margin:-4px 0 8px">← 다른 케이스 고르기</button>' +
+  const ci = CASES.findIndex(x => x.id === c.id), prev = CASES[ci - 1], next = CASES[ci + 1];
+  const navBtn = (x, dir) => x
+    ? '<button class="btn ghost cnav" data-k="'+esc(x.id)+'" style="flex:1;min-width:0;margin-top:0;padding:10px 12px;font-size:13.5px;text-align:'+(dir < 0 ? "left" : "right")+';white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
+      (dir < 0 ? "‹ 이전 · " : "") + esc(ctag(x) + " " + shortTitle(x)) + (dir > 0 ? " · 다음 ›" : "") + '</button>'
+    : '<span style="flex:1"></span>';
+  const navBar = mt => '<div style="display:flex;gap:8px;margin:'+mt+'">' + navBtn(prev, -1) + navBtn(next, 1) + '</div>';
+  const cueBox = (cue.setting || (cue.tasks && cue.tasks.length) || phOfCase(c))
+    ? '<div class="topic" style="margin-bottom:14px"><div class="cd">CUE CARD</div>' +
+      (cue.setting || (cue.tasks && cue.tasks.length) ? '<div class="sc" style="margin-top:6px;padding-top:0;border-top:none;font-size:14.5px;color:var(--ink);line-height:1.55">'+esc(cue.setting || "") +
+        (cue.tasks && cue.tasks.length ? '<br><b>Task:</b> '+cue.tasks.map(esc).join(" ") : "")+'</div>' : "") +
+      phOfCase(c) + '</div>'
+    : "";
+  let h = '<button class="linkbtn" id="toCases" style="margin:-4px 0 8px">← 다른 케이스 고르기</button>' + navBar("0 0 12px") + cueBox +
     '<div class="part blkpart'+(openPart.case === c.id ? " open" : "")+'" data-p="'+esc(c.id)+'">' +
     '<button class="ph"><span class="pt"><b>블록 연습</b> '+esc((CIRC[0] || "1") + "–" + (CIRC[rows.length-1] || rows.length))+'</span><span class="pc">'+done+' / '+rows.length+'</span><span class="arrow">›</span></button>' +
     '<div class="list">' + rows.map(blockRowCase).join("") + '</div></div>' +
-    '<div class="part open"><div class="list" style="border-top:0">' + krRow(c.id) + n3Row(c) + fullRow(c.id) + allRow(c.id) + '</div></div>';
+    '<div class="part open"><div class="list" style="border-top:0">' + krRow(c.id) + n3Row(c) + fullRow(c.id) + allRow(c.id) + '</div></div>' +
+    navBar("16px 0 0");
   $("parts").innerHTML = h;
   $("toCases").onclick = () => { SELCASE = null; drawPick("case"); window.scrollTo(0, 0); };
+  document.querySelectorAll("#parts .cnav").forEach(b => b.onclick = () => {   // 이전 · 다음 케이스
+    const x = CASES.find(y => y.id === b.dataset.k); if(!x) return;
+    LS.set("chk.case", x.id); drawCaseMenu(x); window.scrollTo(0, 0);
+  });
   document.querySelector("#parts .blkpart .ph").onclick = () => {
     openPart.case = openPart.case === c.id ? null : c.id;
     document.querySelector("#parts .blkpart").classList.toggle("open", openPart.case === c.id);
@@ -4109,7 +4126,11 @@ function startRandom(){
 /* ── 시작 ── */
 srcFromQuery();
 loadData();
-phLoad().then(phInfoDraw);
+phLoad().then(() => {   // 사진을 다 읽기 전에 케이스 화면이 먼저 떴으면 다시 그려서 사진을 붙인다
+  phInfoDraw();
+  const s = $("s-pick"), c = SELCASE && CASES.find(x => x.id === SELCASE);
+  if(c && FROM === "case" && s && s.classList.contains("on") && PH.n) drawCaseMenu(c);
+});
 $("phClear").onclick = async () => { if(!confirm("이 기기에 저장된 큐카드 사진을 모두 지울까요?")) return; await phClearAll(); phInfoDraw(); };
 voicesReady().then(pickVoices);
 home();
