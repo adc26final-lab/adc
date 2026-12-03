@@ -2442,5 +2442,1194 @@
       "Answer I don't know to the first detailed question when you feel rushed. Give the real answer if the dentist asks again calmly.",
       "Once the dentist links work stress, coffee, water and mouthwash, say it's all connected."
     ]
+  },
+  "D2-3": {
+    "title": "1-1 Mrs Aksoy — periodontal abscess on a very loose tooth · denosumab (MRONJ risk) · wants it out",
+    "persona": "Older woman with osteoporosis on denosumab injections. In a lot of pain from a very loose lower back tooth. Wants it out today. Her GP never told her anything about her teeth and the medicine.",
+    "opening": "This tooth hurts when I bite. And it's very loose. I'm worried it might fall out.",
+    "facts": [
+      [
+        "How long loose",
+        "It's been loose for years. But the pain started two days ago."
+      ],
+      [
+        "Painkillers",
+        "Yes. Panadeine Forte helps a little, but not much."
+      ],
+      [
+        "Swelling",
+        "Yes, on this side. It came up two days ago."
+      ],
+      [
+        "Fever",
+        "No fever, but I've been taking painkillers."
+      ],
+      [
+        "Breathing or swallowing problems",
+        "No, not at all."
+      ],
+      [
+        "Denosumab: how long",
+        "About two years. I had my third injection two days ago. (Depends on the version.)"
+      ],
+      [
+        "Bone tablets before the injections",
+        "No, never. (Depends on the version.)"
+      ],
+      [
+        "Gum problems and loose teeth during that time",
+        "Yes, both. For a long time."
+      ],
+      [
+        "Smoking and alcohol",
+        "No."
+      ],
+      [
+        "Allergies",
+        "No, none."
+      ],
+      [
+        "Last dental visit",
+        "About three years ago."
+      ],
+      [
+        "Why not",
+        "I was busy, and nothing hurt."
+      ],
+      [
+        "Cleaning",
+        "I brush once a day. Nothing else."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Third denosumab injection two days ago, on it for about two years. Tooth loose for years."
+      },
+      {
+        "id": "B",
+        "facts": "First denosumab injection two days ago. Took bone tablets for about four years before that, but only says so if asked. Tooth loose for a few months."
+      }
+    ],
+    "curveballs": [
+      "Are you going to remove it? I just want it out.",
+      "So does that mean you're not going to remove my tooth? I can't live with this pain.",
+      "Already there? How can I already have it? You haven't even removed the tooth yet!",
+      "Why wouldn't my bone heal? This medicine is supposed to make my bones stronger.",
+      "So if I see the specialist instead, I won't have this problem?",
+      "But what if you can't get an appointment today?",
+      "Why did my GP never tell me about this?"
+    ],
+    "notes": [
+      "Keep coming back to the pain and wanting the tooth out until the dentist explains the healing risk.",
+      "If the dentist explains the risk clearly and says it can still be done with care, accept and agree."
+    ]
+  },
+  "D13-2": {
+    "title": "1-2 Mrs Jain (55) — acute periodontal abscess · food impaction · 25 cigarettes a day · 12 years no visit",
+    "persona": "55-year-old woman, heavy smoker for 30 years. Has not seen a dentist for 12 years. Thinks it is a tooth infection and wants a root canal and antibiotics.",
+    "opening": "Two days. A boil on my gum, a horrible taste, and it hurts to bite. The tooth feels like it's come down.",
+    "facts": [
+      [
+        "Effect",
+        "I can barely chew, and I didn't sleep well last night."
+      ],
+      [
+        "Painkillers",
+        "Just Panadol. It only helps for an hour or two."
+      ],
+      [
+        "Medical history and allergies",
+        "No, nothing else. And no allergies that I know of."
+      ],
+      [
+        "What do you think it is",
+        "I think it's an infection from the tooth. Will I need a root canal? Can I get antibiotics?"
+      ],
+      [
+        "Fever, face swelling, swallowing",
+        "No, nothing like that."
+      ],
+      [
+        "Pain on biting",
+        "Only since the swelling started."
+      ],
+      [
+        "Last dental visit",
+        "Twelve years ago. My teeth never bothered me."
+      ],
+      [
+        "Cleaning between teeth",
+        "I don't. I just brush twice a day."
+      ],
+      [
+        "Bleeding gums",
+        "Sometimes, for two years."
+      ],
+      [
+        "Blood tests",
+        "A blood test six months ago. All normal. (Depends on the version.)"
+      ],
+      [
+        "Smoking",
+        "Sure. About twenty-five a day, for around thirty years."
+      ],
+      [
+        "Food stuck",
+        "Yes. Some steak got stuck a few days ago."
+      ],
+      [
+        "Why smoke",
+        "It calms me down when things get stressful. Smoking is part of me."
+      ],
+      [
+        "First cigarette",
+        "Yes, before my coffee even."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "The tooth has come down (extruded). Blood test six months ago was normal."
+      },
+      {
+        "id": "B",
+        "facts": "The tooth has moved and a gap opened between the front teeth. No blood test for four or five years."
+      }
+    ],
+    "curveballs": [
+      "Oh, so it's the gum, not the tooth?",
+      "But why was there a deep space?",
+      "Will it hurt? I'm not great with needles.",
+      "Three months? After twelve years of nothing?",
+      "Why this tooth? I don't clean between any of them.",
+      "Will my tooth go back to where it was?",
+      "I'd still really like some antibiotics, just to be safe."
+    ],
+    "notes": [
+      "Defend smoking as part of who you are if the dentist lectures you.",
+      "If the dentist explains that cleaning treats the infection and painkillers treat the pain, accept no antibiotics."
+    ]
+  },
+  "D4-2": {
+    "title": "1-3 Mr Baldosky — Stage 4 Grade C periodontitis · undiagnosed diabetes signs",
+    "persona": "Middle-aged man who came for a check-up and clean. Brushes three times a day and thinks his teeth are fine. Has not seen a GP for 20 to 25 years and does not like doctors.",
+    "opening": "I'm just here for a check-up and a clean.",
+    "facts": [
+      [
+        "Any concerns",
+        "No. I brush three times a day, so I think they're fine."
+      ],
+      [
+        "Sensitivity",
+        "A little, at the back. Cold drinks give me a twinge. Just a quick twinge, then it goes."
+      ],
+      [
+        "Bleeding",
+        "Yes, when I brush. But isn't that normal? Everyone's gums bleed a bit."
+      ],
+      [
+        "How long",
+        "Maybe the last few years. It's all come on fairly suddenly."
+      ],
+      [
+        "Loose teeth or bite",
+        "A couple of back teeth feel a bit loose. And my bite feels different."
+      ],
+      [
+        "Bad breath",
+        "My wife says my breath isn't great in the mornings."
+      ],
+      [
+        "Last dental visit",
+        "Now and then. That's why I'm here today."
+      ],
+      [
+        "Cleaning between teeth",
+        "Toothpicks, mostly. I don't floss."
+      ],
+      [
+        "Last GP visit",
+        "Twenty, maybe twenty-five years. I don't like doctors much."
+      ],
+      [
+        "Dry mouth or drinking water",
+        "Yes, quite a lot, especially at night."
+      ],
+      [
+        "Thirst and toilet at night",
+        "I am thirsty a lot. And I'm up at night to go to the toilet."
+      ],
+      [
+        "Family history",
+        "My father had diabetes. (Depends on the version.)"
+      ],
+      [
+        "Will you see a GP",
+        "No. If it's next door, I suppose I could go."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Father had diabetes. Thirsty a lot and up at night."
+      },
+      {
+        "id": "B",
+        "facts": "Recently retired and going on a cruise. Both parents lost their teeth early and wore plates. Still thirsty at night."
+      }
+    ],
+    "curveballs": [
+      "Bone loss? I had no idea. I came in for a clean.",
+      "But I brush three times a day, and I do it well. Why me?",
+      "Hang on. Are you saying I have diabetes?",
+      "So what will you do today? If you send me off to a GP, I probably won't come back.",
+      "Can't you just pull out the loose ones today?",
+      "Surgery on my gums? What would they actually do?",
+      "What does stage four, grade C mean again?"
+    ],
+    "notes": [
+      "Resist the GP at first. Agree only if the dentist makes it easy and explains why.",
+      "Feel shocked by the bone loss. Calm down if the dentist explains it simply."
+    ]
+  },
+  "D8-1": {
+    "title": "1-4 Mrs Lima — diabetic periodontitis · root sensitivity · smoking · previous dentist said 'mild'",
+    "persona": "Woman with type 2 diabetes on tablets. Saw a dentist six months ago who said it was a mild gum condition. Now worried about bleeding and upset that she may not have had the right care.",
+    "opening": "My gums bleed a little when I brush. For two or three months. It worries me.",
+    "facts": [
+      [
+        "Sensitivity",
+        "Mostly my front teeth. Cold water sets it off, and some foods too."
+      ],
+      [
+        "Loose teeth",
+        "No, not that I've noticed."
+      ],
+      [
+        "Last visit",
+        "He cleaned and did some fillings. He used something like an electric brush."
+      ],
+      [
+        "How was it",
+        "It helped for a while. No injection. It was quick."
+      ],
+      [
+        "What did he say",
+        "In six months. He said it was a mild gum condition."
+      ],
+      [
+        "Brushing",
+        "I brush twice a day now. I really made an effort."
+      ],
+      [
+        "Cleaning between teeth",
+        "Not really, no."
+      ],
+      [
+        "Toothbrush",
+        "Medium. I brush hard to get them cleaner."
+      ],
+      [
+        "Diabetes",
+        "I take my tablets every day. My last HbA1c was seven months ago. (Depends on the version.)"
+      ],
+      [
+        "Smoking",
+        "Ten a day, for years. I used to smoke more, so ten is nothing."
+      ],
+      [
+        "Why smoke",
+        "It's part of me. Like my morning coffee."
+      ],
+      [
+        "Quit attempts",
+        "No, never."
+      ],
+      [
+        "Ready to quit",
+        "I'm not ready yet."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Diabetes is stable. Takes tablets every day."
+      },
+      {
+        "id": "B",
+        "facts": "Diabetes is not controlled. Says: I don't care about my medication. I only took it today."
+      }
+    ],
+    "curveballs": [
+      "Really? My dentist told me I had a mild form.",
+      "What if I did not receive the right care? I trusted him.",
+      "Will the bone around my teeth grow back?",
+      "Could you put fillings in, like last time?",
+      "No fillings, then. But can you do the cleaning today?",
+      "And the specialist only if it doesn't improve?"
+    ],
+    "notes": [
+      "Ask whether the previous dentist made a mistake. Calm down if the dentist does not judge and asks for the records.",
+      "Brush off smoking at first. Say you're not ready yet."
+    ]
+  },
+  "D17-3": {
+    "title": "1-5 Mrs Wilson (45) — generalised periodontitis · smoking · previous dentist never told her",
+    "persona": "45-year-old woman who always had six-monthly check-ups and cleans. Moved from Sydney to Melbourne. Feels let down because nobody told her about gum disease.",
+    "opening": "I just came in for a clean. I've always been regular.",
+    "facts": [
+      [
+        "Visits",
+        "Six-monthly check-ups and cleans, always. This time it's been eight months. (Depends on the version.)"
+      ],
+      [
+        "Why the gap",
+        "I moved from Sydney to Melbourne."
+      ],
+      [
+        "Gum measurements or x-rays",
+        "No. They mostly cleaned the front teeth."
+      ],
+      [
+        "How they cleaned",
+        "Something like an electric brush, and a polishing paste."
+      ],
+      [
+        "Gum disease mentioned",
+        "No. They always said everything looked fine."
+      ],
+      [
+        "Brushing",
+        "I brush twice a day, sometimes three times."
+      ],
+      [
+        "Cleaning between teeth",
+        "Only when food gets stuck. Then I use a toothpick."
+      ],
+      [
+        "Bleeding",
+        "A little, on my lower front teeth."
+      ],
+      [
+        "Smoking",
+        "About ten a day, for over twenty years."
+      ],
+      [
+        "Tried to quit",
+        "I tried once. It didn't work. The temptation was too high. And the move was stressful."
+      ],
+      [
+        "Blood tests",
+        "My blood tests were normal recently."
+      ],
+      [
+        "Previous dentist now",
+        "My dentist has retired, though. (Depends on the version.)"
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Eight months since the last clean. Old dentist has retired; the clinic has new owners."
+      },
+      {
+        "id": "B",
+        "facts": "About a year since the last clean. Old dentist is still working there."
+      }
+    ],
+    "curveballs": [
+      "Sometimes. Isn't bleeding normal?",
+      "Did all this happen in the past eight months?",
+      "Nobody told me. Do you think my dentist did a bad job?",
+      "I've smoked for twenty years. Why now?",
+      "Would it be this bad without smoking?",
+      "And who pays for the specialist?",
+      "I want to make a complaint. How do I do that?"
+    ],
+    "notes": [
+      "Always ask Isn't bleeding normal? when bleeding comes up.",
+      "If the dentist is honest without blaming the old dentist, thank them for being so honest."
+    ]
+  },
+  "D12-1": {
+    "title": "1-6 Mrs Lewis (55) — mobile upper front tooth · generalised periodontitis · suspected osteoporosis (coeliac)",
+    "persona": "55-year-old teacher. Her front tooth has been getting looser for months. Scared it will fall out in class. Wants it out today with something temporary. Too busy to see a dentist for four years.",
+    "opening": "It's been getting worse for months. I'd like it out today, with something temporary.",
+    "facts": [
+      [
+        "Injury",
+        "No. It just started to wobble on its own."
+      ],
+      [
+        "Other loose teeth",
+        "No, this is the only one."
+      ],
+      [
+        "Worry",
+        "I'm scared it will fall out in class. I'm a teacher."
+      ],
+      [
+        "Pain",
+        "No pain. It's just loose."
+      ],
+      [
+        "Last dental visit",
+        "Not for four years. I never find the time."
+      ],
+      [
+        "Cleaning between teeth",
+        "I don't. I just brush in the morning."
+      ],
+      [
+        "Smoking or alcohol",
+        "No, neither."
+      ],
+      [
+        "Temporary tooth",
+        "No. As long as it looks okay in class."
+      ],
+      [
+        "Medical history",
+        "I have coeliac disease. I'm gluten-free now. (Depends on the version.)"
+      ],
+      [
+        "Bone scan or follow-up",
+        "Not since I was diagnosed."
+      ],
+      [
+        "Thyroid",
+        "It's been stable for three years."
+      ],
+      [
+        "Long-term wish",
+        "I was hoping for an implant."
+      ],
+      [
+        "Exercise",
+        "I don't, really. I'm exhausted after school."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Has coeliac disease, now gluten-free. Takes vitamin D and calcium."
+      },
+      {
+        "id": "B",
+        "facts": "Has asthma instead of coeliac disease. Uses a steroid inhaler every day for years."
+      }
+    ],
+    "curveballs": [
+      "Honestly, what's happened doesn't matter. What options do I have?",
+      "My own tooth? Will anyone notice?",
+      "Why are you worried about the bone?",
+      "But why is only this tooth loose?",
+      "What's that got to do with my tooth?",
+      "Is there anything else? Something simpler?",
+      "Will my other teeth fall out too?"
+    ],
+    "notes": [
+      "Push for options first. Answer history questions after the dentist explains why they matter.",
+      "Accept a bridge instead of an implant if the dentist explains it is safer for the bone."
+    ]
+  },
+  "D18-1": {
+    "title": "1-7 John Smith (25) — necrotizing gingivitis · exam stress · smoking · IBS",
+    "persona": "25-year-old student in the middle of exams. Very stressed, eats badly, smokes. Just wants the pain gone so he can study.",
+    "opening": "My gums have been sore for three days. I can't brush. My breath smells terrible.",
+    "facts": [
+      [
+        "First time",
+        "Yes, it's the first time."
+      ],
+      [
+        "Painkillers",
+        "Just Panadol. It helps a little."
+      ],
+      [
+        "Bleeding",
+        "Sometimes, on and off."
+      ],
+      [
+        "Cleaning",
+        "Once a day. Nothing between my teeth."
+      ],
+      [
+        "Last dental visit",
+        "Five or six years ago. I've been so busy."
+      ],
+      [
+        "Fever or swollen glands",
+        "No, it's just my gums."
+      ],
+      [
+        "Stress and sleep",
+        "Yes, both. The exams are really stressing me out."
+      ],
+      [
+        "Diet",
+        "Not really. I have no time to cook."
+      ],
+      [
+        "Smoking",
+        "Yes, about ten a day."
+      ],
+      [
+        "Stomach problems",
+        "Yes, they're still running tests. (Depends on the version.)"
+      ],
+      [
+        "Mouthwash",
+        "Listerine."
+      ],
+      [
+        "GP antibiotics",
+        "No, I haven't filled the script yet. (Depends on the version.)"
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Stomach problems still being investigated. Has a GP script for antibiotics but has not filled it."
+      },
+      {
+        "id": "B",
+        "facts": "Diagnosed with IBS a year or two ago, no follow-up. Has already started amoxicillin from the GP."
+      }
+    ],
+    "curveballs": [
+      "Necrotizing? Does that mean something is dead?",
+      "How do you know it's not in my bone yet?",
+      "Everyone's stressed before exams. Why me and not them?",
+      "Yes, stress. But what does that have to do with my mouth?",
+      "Will the cleaning hurt? My gums are so sore.",
+      "Listerine. Should I keep using that?",
+      "Hang on. Both of them are 400 milligrams? Isn't it supposed to be 500?"
+    ],
+    "notes": [
+      "Say I don't know when asked how to manage stress. Accept small steps like a short walk.",
+      "Be vague about quitting: maybe cutting back."
+    ]
+  },
+  "D16-1": {
+    "title": "1-8 Mr Scott (60) — peri-implantitis · smoker · gout · implants 'for life'",
+    "persona": "60-year-old man, former builder, recently moved from Sydney to Melbourne. Smokes to cope with stress. Thinks implants last for life and does not clean around them.",
+    "opening": "My gums bleed sometimes when I brush. It's been a while since a check-up.",
+    "facts": [
+      [
+        "Other problems",
+        "One implant at the front feels slightly loose. And my wife says my breath is bad."
+      ],
+      [
+        "Bleeding",
+        "Maybe I brush too hard? Isn't a bit of blood normal?"
+      ],
+      [
+        "Why implants",
+        "Gum disease, years ago."
+      ],
+      [
+        "Before the implants",
+        "A denture. I hated it."
+      ],
+      [
+        "Cleaning",
+        "Twice a day. The implant teeth are joined, so I don't clean there."
+      ],
+      [
+        "Implant advice",
+        "My dentist in Sydney told me implants are for life."
+      ],
+      [
+        "Smoking: since when",
+        "Since I was a teenager."
+      ],
+      [
+        "How many",
+        "About eighteen. (Depends on the version.)"
+      ],
+      [
+        "Why",
+        "It calms me down. Moving here has been hard."
+      ],
+      [
+        "Tried to quit",
+        "Once. My wife smokes too."
+      ],
+      [
+        "Gout",
+        "Not really. Just anti-inflammatories."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Former builder. About 18 a day. Wife smokes too."
+      },
+      {
+        "id": "B",
+        "facts": "Businessman who smokes socially, 10 to 15 a day. Uses mints for the bad breath."
+      }
+    ],
+    "curveballs": [
+      "But aren't implants supposed to last?",
+      "Will you take the caps off?",
+      "A specialist? Why can't you just fix it yourself? What would they do differently?",
+      "So what? I have money. I'll just put new ones in.",
+      "Will I lose my implants, then?",
+      "Don't even talk about it. Smoking keeps me sane."
+    ],
+    "notes": [
+      "Refuse to talk about quitting at first. Ask what Quitline does only if the dentist stays calm.",
+      "Agree to start with the clean, then decide about the rest."
+    ]
+  },
+  "D14-1": {
+    "title": "2-1 Interstate traveller — irreversible pulpitis · flight soon · self-medicated Cartia",
+    "persona": "Busy traveller flying interstate today. Has not slept for two nights. Wants antibiotics or a strong painkiller, not treatment today.",
+    "opening": "My tooth is so painful. I haven't slept for two nights.",
+    "facts": [
+      [
+        "Time before the flight",
+        "About an hour. (Depends on the version.)"
+      ],
+      [
+        "Where and how long",
+        "Perth, for two days. I'm back on Sunday night."
+      ],
+      [
+        "Triggers",
+        "Hot drinks and sweet things. Cold water helps now."
+      ],
+      [
+        "Earlier",
+        "Yes, cold used to hurt a few weeks ago."
+      ],
+      [
+        "Which tooth",
+        "Not really. Somewhere on this side."
+      ],
+      [
+        "Biting",
+        "No, biting is fine. It throbs by itself."
+      ],
+      [
+        "Night pain",
+        "Yes, both nights."
+      ],
+      [
+        "How long",
+        "A few weeks, but much worse in the last two days."
+      ],
+      [
+        "Severity",
+        "Severe. Close to unbearable at night."
+      ],
+      [
+        "Last dental visit",
+        "Many years ago. Only when something hurts."
+      ],
+      [
+        "Painkillers",
+        "Panadol, a thousand milligrams every four to six hours. It helps a little."
+      ],
+      [
+        "Medical history",
+        "No, I'm fit and healthy. Oh, I take Cartia every day."
+      ],
+      [
+        "Why Cartia",
+        "To avoid a stroke. A friend had one."
+      ],
+      [
+        "Prescribed",
+        "No, I just bought it at the chemist."
+      ],
+      [
+        "Strong painkillers before",
+        "Once, after knee surgery. It made me sleepy."
+      ],
+      [
+        "Alcohol",
+        "A glass of wine sometimes, but not on these."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Flying to Perth for two days. About an hour before leaving. Panadol helps a little."
+      },
+      {
+        "id": "B",
+        "facts": "Going to Darwin for a week. Only twenty minutes before leaving. Tried both ibuprofen and Panadol, and neither helped."
+      }
+    ],
+    "curveballs": [
+      "I was hoping for antibiotics, or a strong painkiller like Endone.",
+      "What if it gets infected in Perth?",
+      "Couldn't I take one before the flight?",
+      "No, I don't have time today. I'll miss my flight.",
+      "What if I run out? Could I just take my wife's codeine?",
+      "What about combination tablets from the chemist?"
+    ],
+    "notes": [
+      "Do not mention Cartia under medical history until the dentist asks about medicines you buy yourself.",
+      "Refuse treatment today because of the flight. Agree to book treatment for when you are back."
+    ]
+  },
+  "D17-1": {
+    "title": "2-2 Jonathan — consent for root canal (upper molar) · sulfite allergy · grinding",
+    "persona": "Adult in a lot of pain who could not sleep last night. Wants something done today. Worried about pain, the number of visits and the cost.",
+    "opening": "I couldn't sleep at all last night. Can you do something today?",
+    "facts": [
+      [
+        "Triggers",
+        "Hot and cold, both. Sometimes biting too."
+      ],
+      [
+        "Painkillers",
+        "Only Panadol. It helps a little."
+      ],
+      [
+        "Known problem",
+        "Not really. I knew there was a small hole."
+      ],
+      [
+        "Root canal knowledge",
+        "Not really. What is it?"
+      ],
+      [
+        "Allergy",
+        "Yes. I had a rash once. They said it was sulfite. (Depends on the version.)"
+      ],
+      [
+        "Reaction",
+        "Just a rash. No breathing problems."
+      ],
+      [
+        "Grinding",
+        "I do grind my teeth, actually."
+      ],
+      [
+        "Feeling at the end",
+        "Relieved, honestly."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Knows it was a sulfite allergy with a rash."
+      },
+      {
+        "id": "B",
+        "facts": "Says: I know there's an injection I can't take because of an allergy. Can you tell me the name? Also has high blood pressure."
+      }
+    ],
+    "curveballs": [
+      "Why does it hurt so much?",
+      "Can you do it in one visit?",
+      "So will I be in pain for weeks?",
+      "Will that be strong enough?",
+      "What if you can't find all the canals?",
+      "Then why save the tooth at all? It's so expensive.",
+      "Why? I'll just eat soft food on that side."
+    ],
+    "notes": [
+      "Keep asking about pain. Relax once the dentist explains how it will be numb and controlled.",
+      "Question the cap until the dentist links it to grinding and cracking."
+    ]
+  },
+  "D13-3": {
+    "title": "2-3 Mrs Burke — pain after a colleague's root canal 3 days ago · flare-up",
+    "persona": "Upset patient. Paid a lot for a root canal by another dentist who is now away for two weeks. In more pain than before and thinking about a complaint.",
+    "opening": "I paid a lot for this root canal. Now it hurts more, and my dentist is away for two weeks.",
+    "facts": [
+      [
+        "Sleep",
+        "I haven't slept for three nights."
+      ],
+      [
+        "When did it start",
+        "The same day as the treatment. It eased, then came back worse that night."
+      ],
+      [
+        "Type of pain",
+        "Yes, the same deep ache, but stronger. It hurts more when I bite."
+      ],
+      [
+        "Painkillers",
+        "Paracetamol, a thousand milligrams every four to six hours. And two ibuprofen, only since this morning. (Depends on the version.)"
+      ],
+      [
+        "Do they help",
+        "Regularly, like I said. But nothing really helps."
+      ],
+      [
+        "Number of visits",
+        "Two visits."
+      ],
+      [
+        "Pain between visits",
+        "No. It all started after the last one."
+      ],
+      [
+        "Bite",
+        "Yes, I hit that tooth first when I close."
+      ],
+      [
+        "The band",
+        "No idea. Why is there a band?"
+      ],
+      [
+        "Brushing there",
+        "Yes, and I've been scared to brush there."
+      ],
+      [
+        "Swelling",
+        "No, there's no swelling. It's just this throbbing pain."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Flare-up: severe pain from the same day, painkillers do not help."
+      },
+      {
+        "id": "B",
+        "facts": "Mild pain from the next day, only on biting. Takes Panadol only."
+      }
+    ],
+    "curveballs": [
+      "So it might have failed? I can't keep paying for this.",
+      "Look at this X-ray. Did I waste my money? Did he do a bad job?",
+      "Then why can't you just redo it yourself today?",
+      "Who will pay if I need a specialist?",
+      "I still want to make a complaint.",
+      "Can I at least have antibiotics?"
+    ],
+    "notes": [
+      "Be impatient at the start. Calm down once the dentist deals with the pain first.",
+      "Accept painkillers instead of antibiotics if the dentist explains there is no swelling."
+    ]
+  },
+  "D7-1": {
+    "title": "2-4 Mrs Taylor — split tooth · RA on prednisolone (adrenal crisis risk) · lives with son (16)",
+    "persona": "Woman with rheumatoid arthritis on daily prednisolone. Bit on ice and cracked a heavily filled tooth. Wants the pain gone and is happy to lose the tooth.",
+    "opening": "When I bite on that side. Even my tongue touching it hurts. It started yesterday.",
+    "facts": [
+      [
+        "Pain at rest",
+        "No. Only when I bite or touch it."
+      ],
+      [
+        "Tooth history",
+        "I don't know. I just know there's a big filling."
+      ],
+      [
+        "Severity",
+        "Nine out of ten. I barely slept last night."
+      ],
+      [
+        "Before",
+        "Yes, it was a bit touchy on and off. Now it's much worse."
+      ],
+      [
+        "Cause",
+        "I bit on an ice cube. I heard a crack, and the pain started."
+      ],
+      [
+        "Ice habit",
+        "Yes, almost every day. I snack on nuts too."
+      ],
+      [
+        "Grinding",
+        "No, nothing like that."
+      ],
+      [
+        "Painkillers",
+        "The filling is years old. I take paracetamol on and off. It helps a little."
+      ],
+      [
+        "Expectation",
+        "I just want the pain gone. I may not keep the tooth."
+      ],
+      [
+        "Medicine",
+        "About three months ago. I take prednisolone, 15 milligrams a day."
+      ],
+      [
+        "Planned",
+        "It's planned. Every day for three months now."
+      ],
+      [
+        "Joints",
+        "No clicking. It's mostly my hands."
+      ],
+      [
+        "Home",
+        "I live alone, and my son is only sixteen."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Split tooth with a large filling, no root canal. Pain nine out of ten."
+      },
+      {
+        "id": "B",
+        "facts": "The tooth had a root canal before. Pain seven out of ten. Takes paracetamol on and off."
+      }
+    ],
+    "curveballs": [
+      "Seven millimetres? How did I get this deep space in one day?",
+      "Yes, my other teeth. I've got big fillings too. Will this happen to them?",
+      "Should I just double it myself? How much should I increase my dose?",
+      "So you won't touch the broken tooth today?",
+      "What about ibuprofen? That usually works better for me."
+    ],
+    "notes": [
+      "Ask the dentist to explain again if they use technical words.",
+      "Agree to have an adult stay with you once the dentist explains the steroid risk."
+    ]
+  },
+  "D8-2": {
+    "title": "2-5 Mrs Gamage — cracked tooth (lower right) · stress and bruxism · international student",
+    "persona": "International student doing a masters and working late. Very stressed. Cannot afford much and worries about cost.",
+    "opening": "For two weeks, it hurts when I bite on this side. Last night it woke me up.",
+    "facts": [
+      [
+        "Which tooth",
+        "This one, bottom right. With the big silver filling."
+      ],
+      [
+        "Triggers",
+        "Biting, mainly. Also cold coffee or something sweet."
+      ],
+      [
+        "How long it lasts",
+        "Just a few seconds, then it's gone."
+      ],
+      [
+        "Bite or release",
+        "Both, but it's worse when I let go."
+      ],
+      [
+        "Painkillers",
+        "Panadol last night. It helped me sleep."
+      ],
+      [
+        "Dental history",
+        "The filling is over eight years old. My last check-up was five years ago."
+      ],
+      [
+        "Medical history",
+        "No. I'm fit and healthy. No medicines, no allergies. I saw a GP last year."
+      ],
+      [
+        "Study",
+        "A masters in public health."
+      ],
+      [
+        "Routine",
+        "It's hard. I go from uni to work, and finish at midnight."
+      ],
+      [
+        "Stress management",
+        "Not really. I don't know how to manage the stress."
+      ],
+      [
+        "Headaches",
+        "Yes. And my teeth feel sore in the morning. (Depends on the version.)"
+      ],
+      [
+        "Jaw",
+        "No, my jaw is fine."
+      ],
+      [
+        "Diet",
+        "I have nuts every day. They're healthy."
+      ],
+      [
+        "Cleaning",
+        "Once a day, at night. I don't floss."
+      ],
+      [
+        "Smoking or alcohol",
+        "No, neither. Just a lot of coffee."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Has headaches and sore teeth in the morning."
+      },
+      {
+        "id": "B",
+        "facts": "Only mentions headaches. Has never noticed grinding. Spends free time alone with her cat."
+      }
+    ],
+    "curveballs": [
+      "But why would I grind my teeth? I've never noticed.",
+      "Will you be able to see the crack on an X-ray?",
+      "Why did my old dentist put in such a big filling?",
+      "How much is the splint? I'm a student. My insurance may not cover it.",
+      "Do I have to stop nuts completely?"
+    ],
+    "notes": [
+      "Say I don't know, I just keep going when asked how you cope.",
+      "Do not decide on the splint today. Say you will check your insurance."
+    ]
+  },
+  "D12-3": {
+    "title": "2-6 Mr Argenti (55) — maxillary sinusitis of dental origin · angry · wants extraction",
+    "persona": "55-year-old man, angry after two root canals in three months with no relief. Wants the teeth out. Has untreated hay fever. Thinking about a complaint.",
+    "opening": "Two root canals in three months. I've paid a fortune, and I'm still in agony. Take them out.",
+    "facts": [
+      [
+        "Where",
+        "It's somewhere up here on the right. Sometimes it throbs under my eye."
+      ],
+      [
+        "Severity",
+        "About an eight. It's been like that for weeks."
+      ],
+      [
+        "Painkillers",
+        "Panadol and ibuprofen. Neither helped."
+      ],
+      [
+        "Story",
+        "It started three months ago. He did a root canal. It didn't work, so he did the tooth next to it."
+      ],
+      [
+        "Same pain",
+        "Always the right side. Yes, exactly the same pain."
+      ],
+      [
+        "Triggers",
+        "Biting, bending down, even touching my face. But it aches all the time."
+      ],
+      [
+        "Fever",
+        "I don't know about a fever. But I do feel unwell."
+      ],
+      [
+        "Nose",
+        "I've got hay fever. I've never treated it. My nose is often blocked."
+      ],
+      [
+        "Recent illness",
+        "A bad chest infection six months ago. That's when I quit smoking. (Depends on the version.)"
+      ],
+      [
+        "Bad breath",
+        "My wife says I have bad breath."
+      ],
+      [
+        "Post-nasal drip",
+        "Yes, actually. Something keeps running down my throat."
+      ],
+      [
+        "Dental visits",
+        "Many years ago. I only go when something hurts."
+      ],
+      [
+        "Gone back to that dentist",
+        "No. I was too angry to go back."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Had a bad chest infection six months ago and quit smoking then."
+      },
+      {
+        "id": "B",
+        "facts": "Had a cold two months ago and never got proper treatment."
+      }
+    ],
+    "curveballs": [
+      "So did I just waste my time and money?",
+      "Sinusitis? Doesn't that happen on both sides? Mine's only on the right.",
+      "So it could be the teeth. Then why not just take them out?",
+      "And the bad breath? Is that from the sinus too?",
+      "Will you at least give me some antibiotics today?",
+      "Will they actually talk to each other?",
+      "How do I make a complaint against that dentist?"
+    ],
+    "notes": [
+      "Start angry. Calm down if the dentist lets you speak and acknowledges your frustration.",
+      "Keep asking for extraction or antibiotics until the dentist explains why not yet."
+    ]
+  },
+  "N1112-1": {
+    "title": "2-9 Charlie — reversible pulpitis · dental anxiety · sweet snacking",
+    "persona": "Adult who has been scared of dentists since childhood, especially the needle and the drill. Has a sweet tooth. Hopes for a simple filling.",
+    "opening": "My bottom right tooth hurts with cold drinks. Hot ones too.",
+    "facts": [
+      [
+        "How long it lasts",
+        "A few seconds. It's sharp, then it goes away."
+      ],
+      [
+        "Painkillers",
+        "No, I haven't taken anything. If I stop drinking, it goes away."
+      ],
+      [
+        "Biting or night pain",
+        "No, not when I chew. I sleep fine."
+      ],
+      [
+        "What do you think it is",
+        "I think I have a hole in it."
+      ],
+      [
+        "Last dental visit",
+        "Three years ago, for a clean."
+      ],
+      [
+        "Feelings about the dentist",
+        "Honestly, I'm scared of dentists. Since I was a kid."
+      ],
+      [
+        "What scares you",
+        "The needle. And the drilling sound."
+      ],
+      [
+        "Expectation",
+        "Can you just fill it?"
+      ],
+      [
+        "Diet",
+        "I have a sweet tooth. I snack on lollies all day."
+      ],
+      [
+        "Type of lollies",
+        "Yes, mostly gummies."
+      ],
+      [
+        "What would help you relax",
+        "Headphones would be enough."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Scared of the needle and drill sound. Snacks on gummies all day."
+      }
+    ],
+    "curveballs": [
+      "Will it work for sure?",
+      "Bleeding? Am I going to bleed a lot? That sounds scary.",
+      "Which one do you suggest?",
+      "Will I need a cap?",
+      "What material will you put near the nerve?",
+      "How long will the filling last?"
+    ],
+    "notes": [
+      "Get more anxious if the dentist talks about needles or bleeding without reassurance.",
+      "Say you feel much calmer once the dentist offers ways to help."
+    ]
   }
 }
