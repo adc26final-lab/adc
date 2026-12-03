@@ -247,7 +247,7 @@
     <details style="margin:4px 0 8px"><summary class="linkbtn">메뉴부터 고르기 (예전 방식)</summary>
     <div class="entry" style="margin-top:8px">
       <button class="ent kr wide" id="goKr"><div class="t">한글 롤플레이 (10분 전체)</div><div class="d">10분 롤플레이를 처음부터 끝까지 한국어로 — AI 환자와 대화하고 Claude가 채점, 그다음 영어로</div></button>
-      <button class="ent full wide" id="goFull"><div class="t">전체 롤플레이 (10분 · AI 환자 · 채점)</div><div class="d">대본 없이 10분 전체를 영어로 — AI 환자가 자유롭게 대화하고, 끝나면 Claude가 시험관처럼 채점 (PASS / BORDERLINE / FAIL)</div></button>
+      <button class="ent full wide" id="goFull"><div class="t">전체 롤플레이 (10분 · AI 환자)</div><div class="d">대본 없이 10분 전체를 영어로 — AI 환자가 자유롭게 대화하고, 끝나면 대화와 채점 요청을 복사</div></button>
       <button class="ent all wide" id="goAll"><div class="t">스크립트 전체 듣기 (10분)</div><div class="d">케이스 대본을 처음부터 끝까지 영어로 듣기 — 블록 구분 · 시간 분배 · 키워드 표시</div></button>
       <button class="ent n3 wide" id="goN3"><div class="t">3분 노트 채점 (문 밖 3분)</div><div class="d">cue card만 보고 3:00 동안 노트를 타이핑 → 블록별 키워드로 채점 (★ 2점) · 끝나면 Claude가 바로 채점</div></button>
     </div>
@@ -2457,7 +2457,7 @@ function drawKr(){
   FROM = "kr";
   show("s-pick");
   $("pickTitle").textContent = "한글 롤플레이";
-  $("pickLede").textContent = "10분 롤플레이 전체를 처음부터 끝까지 한국어로 합니다. AI 환자가 한국어로 대답하고, 끝나면 Claude가 꼭 말할 것을 채점합니다. 그다음 같은 케이스를 영어로 하세요.";
+  $("pickLede").textContent = "10분 롤플레이 전체를 처음부터 끝까지 한국어로 합니다. AI 환자가 한국어로 대답합니다. 끝나면 대화와 채점 요청을 복사할 수 있어요. 그다음 같은 케이스를 영어로 하세요.";
   let h = "", grp = null;
   CASES.forEach(c => {
     if(c._subj !== grp){ grp = c._subj; h += '<div class="subj">'+esc(subjName(grp))+'</div>'; }
@@ -2723,7 +2723,7 @@ let PCARDS = {};
 fetch("patient_cards.json", { cache:"no-cache" }).then(r => r.ok ? r.json() : {}).then(j => { PCARDS = j || {}; }).catch(() => {});
 const PVAR = {};
 function rpPickHtml(){                   // 롤플레이 화면 안에서 고르는 환자 · 채점 모델
-  return '<label style="display:inline-flex;align-items:center;gap:6px;margin:4px 0">AI 환자 · 채점 모델 ' +
+  return '<label style="display:inline-flex;align-items:center;gap:6px;margin:4px 0">AI 환자 모델 ' +
     '<select class="rpPickSel" style="width:auto;padding:4px 6px">' +
     '<option value="haiku"' + (AI.rpPick === "haiku" ? " selected" : "") + '>Haiku 4.5 — 대답 가장 빠름 (채점은 Sonnet)</option>' +
     '<option value="sonnet"' + (AI.rpPick === "sonnet" ? " selected" : "") + '>Sonnet 5.5 — 기본</option>' +
@@ -2998,7 +2998,8 @@ function runKrAI(caseId){
         '<p class="note">한국어는 영어와 말 속도가 달라 시간은 참고용입니다.</p>';
       if(G.err) h += '<div class="heard"><div class="er">채점 실패: '+esc(G.err)+'</div><p class="note" style="margin:6px 0 0">아래 <b>다시 채점</b>을 누르거나, <b>채점 요청 복사</b>로 다른 AI에 붙여넣어 채점하세요.</p></div>';
       h += copyBoxHTML();
-      if(!G.err){
+      if(G.skip) h += '<p class="note">앱 안 채점은 꺼 두었어요. 위 <b>채점 요청 복사</b>를 눌러 채점하는 곳에 붙여넣으세요.</p>';
+      if(!G.err && !G.skip){
         h += '<div class="heard"><div class="lb">Claude 평가 · 꼭 말할 것 '+hitN+' / '+checks.length+'</div><div class="fb">'+esc(G.note)+'</div>'+(G.miss ? '<div class="fb"><b>빠진 것:</b> '+esc(G.miss)+'</div>' : "")+'</div>' +
           checks.map((x, k) => { const av = isAvoid(x); return '<div class="chk'+(G.hit[k] ? " on" : "")+'"><span class="bx"></span><span>'+(av ? '<b>하지 않기:</b> '+esc(avoidText(x)) : esc(x))+'</span><span class="ai '+(G.hit[k]?"o":"x")+'">'+(G.hit[k] ? (av ? "지킴" : "말함") : (av ? "어김" : "빠짐"))+'</span></div>'; }).join("");
       }
@@ -3012,8 +3013,8 @@ function runKrAI(caseId){
       if(first) btns.push({ label:"영어로 하기 ›", go:() => { FROM = "case"; openSec(first.code); } });
       dock(btns);
     };
-    showGrading('Claude가 꼭 말할 것 '+checks.length+'개를 확인하는 중…');
-    const G = await grade();
+    // 앱 안 채점은 끔 (채점은 다른 계정에서 — 결과 화면의 '채점 요청 복사'를 붙여넣기)
+    const G = { skip:true };
     W.state = "done";
     if(R.W !== W) return;                 // 그사이 다른 화면으로 갔다 — 기록만 남긴다
     showResult(G);
@@ -3046,14 +3047,14 @@ function fullStat(id){
 }
 function fullRow(caseId){
   const c = CASES.find(x => x.id === caseId); if(!c) return "";
-  return '<button class="row fullrow" data-k="'+esc(c.id)+'"><span class="cd">전체</span><span class="tt">전체 롤플레이 — 10분 · AI 환자 · 채점'+
+  return '<button class="row fullrow" data-k="'+esc(c.id)+'"><span class="cd">전체</span><span class="tt">전체 롤플레이 — 10분 · AI 환자'+
     '<div class="st">'+fullStat(c.id)+'</div></span></button>';
 }
 function drawFull(){
   FROM = "full";
   show("s-pick");
   $("pickTitle").textContent = "전체 롤플레이 (AI 환자)";
-  $("pickLede").textContent = "실제 시험처럼 10분을 처음부터 끝까지 영어로 합니다. AI 환자는 자유 대화 또는 대본 순서대로 중에서 고를 수 있고, 끝나면 Claude가 시험관처럼 채점합니다.";
+  $("pickLede").textContent = "실제 시험처럼 10분을 처음부터 끝까지 영어로 합니다. AI 환자는 자유 대화 또는 대본 순서대로 중에서 고를 수 있고, 끝나면 대화와 채점 요청을 복사해 다른 곳에서 채점할 수 있어요.";
   let h = "", grp = null;
   CASES.forEach(c => {
     if(c._subj !== grp){ grp = c._subj; h += '<div class="subj">'+esc(subjName(grp))+'</div>'; }
@@ -3223,7 +3224,7 @@ function fullResultHTML(c, checks, G, log, sec, list){
     (past.length ? '<div class="hist">지난 기록: '+past.map(x => mmss(x.s) + (x.sc != null ? " (" + x.sc + "점" + (x.v ? " " + x.v : "") + ")" : "")).join(" · ")+'</div>' : "");
   const tail = convHTML(log, true) + '<details><summary class="linkbtn">모범 대본 (영어 + 한국어)</summary>' +
     krTurns(c).map(t => '<div class="turn '+t.who+'"><div class="who">'+(t.who==="dr"?"Dentist":"Patient")+mustTag({ must:t.ms })+'</div><div class="en">'+esc(untag(t.en))+'</div>'+(t.ko ? '<div class="ko">'+esc(t.ko)+'</div>' : "")+'</div>').join("") + '</details>';
-  if(!G) return h + copyBoxHTML() + tail;
+  if(!G) return h + copyBoxHTML() + '<p class="note">앱 안 채점은 꺼 두었어요. 위 <b>채점 요청 복사</b>를 눌러 채점하는 곳에 붙여넣으세요.</p>' + tail;
   if(G.err) return h + '<div class="heard"><div class="er">채점 실패: '+esc(G.err)+'</div><p class="note" style="margin:6px 0 0">아래 <b>다시 채점</b>을 누르거나, <b>채점 요청 복사</b>로 다른 AI에 붙여넣어 채점하세요.</p></div>' + copyBoxHTML() + tail;
   h += copyBoxHTML();
   const v = VERD[G.verdict];
@@ -3283,7 +3284,7 @@ function runFull(caseId, from){
       '<button data-v="0" class="'+(!FOPT.stop?"on":"")+'">계속하기<br><small>■ 끝내기를 누를 때까지</small></button></div>' +
       '<p class="note">' +
       '한 차례 영어로 말하고 <b>🎤 다 말했어요</b>를 누르면 환자가 대답합니다(대답을 만드는 동안 시계 멈춤). 9분에 알림이 뜹니다. 마무리 인사를 하면 저절로 끝나고, <b>■ 끝내기</b>로 언제든 끝낼 수 있습니다.</p>' +
-      '<p class="note">끝나면 Claude가 시험관처럼 채점합니다: 블록별 할 일과 꼭 말할 문장 '+checks.length+'개 · ADC 5개 영역 점수 · PASS / BORDERLINE / FAIL · 고칠 점 · 더 나은 문장.</p>' +
+      '<p class="note">앱 안 채점은 꺼 두었어요. 끝나면 <b>채점 요청 복사</b>로 대화를 복사해 채점하는 곳에 붙여넣으세요.</p>' +
       '<p class="note">말하기 인식: '+(AI.stt === "scribe" ? "ElevenLabs Scribe" : "브라우저 인식")+' — 첫 화면 설정을 그대로 씁니다.</p>' + rpPickHtml();
     $("runBody").innerHTML = h;
     document.querySelectorAll("#fStop button").forEach(x => x.onclick = () => { FOPT.stop = x.dataset.v === "1"; drawReady(); });
@@ -3416,8 +3417,8 @@ function runFull(caseId, from){
         showGrading("다시 채점하는 중…"); const G2 = await grade(); if(R.W === W) showResult(G2); } });
       dock(btns);
     };
-    showGrading("Claude 시험관이 10분 전체를 채점하는 중… (30초–1분쯤 걸려요)");
-    const G = await grade();
+    // 앱 안 채점은 끔 (채점은 다른 계정에서 — 결과 화면의 '채점 요청 복사'를 붙여넣기)
+    const G = null;
     W.state = "done";
     if(R.W !== W) return;                 // 그사이 다른 화면으로 갔다 — 기록만 남긴다
     showResult(G);
