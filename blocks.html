@@ -70,6 +70,8 @@
   .aclock b{color:var(--ink)}
   table.kt tr.go{cursor:pointer} table.kt tr.now td{background:#EAF4EF}
   .ent.wide{grid-column:1 / -1}
+  .ent.rx{border-top-color:#A23B72}
+  .okwarn{font-size:13px;color:var(--amber);font-weight:600;margin-top:6px}
   /* 한글 롤플레이 */
   .kmodel{margin-top:12px;padding-top:12px;border-top:1px solid var(--rule);font-size:16px;line-height:1.6}
   .kmodel div{margin-bottom:5px}
@@ -257,6 +259,7 @@
       <button class="ent cont wide hide" id="goLast"><div class="t" id="lastT"></div><div class="d" id="lastD"></div></button>
       <button class="ent typ" id="goType"><div class="t">블록 종류별</div><div class="d">57케이스의 같은 종류 블록을 모아서</div></button>
       <button class="ent rnd" id="goRand"><div class="t">랜덤으로 하기</div><div class="d">과목 · 블록 종류를 고르면 무작위로 출제 (놓친 것 위주 가능)</div></button>
+      <button class="ent rx wide" id="goReact"><div class="t">환자 반응 연습 (받아치기)</div><div class="d">환자 한 마디를 듣고 내 첫 대답을 영어로 말하기 — 받기 → 연결 → 다음으로 · Okay · Yeah로 시작하지 않기</div></button>
     </div>
   </div>
 
@@ -1166,7 +1169,33 @@ const GRADE_SYS = [
   "fix: only when v is not \"o\". Correct the candidate's own sentence with as few changes as possible, keeping their words where they work.",
   "Use simple English: each sentence 12 words or fewer, no relative clauses (which/that/who), no dashes, B1 vocabulary. Empty string when v is \"o\"."
 ].join("\n");
+/* 환자 반응 연습: 내용이 같은지가 아니라 '받아치는 방식'을 본다 */
+const REACT_SYS = [
+  "You grade one spoken reply in ADC Part 2 OSCE communication practice (Australian dental licensing exam).",
+  "The candidate is a Korean dentist. The patient just said one line. The candidate replies with their first words.",
+  "The model reply is one good example. Different wording is fine. The words come from speech recognition:",
+  "ignore recognition errors, missing punctuation and small grammar slips that do not change the meaning.",
+  "Judge the reply on these points:",
+  "1. Receive: it first names what the patient said or felt (thanks, empathy, apology, agreement), fitting this situation.",
+  "2. It does not start with a bare 'Okay', 'Yeah', 'Yes', 'Hmm' or 'So' with nothing after it that receives the patient's words.",
+  "3. No 'but' straight after empathy ('I understand, but...'). No 'Don't worry' without a reason.",
+  "4. Next: it answers a direct question in the first sentence, or moves on with a question or a short plan, as the model does.",
+  "5. It keeps key facts of the model when the situation needs them (an answer, a reason, a warranty, a choice respected).",
+  "Verdict: \"o\" = points 1-4 met and fits the situation. \"p\" = partly (e.g. receives but does not move on, or starts with a bare Okay/Yeah). \"x\" = no receiving, argues back, or a wrong answer.",
+  "Reply with JSON only, no other text:",
+  "{\"v\":\"o|p|x\",\"note\":\"한국어 한 문장, 40자 이내\",\"miss\":\"빠진 단계(받기/연결/다음으로)나 문제를 한국어로 짧게, 없으면 빈 문자열\",\"fix\":\"...\"}",
+  "fix: only when v is not \"o\". Rewrite the candidate's own reply with as few changes as possible, keeping their words where they work.",
+  "Use simple English: each sentence 12 words or fewer, no relative clauses (which/that/who), no dashes, B1 vocabulary. Empty string when v is \"o\"."
+].join("\n");
 async function gradeLine(item, said){
+  if(item.react){
+    const u = "Situation: " + item.head + " (" + item.ko + ")\nPatient just said: " + clean(item.ctx) +
+              "\nModel reply: " + clean(item.en) + "\nCandidate said: " + said;
+    const r = await claudeCall({ system:REACT_SYS, messages:[{ role:"user", content:u }], maxTok:600, ms:45000, json:true,
+                                 check: j => j && typeof j.v === "string" });
+    r.v = ({ o:"o", p:"p", x:"x" })[String(r.v||"").trim().toLowerCase()] || "p";
+    return r;
+  }
   const user = (item.ctx ? "Patient just said: " + clean(item.ctx) + "\n" : "") +
     "Korean meaning: " + item.ko + "\nModel answer: " + clean(item.en) + "\nCandidate said: " + said;
   const j = await claudeCall({ system:GRADE_SYS, messages:[{ role:"user", content:user }], maxTok:600, ms:45000, json:true,
@@ -1182,6 +1211,7 @@ function attemptHTML(){
     return '<div class="heard"><div class="lb">'+esc(A.busyMsg || "처리 중…")+'</div><div class="said">'+esc(A.said || A.live || "")+'</div></div>';
   if(A.phase === "done"){
     let h = '<div class="heard"><div class="lb">내가 말한 것</div><div class="said">'+esc(A.said)+'</div>';
+    if(okStart(A.item, A.said)) h += '<div class="okwarn">"Okay · Yeah"로 시작했어요 — 받기 문장으로 시작해 보세요.</div>';
     if(A.res){
       h += '<span class="vd '+A.res.v+'">'+VD[A.res.v]+'</span>' +
            (A.res.note ? '<div class="fb">'+esc(A.res.note)+'</div>' : "") +
@@ -1458,6 +1488,7 @@ $("resetStats").onclick = () => {
 $("goCase").onclick = () => { SELCASE = null; drawPick("case"); };
 $("goType").onclick = () => drawPick("type");
 $("goRand").onclick = drawRand;
+$("goReact").onclick = () => drawReact();
 $("goKr").onclick = drawKr;
 $("goN3").onclick = drawN3;
 $("goAll").onclick = drawAll;
@@ -2248,14 +2279,16 @@ function drItems(s){
   return s.script.map((t,i) => t.who !== "dr" ? null : ({ id:s.code+":d"+i, code:s.label,
     ctx: s.script[i-1] && s.script[i-1].who === "pt" ? s.script[i-1].en : "", ko:t.ko, en:t.en })).filter(Boolean);
 }
-function runDeck(items, title, onBack){
+function runDeck(items, title, onBack, o){
+  o = o || {};      // o.speakCtx: 카드마다 환자 대사를 먼저 읽어 준다 · o.how: 안내 문구
   if(!items.length){ alert("문제가 없습니다."); return; }
-  R.deck = items.slice(); R.k = 0; R.veil = true; R.got = 0; R.missList = [];
-  openRun(title, "한국어를 보고 🎤 말하기를 누른 뒤 영어로 말하세요.");
+  R.deck = items.slice(); R.k = 0; R.veil = true; R.got = 0; R.missList = []; R.saidK = -1; R.okN = 0; R.saidN = 0;
+  openRun(title, o.how || "한국어를 보고 🎤 말하기를 누른 뒤 영어로 말하세요.");
   resetAttempt();
   const draw = () => {
     const it = R.deck[R.k];
     const veiled = R.veil && A.phase !== "done";
+    if(o.speakCtx && it.ctx && R.saidK !== R.k){ R.saidK = R.k; setTimeout(() => speak(it.ctx, "pt"), 150); }
     $("runBody").innerHTML = '<div class="one">' +
       '<div class="src">'+esc(it.code)+(it.head ? " · "+esc(it.head) : "")+'</div>' +
       (it.ctx ? '<div class="ctx">Patient: '+tagify(it.ctx)+'</div>' : "") +
@@ -2263,12 +2296,15 @@ function runDeck(items, title, onBack){
       attemptHTML() +
       '<p class="counter">'+(R.k+1)+' / '+R.deck.length+'  ·  말함 '+R.got+'</p>';
     bar(R.k / R.deck.length);
-    dock(attemptDock(it, R.veil, end, () => { R.veil = false; draw(); sayAnswer(it.en); }, mark));
+    const btns = attemptDock(it, R.veil, end, () => { R.veil = false; draw(); sayAnswer(it.en); }, mark);
+    if(o.speakCtx && it.ctx && (A.phase === "idle" || A.phase === "done"))
+      btns.splice(btns.length - 1, 0, { label:"환자 다시", cls:"sec", go:() => speak(it.ctx, "pt") });
+    dock(btns);
   };
   A.redraw = draw;
   const mark = v => {
     const it = R.deck[R.k];
-    if(A.said) it.heard = { said:A.said, res:A.res };
+    if(A.said){ it.heard = { said:A.said, res:A.res }; R.saidN++; if(okStart(it, A.said)) R.okN++; }
     ST.seen[it.id] = (ST.seen[it.id]||0) + 1;
     if(v){ R.got++; if(ST.miss[it.id]) ST.miss[it.id] = Math.max(0, ST.miss[it.id]-1); }
     else{
@@ -2289,16 +2325,89 @@ function runDeck(items, title, onBack){
     openRun(title + " · 결과", "");
     const seen = R.k;
     $("runBody").innerHTML = '<div class="score">'+R.got+' / '+seen+'</div><p class="note" style="margin-top:0">말한 카드 / 본 카드 (다시 나온 카드 포함)</p>' +
+      (o.speakCtx && R.saidN ? '<p class="note"><b>"Okay · Yeah"로 시작한 대답: '+R.okN+' / '+R.saidN+'</b> (목표: 4개 중 1개 이하)</p>' : "") +
       (R.missList.length ? '<h2>놓친 문장</h2>' + R.missList.map(it => '<div class="turn dr miss"><div class="who">'+esc(it.code)+(it.head?" · "+esc(it.head):"")+'</div><div class="en">'+tagify(it.en)+'</div><div class="ko">'+esc(it.ko)+'</div>' +
         (it.heard ? '<div class="ko" style="margin-top:5px">내가 말한 것: '+esc(it.heard.said)+'</div>' + (it.heard.res && it.heard.res.fix ? '<div class="ko">고친 문장: '+esc(it.heard.res.fix)+'</div>' : "") : "") +
         '</div>').join("") : "");
     bar(1);
     const miss = R.missList.map(it => Object.assign({}, it, { again:false, heard:null }));
     const btns = [{ label:"돌아가기", cls:"sec", go:onBack }];
-    if(miss.length) btns.push({ label:"놓친 것만 다시", go:() => runDeck(shuffle(miss), title, onBack) });
+    if(miss.length) btns.push({ label:"놓친 것만 다시", go:() => runDeck(shuffle(miss), title, onBack, o) });
     dock(btns);
   };
   draw();
+}
+
+/* ── 환자 반응 연습 (받아치기) ──
+   「OSCE 영어 말하기 통합 노트」의 '환자가 이렇게 말하면' 표에서 가져온 카드.
+   환자 대사를 읽어 주면 첫 대답을 영어로 말한다. 채점은 내용이 아니라 받기 → 연결 → 다음으로를 본다. */
+const OKSTART = /^\s*(okay|ok|yeah|yes|yep|hmm+|um+|uh+|so)\b[\s,.!]*/i;
+const okStart = (it, said) => !!(it && it.react) && OKSTART.test(said || "") && !OKSTART.test(it.en || "");   // 'Yes.'가 정답인 카드는 빼고
+const REACT_GROUPS = [
+  { k:"hx",  t:"병력 중 · 정보 받기" },
+  { k:"dx",  t:"설명 중 · 질문 · 되물음" },
+  { k:"emo", t:"감정 신호 · 공감" },
+  { k:"dec", t:"결정 · 동의 · 거절" },
+  { k:"cx",  t:"화난 환자 · 불만 (Cooper)" },
+  { k:"fix", t:"대화가 꼬일 때" }];
+const REACT = [
+  ["hx","별일 없는 답","짧게 고맙다고 하고 다음으로","No, no pain at all.","Good, that's helpful. Thank you."],
+  ["hx","좋은 소식","that 중복 없이","I'm pretty healthy, actually.","That's good to hear."],
+  ["hx","불편한 답","어려움을 한 번 짚고 다음 질문","I mostly just swallow my food.","That must make eating hard. How long has it been like this?"],
+  ["hx","좋은 습관","칭찬하고 계속하라고","I brush twice a day.","That's great. Please keep that up."],
+  ["hx","좋은 습관","칭찬 + 왜 좋은지","I stopped smoking three days ago.","Well done. That is a great first step."],
+  ["hx","솔직한 고백","말해 줘서 고맙다고","To be honest, I don't always take my diabetes tablets.","Thank you for telling me. That helps me plan."],
+  ["hx","병력 중 사건","조언하지 말고 한 번 더 묻기","I dropped it while I was cleaning it.","How did you end up dropping it? How do you normally clean it?"],
+  ["hx","지금 다룰 수 없는 요청","도와주겠다고 하고 순서 말하기","Can you give me something for my lips too?","Yes, I'll help with that. Let me ask a few things first."],
+  ["dx","용어 되물음","사과하고 쉬운 말로","Hyper-what?","Sorry, let me say it simply. Your gum can grow extra folds."],
+  ["dx","반문 · 짜증","인정하고 이유 말하기","Why do you need to know about my diabetes?","That's a fair question. Your diabetes affects your gums. That's why I asked."],
+  ["dx","부인","but 없이 인정 → 사실","My diabetes is okay. I don't eat a lot of sugar.","I'm glad you feel well. Diabetes can still affect your gums."],
+  ["dx","내용 질문","좋은 질문 → 바로 답","Is it a fungus or bacteria?","Good question. It's mostly a fungus."],
+  ["dx","예/아니오 질문","첫 문장에 바로 답","Are the risks the same if the specialist does it?","Yes. The risks are the same."],
+  ["dx","이해했다고 함","다음으로 넘어가기","Oh, that makes sense now.","Great. Let's move on to your lips."],
+  ["emo","창피함 · 외모","감정 이름 → 도와주겠다","It's really embarrassing. I don't want to look old and grumpy.","That sounds really upsetting. Looks really matter. Let's make sure your new denture looks good."],
+  ["emo","걱정 · 겁","공감 → 좋은 소식(근거)","A fungus? That sounds awful.","I understand. It sounds worse than it is. The good news is, it usually clears up."],
+  ["emo","걱정","공감 → 다음으로","That's a bit worrying.","I understand. It's a lot to take in. Let me explain what we can do."],
+  ["emo","실망 · 기다림","한숨 대신 공감 → 왜 가치 있나","A whole month? That's a long time.","I know a month feels long. It's worth it. Your new denture will fit better."],
+  ["emo","비용 걱정","공감 → 옵션","I couldn't afford it back then.","I understand. Cost is a big worry. Let's look at options to suit you."],
+  ["emo","해외 치료","공감 → 이유 묻기","It's much cheaper to do it overseas.","I understand. Treatment here is expensive. Is there any specific reason you want to do it there?"],
+  ["emo","이전 치료 불만","사과 → 오늘 이야기","The last dentist didn't tell me anything.","I'm sorry you had that experience. Let me explain what I see today."],
+  ["emo","통증","사과 → 먼저 돕겠다","It really hurts.","I'm sorry you're in pain. Let me help with that first."],
+  ["emo","슬픔","기다려 주기 → 의미 인정","My late husband made this denture.","Take your time. That must mean a lot to you. We can keep it safe as a spare."],
+  ["emo","민감한 이야기","흔한 일 → 같이 찾기","My husband won't see me like that.","Many people feel the same. We can find a way together."],
+  ["emo","자기 이유가 있는 선택","의미 인정 → 존중","I want to keep my own teeth.","So these teeth really matter to you. I respect your decision, and we can explore other options."],
+  ["dec","거절","선택 인정 → 결과 설명 허락","I'm not taking it out at night.","That's your choice. Can I explain what may happen?"],
+  ["dec","하악 의치 거절","한 번 권하고 멈추기","I don't want a lower denture.","That's completely your decision."],
+  ["dec","마지못해 동의","고맙다 → 좋은 시작","Alright, I'll try taking it out at night.","Thank you. That's a great start."],
+  ["dec","옵션 고름","좋은 선택 → 다음 계획","The first one sounds better.","Good choice. I'll do it today."],
+  ["cx","화난 첫마디","감정부터 인정","This is the second time my denture has broken!","Mr Cooper, I know how upset you may be. Let me help you today."],
+  ["cx","불만 제기","절차를 바로 말하기","I want to make a complaint.","I'm sorry about this. Would you like to talk to him first? Or our practice manager?"],
+  ["cx","동료를 평가해 달라","돌려 말하지 않기","Did the other dentist do a bad job?","I am not able to comment on his behalf. I want to find out why it broke."],
+  ["cx","급하다","짧게 약속","I'm in a hurry. I need to get back to work.","I'll be quick. I will do my best to fix it today."],
+  ["cx","또 돈을 내야 하나","보증 · 매니저 연결","Do I have to pay for this again?","Most likely it might still be under warranty. I can take you to our practice manager."],
+  ["fix","이미 말했다","사과 → 되받기 → 다음","I already told you. The wedding is in two weeks.","Sorry, you did. Two weeks."],
+  ["fix","못 알아듣는다","천천히 → 어느 부분","I'm not understanding you at all.","Sorry, let me slow down. Which part shall I explain again?"],
+  ["fix","같은 요구 반복","이유 묻기","When will you make my new denture?","Can I ask why it's urgent for you? I'd like to understand."]
+].map((r, i) => ({ id:"rx:" + i, g:r[0], code:"환자 반응", head:r[1], ko:r[1] + " — " + r[2], ctx:r[3], en:r[4], react:true }));
+function drawReact(){
+  CUEC = null;
+  openRun("환자 반응 연습", "환자 한 마디를 듣고, 첫 대답을 영어로 말하세요. 받기 → 연결 → 다음으로. Okay · Yeah로 시작하지 않기.");
+  const n = g => REACT.filter(x => x.g === g).length;
+  const missN = REACT.filter(x => (ST.miss[x.id] || 0) > 0).length;
+  const modes = [{ g:"all", t:"전체 랜덤", d:REACT.length + "장" }]
+    .concat(missN ? [{ g:"miss", t:"놓친 것만", d:missN + "장" }] : [])
+    .concat(REACT_GROUPS.map(x => ({ g:x.k, t:x.t, d:n(x.k) + "장" })));
+  $("runBody").innerHTML = '<div class="modes" id="rxModes">' + modes.map(m =>
+    '<button class="mode" data-g="'+m.g+'"><div class="t">'+esc(m.t)+'</div><div class="d">'+esc(m.d)+'</div></button>').join("") + '</div>' +
+    '<p class="note">'+(AI.on ? "말하고 나면 Claude가 받기 · 연결 · 다음으로를 봐 줍니다." : "Claude 채점이 꺼져 있거나 키가 없어서, 말한 것과 추천 표현만 보여 줍니다.")+'</p>';
+  document.querySelectorAll("#rxModes .mode").forEach(b => b.onclick = () => {
+    const g = b.dataset.g;
+    const list = g === "all" ? REACT : g === "miss" ? REACT.filter(x => (ST.miss[x.id] || 0) > 0) : REACT.filter(x => x.g === g);
+    runDeck(shuffle(list.map(x => Object.assign({}, x))), "환자 반응 연습", drawReact,
+      { speakCtx:true, how:"환자 대사를 듣고 🎤 말하기 → 첫 대답을 영어로. 한국어는 상황 힌트예요." });
+  });
+  bar(0);
+  dock([{ label:"홈으로", cls:"sec", go:home }]);
 }
 
 /* ── 시간분배표 (과목별 PDF 모양) ──
