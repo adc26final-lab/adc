@@ -273,6 +273,7 @@
     <details style="margin:4px 0 8px"><summary class="linkbtn">메뉴부터 고르기 (예전 방식)</summary>
     <div class="entry" style="margin-top:8px">
       <button class="ent kr wide" id="goKr"><div class="t">한글 롤플레이 (10분 전체)</div><div class="d">10분 롤플레이를 처음부터 끝까지 한국어로 — AI 환자와 대화하고 Claude가 채점, 그다음 영어로</div></button>
+      <button class="ent wide" id="goRpLog"><div class="t">이전 롤플레이</div><div class="d" id="rpLogD">끝낸 롤플레이 대화를 날짜 · 케이스 · 한국어/영어별로 보고 복사</div></button>
       <button class="ent full wide" id="goFull"><div class="t">전체 롤플레이 (10분 · AI 환자)</div><div class="d">대본 없이 10분 전체를 영어로 — AI 환자가 자유롭게 대화하고, 끝나면 대화와 채점 요청을 복사</div></button>
       <button class="ent all wide" id="goAll"><div class="t">스크립트 전체 듣기 (10분)</div><div class="d">케이스 대본을 처음부터 끝까지 영어로 듣기 — 블록 구분 · 시간 분배 · 키워드 표시</div></button>
       <button class="ent n3 wide" id="goN3"><div class="t">3분 노트 채점 (문 밖 3분)</div><div class="d">cue card만 보고 3:00 동안 노트를 타이핑 → 블록별 키워드로 채점 (★ 2점) · 끝나면 Claude가 바로 채점</div></button>
@@ -1337,6 +1338,7 @@ function home(){
   $("haveData").classList.toggle("hide", !has);
   $("haveData2").classList.toggle("hide", !has);
   if(has) lapseHomeNote();
+  { const n = rpLogAll().length; if(n) $("rpLogD").textContent = "저장된 롤플레이 " + n + "개 · 날짜 · 케이스 · 한국어/영어별로 보고 복사"; }
   if(!has) $("homeMore").open = true;   // 케이스가 없으면 데이터 넣는 곳을 바로 보여 준다
   $("resetStats").classList.toggle("hide", !has);
   $("wpmDr").value = String(SPD.dr); $("wpmPt").value = String(SPD.pt);
@@ -1543,6 +1545,7 @@ $("resetStats").onclick = () => {
 $("goCase").onclick = () => { SELCASE = null; PICKSRC = "case"; drawPick("case"); };
 $("goClu").onclick = () => { SELCASE = null; drawCluster(); };
 $("goLapse").onclick = () => drawLapse();
+$("goRpLog").onclick = () => drawRpLog("all");
 $("goType").onclick = () => drawPick("type");
 $("goRand").onclick = drawRand;
 $("goReact").onclick = () => drawReact();
@@ -2436,6 +2439,58 @@ function runDeck(items, title, onBack, o){
     dock(btns);
   };
   draw();
+}
+
+/* ── 이전 롤플레이 (대화 텍스트 저장) ──
+   한글 롤플레이 · 전체(영어) 롤플레이가 끝날 때마다 대화 텍스트를 이 기기에 저장한다 (localStorage "blk.rplog", 최근 300개).
+   기록: { ts, lang:"ko"|"en", cid, name, sec, text } */
+const RPLOG_KEY = "blk.rplog", RPLOG_MAX = 300;
+const rpLogAll = () => LS.get(RPLOG_KEY, []) || [];
+function rpLogSave(lang, c, W){
+  if(!W || !W.log || !W.log.some(x => x.who === "dr")) return;      // 내가 한 말이 없으면 저장하지 않는다
+  const list = rpLogAll();
+  list.push({ ts: Date.now(), lang: lang, cid: c.id, name: cpre(c) + shortTitle(c), sec: W.sec, text: convText(W.log, null, true) });
+  while(list.length > RPLOG_MAX) list.shift();
+  if(!LS.set(RPLOG_KEY, list)){ list.splice(0, Math.ceil(list.length / 4)); LS.set(RPLOG_KEY, list); }   // 저장 공간이 차면 오래된 것부터 줄인다
+}
+const RP_LANG = { ko:"한국어", en:"영어" };
+function rpWhen(ts){
+  const d = new Date(ts), p = n => String(n).padStart(2, "0");
+  return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate()) + " " + "일월화수목금토"[d.getDay()] + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+function rpLogText(r){
+  return "=== " + rpWhen(r.ts) + " · " + RP_LANG[r.lang] + " · " + r.name + " · 끝난 시각 " + mmss1(r.sec) + " ===\n" +
+         "시각은 10분 타이머 기준 — 환자가 생각하는 동안은 멈춤\n\n" + r.text;
+}
+function drawRpLog(f){
+  FROM = "case";
+  show("s-pick");
+  const all = rpLogAll(), list = all.map((r, i) => Object.assign({ i: i }, r)).filter(r => f === "all" || r.lang === f).reverse();
+  $("pickTitle").textContent = "이전 롤플레이";
+  $("pickLede").textContent = "끝낸 롤플레이 대화가 날짜순(최근 먼저)으로 저장됩니다. 이 기기에만 저장돼요. 기록을 누르면 대화가 펼쳐집니다.";
+  const tab = (k, lb) => '<button class="linkbtn rpTab" data-f="'+k+'" style="margin-right:14px;'+(f === k ? 'font-weight:700;text-decoration:underline' : '')+'">'+lb+' ('+(k === "all" ? all.length : all.filter(r => r.lang === k).length)+')</button>';
+  let h = '<p style="margin:0 0 10px">' + tab("all", "전체") + tab("ko", "한국어") + tab("en", "영어") + '</p>' +
+    '<button class="ent wide" id="rpCopyAll"'+(list.length ? "" : " disabled")+'><div class="t">텍스트 전체 복사</div><div class="d">지금 보이는 '+list.length+'개 대화를 한 번에 복사 (날짜 · 한국어/영어 · 케이스명 포함)</div></button>';
+  if(!list.length) h += '<p class="note">아직 저장된 롤플레이가 없습니다. 한글 롤플레이나 전체 롤플레이를 끝내면 여기 쌓입니다.</p>';
+  let day = "";
+  list.forEach(r => {
+    const d = rpWhen(r.ts).slice(0, 12);
+    if(d !== day){ day = d; h += '<div class="subj">'+esc(d)+'</div>'; }
+    h += '<details class="turn" style="margin:6px 0"><summary style="cursor:pointer"><b>'+esc(rpWhen(r.ts).slice(13))+'</b> · ' +
+      '<span style="padding:1px 6px;border-radius:6px;font-size:12px;background:'+(r.lang === "ko" ? "#FDF1DC" : "#E3EEF9")+'">'+RP_LANG[r.lang]+'</span> · '+esc(r.name)+' · '+mmss(r.sec)+'</summary>' +
+      '<div style="white-space:pre-wrap;font-size:13.5px;margin:8px 0">'+esc(r.text)+'</div>' +
+      '<button class="linkbtn rpCopy" data-i="'+r.i+'" style="margin-right:16px">이 대화 복사</button>' +
+      '<button class="linkbtn rpDel" data-i="'+r.i+'" style="color:var(--red)">삭제</button></details>';
+  });
+  $("parts").innerHTML = h;
+  const flash = (b, ok) => { const lb = b.dataset.lb || (b.dataset.lb = b.innerHTML); b.innerHTML = ok ? "✓ 복사됐어요 — 붙여넣기 하세요" : "복사 실패"; setTimeout(() => { b.innerHTML = lb; }, 2500); };
+  document.querySelectorAll("#parts .rpTab").forEach(b => b.onclick = () => drawRpLog(b.dataset.f));
+  if($("rpCopyAll")) $("rpCopyAll").onclick = async () => flash($("rpCopyAll"), await copyText(list.map(rpLogText).join("\n\n\n")));
+  document.querySelectorAll("#parts .rpCopy").forEach(b => b.onclick = async () => flash(b, await copyText(rpLogText(all[+b.dataset.i]))));
+  document.querySelectorAll("#parts .rpDel").forEach(b => b.onclick = () => {
+    if(!confirm("이 롤플레이 기록을 지울까요?")) return;
+    const a = rpLogAll(); a.splice(+b.dataset.i, 1); LS.set(RPLOG_KEY, a); drawRpLog(f);
+  });
 }
 
 /* ── 놓친 문장 복습 (Anki 방식) ──
@@ -3430,6 +3485,7 @@ function runKrAI(caseId){
     const rec = { s:Math.round(W.sec), t:tgt, ts:Date.now(), ai:true };
     const list = (ST.kr[c.id] = (ST.kr[c.id] || []).concat(rec).slice(-10));
     saveST();
+    rpLogSave("ko", c, W);
     openRun(cpre(c) + "한글 롤플레이 결과", shortTitle(c));
     R.W = W;
     const copyTexts = { conv: () => "[한국어 롤플레이 대화] " + cpre(c) + shortTitle(c) + " · 끝난 시각 " + mmss1(W.sec) + "\n시각은 10분 타이머 기준 — 환자가 생각하는 동안은 멈춤\n\n" + convText(W.log, null, true),
@@ -3853,6 +3909,7 @@ function runFull(caseId, from){
     const rec = { s:Math.round(W.sec), ts:Date.now() };
     const list = (ST.full[c.id] = (ST.full[c.id] || []).concat(rec).slice(-10));
     saveST();
+    rpLogSave("en", c, W);
     openRun(cpre(c) + "전체 롤플레이 결과", shortTitle(c));
     R.W = W;
     const copyTexts = { conv: () => "[영어 롤플레이 대화] " + cpre(c) + shortTitle(c) + " · 끝난 시각 " + mmss1(W.sec) + "\n시각은 10분 타이머 기준 — 환자가 생각하는 동안은 멈춤\n\n" + convText(W.log, null, true),
