@@ -1,0 +1,4862 @@
+{
+"updated": "2026-12-06",
+"cards": [
+{
+"id": "h58a08045c2",
+"en": "Do your gums ever bleed?",
+"ko": "잇몸에서 피가 난 적이 있으세요?",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "Do you have some bleed?",
+"why": "bleed는 동사",
+"type": "문법",
+"round": "영 2회",
+"case": "6-2 Caldarini",
+"time": "0:57.5",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h9a776e7664",
+"en": "Apart from those two, when did you last see a dentist?",
+"ko": "그 두 곳 말고, 마지막으로 치과에 가신 게 언제예요?",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "when was your last dental visit, excluding those two dental",
+"why": "문장 끊김",
+"type": "문법",
+"round": "영 2회",
+"case": "6-2 Caldarini",
+"time": "2:06.6",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h3c607a9b2e",
+"en": "I found two problems in your mouth.",
+"ko": "입안에서 문제 두 가지를 찾았어요.",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "You have some conditions in oral health.",
+"why": "뜻 불분명",
+"type": "뜻·표현",
+"round": "영 2회",
+"case": "6-2 Caldarini",
+"time": "2:27.0",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "hd0fae48847",
+"en": "Yes, it is a hole. ★ This decay is touching the filling.",
+"ko": "네, 구멍이에요. 이 충치가 충전재에 닿아 있어요.",
+"star": true,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "Yes, it is hole.",
+"why": "★ 문장",
+"type": "문법",
+"round": "영 2회",
+"case": "6-2 Caldarini",
+"time": "3:14.1",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h845360b449",
+"en": "This changes what we can do for the tooth.",
+"ko": "이것 때문에 이 치아에 할 수 있는 치료가 달라져요.",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "It can make an impact on the treatment plan.",
+"why": "뜻 불분명",
+"type": "뜻·표현",
+"round": "영 2회",
+"case": "6-2 Caldarini",
+"time": "3:14.1",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h567a8d5b11",
+"en": "Has your doctor talked about your bone medicine and teeth?",
+"ko": "의사 선생님이 뼈 약과 치아에 대해 말씀하신 적 있으세요?",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "does your doctor told you about the impact of osteophoresis medicine?",
+"why": "does + told ✕ · 용어",
+"type": "문법",
+"round": "영 2회",
+"case": "6-2 Caldarini",
+"time": "3:14.1",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h7021c5d1ad",
+"en": "Sometimes the jaw bone does not heal after a tooth comes out.",
+"ko": "가끔 이를 뺀 뒤 턱뼈가 낫지 않을 때가 있어요.",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "After removal, it cannot heal well more than eight weeks.",
+"why": "문장 구조",
+"type": "문법",
+"round": "영 2회",
+"case": "6-2 Caldarini",
+"time": "3:45.4",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h686beba177",
+"en": "If it does not heal in eight weeks, we call it MRONJ.",
+"ko": "8주가 지나도 낫지 않으면 MRONJ라고 불러요.",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "MRNJ, medication-related osteonecrosis of the jaw. Osteo means bone, necrosis means dying.",
+"why": "풀네임 → 환자 \"the bone can die?\"",
+"type": "판단·답하기",
+"round": "영 2회",
+"case": "6-2 Caldarini",
+"time": "3:45.4",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h06e3dd8781",
+"en": "Diabetes makes this risk a bit higher.",
+"ko": "당뇨가 있으면 이 위험이 조금 더 높아져요.",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "Yes, it is. And the diabetes can increase.",
+"why": "목적어 없음 · Yes가 동의로 들림",
+"type": "문법",
+"round": "영 2회",
+"case": "6-2 Caldarini",
+"time": "4:23.2",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h20cb48e1ed",
+"en": "★ You are two years on this medicine. So the risk is still not extremely high.",
+"ko": "이 약을 2년 드셨어요. 그래서 위험이 아직 아주 높지는 않아요.",
+"star": true,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "you take only two years, so it is not that high",
+"why": "시제 · ★ 문장",
+"type": "문법",
+"round": "영 2회",
+"case": "6-2 Caldarini",
+"time": "4:23.2",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h5a5f5f9545",
+"en": "I will come back to implants. First, may I explain the options?",
+"ko": "임플란트 얘기는 조금 뒤에 다시 할게요. 먼저 치료 방법을 설명해 드려도 될까요?",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "Before tell you about the implant option, I can explain you about other options",
+"why": "before + 동사원형 ✕ · explain you ✕",
+"type": "문법",
+"round": "영 2회",
+"case": "6-2 Caldarini",
+"time": "4:59.8",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h0fc701f1ae",
+"en": "★ A second root canal has a lower success rate.",
+"ko": "신경치료를 다시 하면 성공률이 낮아요.",
+"star": true,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "it has some low success rate compared to the previous one",
+"why": "비교급 · ★ 문장",
+"type": "문법",
+"round": "영 2회",
+"case": "6-2 Caldarini",
+"time": "5:22.6",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h5c0c9a4859",
+"en": "★ We would need to trim your gum and bone. ★ This is quite an aggressive procedure.",
+"ko": "잇몸과 뼈를 다듬어야 해요. 꽤 적극적인 수술이에요.",
+"star": true,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "we need to do, uh, some surgery… The surgery we call the tooth crown lengthening.",
+"why": "용어 먼저",
+"type": "뜻·표현",
+"round": "영 2회",
+"case": "6-2 Caldarini",
+"time": "5:22.6",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h8c8a0dc2eb",
+"en": "Sorry, I wasn't clear. There are two reasons.",
+"ko": "죄송해요, 제가 분명하게 말씀을 못 드렸네요. 이유가 두 가지 있어요.",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "Because the reason I told you before, I recommend you to see a specialist.",
+"why": "방어적 · recommend you to ✕",
+"type": "판단·답하기",
+"round": "영 2회",
+"case": "6-2 Caldarini",
+"time": "7:03.0",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h3ceed94a81",
+"en": "Are you happy with this plan?",
+"ko": "이 계획 괜찮으세요?",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "Do you-- Which one do you prefer?",
+"why": "권고 뒤 선택을 넘김",
+"type": "판단·답하기",
+"round": "영 2회",
+"case": "6-2 Caldarini",
+"time": "7:03.0",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h20eb68d201",
+"en": "★ It is root treated. It is brittle.",
+"ko": "신경치료를 한 치아예요. 부서지기 쉬워요.",
+"star": true,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "I told you before, because the, the tooth can, uh, tooth is brittle",
+"why": "방어적 · 반복",
+"type": "판단·답하기",
+"round": "영 2회",
+"case": "6-2 Caldarini",
+"time": "7:41.9",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "hcc367d1e19",
+"en": "★ The bone problem could already be there, so a CBCT, a 3D X-ray, will help.",
+"ko": "뼈 문제가 이미 있을 수도 있어요. 그래서 3D 엑스레이인 CBCT가 도움이 돼요.",
+"star": true,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "What if it's already there? I'm not sure on this X-ray",
+"why": "불확실하게 들림",
+"type": "판단·답하기",
+"round": "영 2회",
+"case": "6-2 Caldarini",
+"time": "7:41.9",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h351f578935",
+"en": "First, please see your GP. Then I will see you again.",
+"ko": "먼저 GP를 만나 보세요. 그다음에 제가 다시 볼게요.",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "I will refer you to your GP… then I will review you, and then I will refer you to oral surgeon",
+"why": "한 문장에 세 단계",
+"type": "뜻·표현",
+"round": "영 2회",
+"case": "6-2 Caldarini",
+"time": "8:16.1",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h4ce7df1868",
+"en": "Do you have any questions?",
+"ko": "궁금한 점 있으세요?",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "Does that make sense so far? (마지막)",
+"why": "마무리 질문",
+"type": "빠진 내용",
+"round": "영 2회",
+"case": "6-2 Caldarini",
+"time": "8:51.5",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h1fefbe3d56",
+"en": "I understand you're here about your upper left tooth. Is that right?",
+"ko": "왼쪽 위 치아 때문에 오신 걸로 알고 있어요. 맞으세요?",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "I understand you are here for the, your upper left t-tooth. Is that right?",
+"why": "끊긴 말 · 전치사",
+"type": "문법",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "0:00.0",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "hbedaa51f2a",
+"en": "Before I give my opinion, may I ask a few questions?",
+"ko": "제 의견을 말씀드리기 전에 몇 가지 여쭤봐도 될까요?",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "Hey, can I ask us some questions before I told, tell you my opinion",
+"why": "told 시제",
+"type": "문법",
+"round": "영 2회",
+"case": "6-2 Caldarini",
+"time": "0:23.1",
+"date": "2026-12-06"
+},
+{
+"said": "before tell you the re-- uh, the, my o-- my opinion, can I ask some questions?",
+"why": "before + 동사원형 ✕",
+"type": "문법",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "0:23.0",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "hb7a183d709",
+"en": "Do you have any pain in this tooth?",
+"ko": "이 치아가 아프세요?",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "Do you have pain on these tooth?",
+"why": "전치사",
+"type": "문법",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "0:38.0",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h198fcb8611",
+"en": "Does food get stuck there?",
+"ko": "거기에 음식이 끼나요?",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "does the food stuck there?",
+"why": "does + stuck ✕ (6-1과 같은 실수)",
+"type": "문법",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "0:53.6",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h95418b18f2",
+"en": "How do you clean your teeth at home?",
+"ko": "집에서 이를 어떻게 닦으세요?",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "Now, how do you clean then",
+"why": "목적어 빠짐",
+"type": "문법",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "1:04.6",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h60fb3c31b9",
+"en": "★ How long has food been getting stuck there?",
+"ko": "언제부터 거기에 음식이 끼었어요?",
+"star": true,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "how long have you had this discomfort, the foot is stuck in the",
+"why": "끊긴 문장",
+"type": "문법",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "1:13.4",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h2cbd9f60d1",
+"en": "I see you have osteoporosis. Do you have any other medical conditions?",
+"ko": "골다공증이 있으시군요. 다른 지병도 있으세요?",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "I understand that you have, uh, osteoporosis, and do you have any other medica- medical condition?",
+"why": "두 문장으로",
+"type": "문법",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "1:23.2",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h531164003c",
+"en": "You have two problems. Gum disease, and decay on the root.",
+"ko": "문제가 두 가지 있어요. 잇몸병, 그리고 뿌리 충치예요.",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "you have some conditions which is called a gum disease and, uh, root cavity",
+"why": "관계절 · which is ✕",
+"type": "문법",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "2:03.8",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h437447339c",
+"en": "Your gums bleed. That is a sign of gum disease.",
+"ko": "잇몸에서 피가 나요. 그건 잇몸병의 신호예요.",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "Because your gums are bleed and it's the sign of the gum disease.",
+"why": "are + bleed ✕ · Because 단독 문장",
+"type": "문법",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "2:03.8",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h6cf62a6803",
+"en": "★ Usually the roots are protected in the bone. But the bone is going down.",
+"ko": "보통 뿌리는 뼈 안에서 보호돼요. 그런데 뼈가 내려가고 있어요.",
+"star": true,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "second one is root cavity… the food stuck there can cause this",
+"why": "원인이 반대 (음식 낌 = 결과)",
+"type": "빠진 내용",
+"round": "영 2회",
+"case": "6-2 Caldarini",
+"time": "2:27.0",
+"date": "2026-12-06"
+},
+{
+"said": "(뿌리가 드러난 이유 없음)",
+"why": "★ 문장 빠짐",
+"type": "빠진 내용",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "2:03.8",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h05de7ec26a",
+"en": "Food gets stuck there. Then decay starts.",
+"ko": "거기에 음식이 껴요. 그러면 충치가 시작돼요.",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "After your food being stuck there, then it can cause a caries there.",
+"why": "문장 구조",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "2:03.8",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h52725dae54",
+"en": "★ This decay is touching the filling.",
+"ko": "이 충치가 충전재에 닿아 있어요.",
+"star": true,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "you can see the dark shadow at the tip of the root. It means there is a infection.",
+"why": "큐카드에 없는 뿌리 끝 감염을 단정",
+"type": "판단·답하기",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "2:03.8",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "hec06fcb74f",
+"en": "★ This tooth has already lost a lot of structure.",
+"ko": "이 치아는 이미 많이 깨져 나갔어요.",
+"star": true,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "So of course, I can say, uh, I can save this tooth.",
+"why": "살릴 수 있다고 약속 → 권고와 반대",
+"type": "판단·답하기",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "3:25.5",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h4eca17401f",
+"en": "Can I tell you the treatment options?",
+"ko": "치료 방법을 말씀드려도 될까요?",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "can you tell me the o- treatment options?",
+"why": "you · I가 바뀌어 뜻이 반대",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "3:25.5",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "he8f4f2905f",
+"en": "It costs more and needs a specialist. You may keep the tooth a few more years.",
+"ko": "비용이 더 들고 전문의가 필요해요. 치아를 몇 년 더 쓸 수는 있어요.",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "it costs more because it needs the specialist treatment, and it can have add this tooth for some more years.",
+"why": "문법 · 뜻 불분명",
+"type": "문법",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "3:49.7",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h82999d1556",
+"en": "★ A second root canal has a lower success rate. This is quite an aggressive procedure.",
+"ko": "신경치료를 다시 하면 성공률이 낮아요. 꽤 적극적인 수술이에요.",
+"star": true,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "(재RCT 성공률 · 수술 정도 없음)",
+"why": "★ 문장 빠짐",
+"type": "빠진 내용",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "3:49.7",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h8d725cf410",
+"en": "Has your doctor told you how this medicine affects your mouth?",
+"ko": "의사 선생님이 이 약이 입에 어떤 영향을 주는지 말씀하셨나요?",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "Have your doctor, uh, told you about the, uh, how affect your medicine to oral health?",
+"why": "have ✕ · 어순",
+"type": "문법",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "3:49.7",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h5fded2a939",
+"en": "Your bone medicine can slow down healing in the jaw.",
+"ko": "뼈 약 때문에 턱의 상처가 늦게 나을 수 있어요.",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "The osteoporosis medication you take, uh, can irritate the bone healing.",
+"why": "irritate 뜻 오류 (5-2와 같은 실수)",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "5:24.3",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h9758b1080d",
+"en": "★ How long have you been taking Fosamax?",
+"ko": "포사맥스는 얼마나 오래 드셨어요?",
+"star": true,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "How long have you taken po- Posamax?",
+"why": "계속 복용 = 현재완료 진행",
+"type": "문법",
+"round": "영 2회",
+"case": "6-2 Caldarini",
+"time": "1:21.4",
+"date": "2026-12-06"
+},
+{
+"said": "how long have you been on them, the F-Fosamax?",
+"why": "them ✕ · 어순",
+"type": "문법",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "5:24.3",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h0736fbf9cd",
+"en": "You have taken it for over four years. So your risk is higher.",
+"ko": "4년 넘게 드셨어요. 그래서 위험이 더 높아요.",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "It is very rare, but it can irritate the bone healing.",
+"why": "4년 초과인데 위험을 낮게 말함 · irritate",
+"type": "판단·답하기",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "6:04.3",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h87b47f838f",
+"en": "If the bone doesn't heal in eight weeks, we call it MRONJ.",
+"ko": "8주가 지나도 뼈가 낫지 않으면 MRONJ라고 불러요.",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "the bone cannot heal more than eight weeks, then we can call it MRNJ, medication-related osteonecrosis of the jaw.",
+"why": "풀네임으로 겁줌 (5-5와 같은 실수)",
+"type": "판단·답하기",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "6:04.3",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "hd8320987a4",
+"en": "How do you feel about that?",
+"ko": "그 얘기 들으시니 어떠세요?",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "how do you feel that",
+"why": "about 빠짐",
+"type": "문법",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "6:04.3",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h8e217e81df",
+"en": "Simply put, the bone may heal very slowly.",
+"ko": "쉽게 말하면, 뼈가 아주 천천히 나을 수 있어요.",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "to say it simple, uh, the your bone cannot heal well more than eight weeks.",
+"why": "the your ✕ · 문장 구조",
+"type": "문법",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "6:37.8",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "hbb0e6c17bd",
+"en": "Then we can plan with more information.",
+"ko": "그러면 정보가 더 모인 뒤에 계획을 세울 수 있어요.",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "we can make a plan for the more-- with the more information.",
+"why": "끊긴 말 · the ✕",
+"type": "문법",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "6:37.8",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h8a810c00d2",
+"en": "★ Since you are not in pain, there is no rush.",
+"ko": "지금 아프지 않으시니까 서두를 필요는 없어요.",
+"star": true,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "you are not in pain now, pain or... So we need, we don't need to hurry.",
+"why": "반대말로 시작",
+"type": "뜻·표현",
+"round": "영 2회",
+"case": "6-2 Caldarini",
+"time": "8:16.1",
+"date": "2026-12-06"
+},
+{
+"said": "So you don't have pain right now, so we don't need to hurry.",
+"why": "so 두 번 · ★ 문장",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "6:37.8",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "hf4ced41de6",
+"en": "★ So what I recommend is to remove this tooth.",
+"ko": "그래서 제 권고는 이 치아를 빼는 거예요.",
+"star": true,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "I recommend you to remove this tooth because…",
+"why": "recommend you to ✕",
+"type": "문법",
+"round": "영 2회",
+"case": "6-2 Caldarini",
+"time": "7:03.0",
+"date": "2026-12-06"
+},
+{
+"said": "(환자가 두 번 물은 권고에 답 없음)",
+"why": "★ 문장 빠짐 · Divya critical fail 1",
+"type": "빠진 내용",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "6:37.8",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h1fe0af710d",
+"en": "★ The bone problem could already be there. A CBCT, a 3D X-ray, will help.",
+"ko": "뼈 문제가 이미 있을 수도 있어요. 3D 엑스레이인 CBCT가 도움이 돼요.",
+"star": true,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "(전문의 이유 2개 중 하나 빠짐)",
+"why": "★ 문장 빠짐",
+"type": "빠진 내용",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "6:37.8",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h7cd41bccfc",
+"en": "Some bleeding is normal at first. Keep cleaning, and it will stop.",
+"ko": "처음에는 피가 좀 나는 게 정상이에요. 계속 닦으시면 멈춰요.",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "if there is bleeding, don't worry and, uh, please brush it properly, then the bleeding would stop.",
+"why": "would ✕ · 문장 구조",
+"type": "문법",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "7:51.2",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "hb889725aec",
+"en": "★ Why do you want to treat this tooth?",
+"ko": "왜 이 치아를 치료하고 싶으세요?",
+"star": true,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "Can I ask why do you want to treat these tooth?",
+"why": "간접의문문 어순",
+"type": "문법",
+"round": "영 2회",
+"case": "6-2 Caldarini",
+"time": "0:35.1",
+"date": "2026-12-06"
+},
+{
+"said": "And can I ask why do you want to treat this tooth?",
+"why": "간접의문문 어순 (6-1 · 5-2와 같은 실수) · 위치가 늦음",
+"type": "문법",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "7:51.2",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h98ae180ead",
+"en": "Brush twice a day, and clean between your teeth.",
+"ko": "하루 두 번 이를 닦고, 치아 사이도 닦아 주세요.",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "please brush twice a day, including your between teeth",
+"why": "between teeth 어순",
+"type": "문법",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "8:35.0",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h9e7b0ee2d7",
+"en": "I'll see you again in three months.",
+"ko": "3개월 뒤에 다시 뵐게요.",
+"star": false,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "Okay. See you soon.",
+"why": "리뷰 날짜",
+"type": "빠진 내용",
+"round": "영 2회",
+"case": "6-2 Caldarini",
+"time": "9:41.2",
+"date": "2026-12-06"
+},
+{
+"said": "And then after that, I will review you.",
+"why": "리뷰 날짜 빠짐",
+"type": "빠진 내용",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "8:35.0",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "hd07f17446d",
+"en": "★ We like to give replacements above the gum.",
+"ko": "저희는 잇몸 위에서 대체하는 걸 선호해요.",
+"star": true,
+"cases": [
+"6-2 Caldarini"
+],
+"wrong": [
+{
+"said": "(대체 방법 없음)",
+"why": "★ 문장 빠짐",
+"type": "빠진 내용",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "8:35.0",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h3c60b1c35d",
+"en": "Do your gums bleed at any other time?",
+"ko": "다른 때에도 잇몸에서 피가 나세요?",
+"star": false,
+"cases": [
+"6-1 Sam"
+],
+"wrong": [
+{
+"said": "do your gums bleed except cleaning your teeth",
+"why": "except + -ing 어색",
+"type": "문법",
+"round": "영 1회",
+"case": "6-1 Sam",
+"time": "0:31.5",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h1108cba403",
+"en": "Do your teeth hurt or feel sensitive?",
+"ko": "이가 아프거나 시리세요?",
+"star": false,
+"cases": [
+"6-1 Sam"
+],
+"wrong": [
+{
+"said": "any pain or sensitivity on your teeth?",
+"why": "전치사 on ✕",
+"type": "문법",
+"round": "영 1회",
+"case": "6-1 Sam",
+"time": "0:46.7",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h741fd95dc1",
+"en": "★ What is the main goal you want to reach?",
+"ko": "이루고 싶은 가장 큰 목표가 뭐예요?",
+"star": true,
+"cases": [
+"6-1 Sam"
+],
+"wrong": [
+{
+"said": "I know that you, uh, try to exercise a lot. What is your goal?",
+"why": "★ 문장",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "6-1 Sam",
+"time": "0:57.1",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "hb6d716ca2a",
+"en": "I'd love to help you get there.",
+"ko": "그 목표에 가시도록 꼭 돕고 싶어요.",
+"star": false,
+"cases": [
+"6-1 Sam"
+],
+"wrong": [
+{
+"said": "And I can help you if I have anything to help you.",
+"why": "뜻 불분명",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "6-1 Sam",
+"time": "1:14.5",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h2ce63f1593",
+"en": "Can you tell me about your daily routine?",
+"ko": "하루 일과를 말씀해 주시겠어요?",
+"star": false,
+"cases": [
+"6-1 Sam"
+],
+"wrong": [
+{
+"said": "Please tell me your exercise",
+"why": "문장 끊김",
+"type": "문법",
+"round": "영 1회",
+"case": "6-1 Sam",
+"time": "1:34.6",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h93d02f9935",
+"en": "What do you drink when you train? / What do you eat between sessions?",
+"ko": "운동할 때 뭘 드세요? / 운동 사이에는 뭘 드세요?",
+"star": false,
+"cases": [
+"6-1 Sam"
+],
+"wrong": [
+{
+"said": "what food and what drink do you take before and after and during exercise",
+"why": "질문 묶음",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "6-1 Sam",
+"time": "2:08.3",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h11fe277c39",
+"en": "★ May I ask why you take them?",
+"ko": "그걸 왜 드시는지 여쭤봐도 될까요?",
+"star": true,
+"cases": [
+"6-1 Sam"
+],
+"wrong": [
+{
+"said": "can I ask why do you drink sports drink?",
+"why": "간접의문문 어순",
+"type": "문법",
+"round": "영 1회",
+"case": "6-1 Sam",
+"time": "2:48.5",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h7beb154a0d",
+"en": "★ Do the bars get stuck between your teeth?",
+"ko": "바가 치아 사이에 끼나요?",
+"star": true,
+"cases": [
+"6-1 Sam"
+],
+"wrong": [
+{
+"said": "does the food stuck there in between when you have a, uh, protein bar",
+"why": "does + stuck ✕",
+"type": "문법",
+"round": "영 1회",
+"case": "6-1 Sam",
+"time": "3:05.8",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h32eac2afdf",
+"en": "How often do you snack in a day?",
+"ko": "하루에 간식을 얼마나 자주 드세요?",
+"star": false,
+"cases": [
+"6-1 Sam"
+],
+"wrong": [
+{
+"said": "do you have a snack? How frequently and how much",
+"why": "질문 묶음",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "6-1 Sam",
+"time": "3:49.7",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h8df71a188c",
+"en": "You don't drink much water. Is that right?",
+"ko": "물을 많이 안 드시는군요. 맞으세요?",
+"star": false,
+"cases": [
+"6-1 Sam"
+],
+"wrong": [
+{
+"said": "you didn't take much water. Is that right?",
+"why": "시제",
+"type": "문법",
+"round": "영 1회",
+"case": "6-1 Sam",
+"time": "4:24.6",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "he99a8af711",
+"en": "★ I will not ask you to stop everything. Let's take small steps.",
+"ko": "전부 끊으라고 하지 않을게요. 조금씩 바꿔 봐요.",
+"star": true,
+"cases": [
+"6-1 Sam"
+],
+"wrong": [
+{
+"said": "change a little bit for a baby step would be great",
+"why": "문장 구조 · would be great 권고",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "6-1 Sam",
+"time": "5:00.2",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h92fc13f451",
+"en": "★ You can keep the sports drink for long runs. At the gym, water is enough.",
+"ko": "긴 달리기 때는 스포츠음료를 계속 드셔도 돼요. 헬스장에서는 물이면 충분해요.",
+"star": true,
+"cases": [
+"6-1 Sam"
+],
+"wrong": [
+{
+"said": "changing the sports drink to electrolyte would be great. But over an hour session…",
+"why": "뜻이 엇갈림",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "6-1 Sam",
+"time": "5:00.2",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h9d158dab3c",
+"en": "Please use a straw. Is that okay?",
+"ko": "빨대를 써 주세요. 괜찮으세요?",
+"star": false,
+"cases": [
+"6-1 Sam"
+],
+"wrong": [
+{
+"said": "change the way to drinking… use a straw. Is it, is it okay?",
+"why": "문법",
+"type": "문법",
+"round": "영 1회",
+"case": "6-1 Sam",
+"time": "5:00.2",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "hbcd8a2f372",
+"en": "Both problems are still mild.",
+"ko": "두 문제 모두 아직 가벼워요.",
+"star": false,
+"cases": [
+"6-1 Sam"
+],
+"wrong": [
+{
+"said": "two type of, uh, two things are not that severe now",
+"why": "끊긴 말",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "6-1 Sam",
+"time": "6:09.9",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h3ab5c9bfa1",
+"en": "★ There are two problems here. And two acids.",
+"ko": "여기 문제가 두 가지 있어요. 그리고 산도 두 가지예요.",
+"star": true,
+"cases": [
+"6-1 Sam"
+],
+"wrong": [
+{
+"said": "you have two acidic problem here",
+"why": "★ 문장",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "6-1 Sam",
+"time": "6:09.9",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "hb37201888e",
+"en": "The drink acid wears your teeth. That makes them sensitive. We call this erosion.",
+"ko": "음료의 산이 치아를 닳게 해요. 그래서 시려요. 이걸 침식이라고 해요.",
+"star": false,
+"cases": [
+"6-1 Sam"
+],
+"wrong": [
+{
+"said": "they can cause your teeth more sensitive, we call it erosion",
+"why": "cause + 형용사 ✕",
+"type": "문법(동사 패턴)",
+"round": "영 1회",
+"case": "6-1 Sam",
+"time": "6:09.9",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h5d96080610",
+"en": "★ What is easy for you to change? What is hard to give up?",
+"ko": "바꾸기 쉬운 건 뭐예요? 끊기 어려운 건 뭐예요?",
+"star": true,
+"cases": [
+"6-1 Sam"
+],
+"wrong": [
+{
+"said": "do you have any things to change easily? And what would you think would be hard to change?",
+"why": "어순",
+"type": "문법",
+"round": "영 1회",
+"case": "6-1 Sam",
+"time": "7:41.2",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "hb75adc628f",
+"en": "Try drinks with sweeteners. Germs can't turn them into acid.",
+"ko": "감미료가 든 음료를 드셔 보세요. 세균이 그걸로 산을 못 만들어요.",
+"star": false,
+"cases": [
+"6-1 Sam"
+],
+"wrong": [
+{
+"said": "the artificial sweetener that the bacteria cannot, cannot break it",
+"why": "관계절 · it 중복",
+"type": "문법",
+"round": "영 1회",
+"case": "6-1 Sam",
+"time": "8:16.4",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h1323151b64",
+"en": "Your chart shows about 30 teaspoons a day. ★ The daily limit is about six teaspoons.",
+"ko": "차트를 보면 하루에 약 30티스푼이에요. 하루 권장량은 약 6티스푼이에요.",
+"star": true,
+"cases": [
+"6-1 Sam"
+],
+"wrong": [
+{
+"said": "you take three-- 30 teaspoons of sugar in a day",
+"why": "★ 빠짐",
+"type": "빠진 내용",
+"round": "영 1회",
+"case": "6-1 Sam",
+"time": "8:16.4",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "haf9ed8cba6",
+"en": "Before training, have a sandwich or some cereal.",
+"ko": "운동 전에는 샌드위치나 시리얼을 드세요.",
+"star": false,
+"cases": [
+"6-1 Sam"
+],
+"wrong": [
+{
+"said": "the sandwich or cereal like, like hard-- high carbo-- carb food",
+"why": "용어 · 끊긴 말",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "6-1 Sam",
+"time": "9:11.4",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "hd615e94605",
+"en": "Please avoid sticky bars.",
+"ko": "끈적한 바는 피해 주세요.",
+"star": false,
+"cases": [
+"6-1 Sam"
+],
+"wrong": [
+{
+"said": "And not the sticky one, but, uh, not the sticky one.",
+"why": "반복",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "6-1 Sam",
+"time": "9:11.4",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h3ba051dd08",
+"en": "Shall we find a sports dietitian together? They can look after your diet.",
+"ko": "스포츠 영양사를 같이 찾아볼까요? 식단을 봐 줄 거예요.",
+"star": false,
+"cases": [
+"6-1 Sam"
+],
+"wrong": [
+{
+"said": "I can recommend you to visit the dietician. They can help you, uh, nutrition.",
+"why": "recommend you to ✕",
+"type": "문법(동사 패턴)",
+"round": "영 1회",
+"case": "6-1 Sam",
+"time": "9:11.4",
+"date": "2026-12-06"
+}
+],
+"added": "2026-12-06",
+"seen": "2026-12-06"
+},
+{
+"id": "h8536eede30",
+"en": "I'm sorry your denture feels loose.",
+"ko": "틀니가 헐거우시다니 안타까워요.",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "I am sorry to hear that you have a loose tooth—a loose denture.",
+"why": "말을 고쳐 다시 함 · 대시",
+"type": "뜻·표현",
+"round": "튜터 롤플레이",
+"case": "5-4 Smart",
+"time": "D4",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h29158a6dc3",
+"en": "When does it feel loose? Please tell me more.",
+"ko": "언제 헐겁게 느껴지세요? 좀 더 말씀해 주세요.",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "Can you tell me what happened when you feel loose?",
+"why": "시제 · 뜻 불분명",
+"type": "문법",
+"round": "튜터 롤플레이",
+"case": "5-4 Smart",
+"time": "D4",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h9d07e10c69",
+"en": "★ Can I ask why you want a new denture?",
+"ko": "왜 새 틀니를 원하시는지 여쭤봐도 될까요?",
+"star": true,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "Can I ask what you are expecting to have after fixing the loose one?",
+"why": "길고 어색함 · 진짜 동기 질문",
+"type": "뜻·표현",
+"round": "튜터 롤플레이",
+"case": "5-4 Smart",
+"time": "D6",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "he989d81dd1",
+"en": "★ How did you end up breaking it? What were you doing?",
+"ko": "어쩌다 깨졌어요? 뭘 하고 계셨어요?",
+"star": true,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "What were you doing when the denture was broke?",
+"why": "was broke ✕",
+"type": "문법",
+"round": "튜터 롤플레이",
+"case": "5-4 Smart",
+"time": "D7",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h422a136a56",
+"en": "Next time, put a towel in the sink first.",
+"ko": "다음에는 세면대에 수건을 먼저 깔아 주세요.",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "Did you put a towel underneath when you were cleaning it, or put water in the sink?",
+"why": "질문 묶음 · 병력 중 조언처럼 들림",
+"type": "뜻·표현",
+"round": "튜터 롤플레이",
+"case": "5-4 Smart",
+"time": "D8",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h03c3145659",
+"en": "I see you don't wear a lower denture. Can I ask why?",
+"ko": "아래 틀니는 안 끼시는군요. 이유를 여쭤봐도 될까요?",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "Then I can see that you didn't wear your lower denture. Can I ask why?",
+"why": "시제 · 군더더기 Then",
+"type": "문법",
+"round": "튜터 롤플레이",
+"case": "5-4 Smart",
+"time": "D10",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "hbc10b5992a",
+"en": "Third, it is broken. So it can't stick to your gum.",
+"ko": "세 번째로, 틀니가 깨졌어요. 그래서 잇몸에 붙지 않아요.",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "because your upper denture need the seal to do not loose",
+"why": "문법 · 뜻 불분명",
+"type": "문법",
+"round": "튜터 롤플레이",
+"case": "5-4 Smart",
+"time": "D11",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h2faf41ee7b",
+"en": "There are three reasons. First, your denture is old.",
+"ko": "이유가 세 가지 있어요. 첫째, 틀니가 오래됐어요.",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "So, because your denture—there are a few reasons here.",
+"why": "끊긴 말 · 결론 먼저",
+"type": "뜻·표현",
+"round": "튜터 롤플레이",
+"case": "5-4 Smart",
+"time": "D11",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "hb8009bd723",
+"en": "Today I can put a soft lining inside your denture.",
+"ko": "오늘 틀니 안쪽에 부드러운 재료를 깔아 드릴 수 있어요.",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "First, I can fix it, fix it today, to put some soft material on the surface of your denture",
+"why": "반복 · 문장 구조",
+"type": "뜻·표현",
+"round": "튜터 롤플레이",
+"case": "5-4 Smart",
+"time": "D12",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h925ba8201d",
+"en": "★ Two, we send it to the lab. They will do a better job.",
+"ko": "둘째, 기공소에 보내는 방법이에요. 거기서 더 잘해 줘요.",
+"star": true,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "And the second option is to make a new denture.",
+"why": "reline 2옵션 빠짐",
+"type": "빠진 내용",
+"round": "튜터 롤플레이",
+"case": "5-4 Smart",
+"time": "D12",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h9a41607a75",
+"en": "Before a new denture, your gum must be healthy. The roof of your mouth looks red.",
+"ko": "새 틀니 전에 잇몸이 건강해야 해요. 입천장이 빨개 보여요.",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "But before starting to make a new denture, I can see that your roof of your mouth is red. Are you aware of it?",
+"why": "But로 시작 · your 중복 · 판단 질문",
+"type": "판단·답하기",
+"round": "튜터 롤플레이",
+"case": "5-4 Smart",
+"time": "D13",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h6c2810448c",
+"en": "It looks red and sore. Let me find the cause.",
+"ko": "빨갛고 헐어 보여요. 원인을 찾아볼게요.",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "The roof of mouth looks very red and it is—it looks inflamed. Because there are some reason here.",
+"why": "끊긴 말 · Because 단독 문장",
+"type": "뜻·표현",
+"round": "튜터 롤플레이",
+"case": "5-4 Smart",
+"time": "D14",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h5a1c2bb57b",
+"en": "Your gum under the denture is inflamed. We call this denture stomatitis.",
+"ko": "틀니 밑 잇몸에 염증이 있어요. 의치성 구내염이라고 해요.",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "There would be an infection.",
+"why": "튜터: infection ✕ (항생제 요구로 이어짐) · 진단명 빠짐",
+"type": "뜻·표현",
+"round": "튜터 롤플레이",
+"case": "5-4 Smart",
+"time": "D16",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h042d0ab4b9",
+"en": "The gum can grow extra folds. Then a denture won't fit.",
+"ko": "잇몸이 겹겹이 자라날 수 있어요. 그러면 틀니가 안 맞아요.",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "the gum can grow and looks bumpy. We call it denture hyperplasia.",
+"why": "용어보다 결과 먼저",
+"type": "뜻·표현",
+"round": "튜터 롤플레이",
+"case": "5-4 Smart",
+"time": "D16",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "ha17e0ebe93",
+"en": "Yes. We take our shoes off at night. Your gums need a rest too.",
+"ko": "네. 밤에는 신발을 벗잖아요. 잇몸도 쉬어야 해요.",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "Yes, it is, because like take off shoes at night, we need to take your denture out at night.",
+"why": "문장 구조",
+"type": "뜻·표현",
+"round": "튜터 롤플레이",
+"case": "5-4 Smart",
+"time": "D17",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "hece416a0d8",
+"en": "If it isn't better in a month, I may give an antifungal.",
+"ko": "한 달 뒤에도 나아지지 않으면 항진균제를 드릴 수도 있어요.",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "But if it does not get better, we need to take another action like medicine.",
+"why": "막연함 · 튜터 기준 1개월",
+"type": "뜻·표현",
+"round": "튜터 롤플레이",
+"case": "5-4 Smart",
+"time": "D18",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h36c911a7e9",
+"en": "Please use a soft brush and mild soap. Toothpaste scratches the denture.",
+"ko": "부드러운 솔과 순한 비누를 써 주세요. 치약은 틀니를 긁어요.",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "So please clean your denture with soft brush and mild soap, with towel—put a towel or put the water in the sink.",
+"why": "끊긴 말 · 치약 이유 빠짐",
+"type": "빠진 내용",
+"round": "튜터 롤플레이",
+"case": "5-4 Smart",
+"time": "D19",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h0f02f85c7d",
+"en": "★ Can I ask why it's urgent for you?",
+"ko": "왜 급하신지 여쭤봐도 될까요?",
+"star": true,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "Can I ask why you are urgent to have the new denture?",
+"why": "you are urgent ✕",
+"type": "문법",
+"round": "튜터 롤플레이",
+"case": "5-4 Smart",
+"time": "D21",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h0c4b24339a",
+"en": "Meanwhile, I can reline your denture today. Is that okay?",
+"ko": "그동안 오늘 틀니를 리라인해 드릴 수 있어요. 괜찮으세요?",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "So I can—then before that, I can fix it, the loose denture, for you.",
+"why": "끊긴 말 · 어순",
+"type": "문법",
+"round": "튜터 롤플레이",
+"case": "5-4 Smart",
+"time": "D22",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h949f7016ff",
+"en": "It lasts up to a month. It looks and fits better.",
+"ko": "최대 한 달 정도 가요. 보기에도 낫고 더 잘 맞아요.",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "It last not a long time, but it can help you...",
+"why": "장점 · 기간 빠짐",
+"type": "빠진 내용",
+"round": "튜터 롤플레이",
+"case": "5-4 Smart",
+"time": "D23",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "hb3217c69ed",
+"en": "The downside is an extra cost.",
+"ko": "단점은 추가 비용이에요.",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "(비용 · 단점 없음)",
+"why": "튜터: 옵션마다 장단점",
+"type": "빠진 내용",
+"round": "튜터 롤플레이",
+"case": "5-4 Smart",
+"time": "D23",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "hf93b9a3583",
+"en": "I'll see you in two weeks. Then we can plan your new denture.",
+"ko": "2주 뒤에 뵐게요. 그때 새 틀니 계획을 세워요.",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "we will review you in two weeks, then we can discuss to start the new denture.",
+"why": "discuss to ✕",
+"type": "문법(동사 패턴)",
+"round": "튜터 롤플레이",
+"case": "5-4 Smart",
+"time": "D24",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "hbc980ca309",
+"en": "Not now. If it doesn't heal, we can try an antifungal.",
+"ko": "지금은 아니에요. 낫지 않으면 항진균제를 써 볼 수 있어요.",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "then we can consider the antifungal or antifungal medication.",
+"why": "반복 · 끊긴 말",
+"type": "뜻·표현",
+"round": "튜터 롤플레이",
+"case": "5-4 Smart",
+"time": "D25",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h07f4aa9f0f",
+"en": "Thank you for being patient during the X-rays and exam.",
+"ko": "엑스레이 찍고 검사하는 동안 기다려 주셔서 감사해요.",
+"star": false,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "thank you for being patient during X-ray and examine you",
+"why": "examine → exam",
+"type": "문법",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D1",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "hfa02f3c6c5",
+"en": "I know you came for a check-up and clean.",
+"ko": "검진과 스케일링 받으러 오신 걸로 알고 있어요.",
+"star": false,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "I know that you are here for check-up.",
+"why": "요청(clean) 빠짐",
+"type": "빠진 내용",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D1",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "ha861a8189b",
+"en": "I have some X-ray findings to share. Do you mind if I ask a few questions first?",
+"ko": "엑스레이 결과를 말씀드릴 게 있어요. 먼저 몇 가지 여쭤봐도 될까요?",
+"star": false,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "I have something to share with you on X-ray. Can I ask a few questions?",
+"why": "자연스러운 순서",
+"type": "뜻·표현",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D2",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h80ef707d0f",
+"en": "Were your teeth and gums fine about five years ago?",
+"ko": "5년 전쯤에는 이와 잇몸이 괜찮으셨어요?",
+"star": false,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "Before the five years, do you have any problem on your gum or your teeth?",
+"why": "시제 · 전치사",
+"type": "문법",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D6",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h07d319db02",
+"en": "How has your general health been? When did you last see your GP?",
+"ko": "요즘 몸 상태는 어떠셨어요? GP는 마지막으로 언제 보셨어요?",
+"star": false,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "Do you have any medical conditions? But I can see that you're fit and healthy.",
+"why": "유도 질문 · 튜터: GP 질문 필수",
+"type": "판단·답하기",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D7",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h5e45b05396",
+"en": "Smoking helps germs grow under your gums. They eat the bone quietly.",
+"ko": "흡연은 잇몸 밑에서 세균이 자라게 해요. 세균이 조용히 뼈를 갉아먹어요.",
+"star": false,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "Seven cigarettes a day. Okay.",
+"why": "흡연을 연결하지 않음 (튜터)",
+"type": "빠진 내용",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D9",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "hcd87dc4196",
+"en": "So your gums bleed sometimes. Your front teeth are a bit sensitive. Is that right?",
+"ko": "그러니까 가끔 잇몸에서 피가 나고, 앞니가 조금 시리시군요. 맞으세요?",
+"star": false,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "I can see that you have bleeding on your teeth and have some sensitivity on your front teeth",
+"why": "bleeding on your teeth ✕",
+"type": "뜻·표현",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D9",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "hcb2dd1f74f",
+"en": "It affects more than a third of your teeth. We call this generalised.",
+"ko": "치아의 3분의 1 넘게 영향을 받았어요. 이걸 전반적이라고 해요.",
+"star": false,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "more than 30% of your teeth are having the gum disease, so we call it generalized.",
+"why": "진행형 ✕ · 길이",
+"type": "문법",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D10",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h09c01cf732",
+"en": "★ There are four stages. Yours is the highest, stage four.",
+"ko": "단계가 네 개 있어요. 환자분은 가장 높은 4단계예요.",
+"star": true,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "We call the gum disease as two ways: how severe it is and how fast it is.",
+"why": "call as ✕ · 튜터: 환자에겐 짧게",
+"type": "문법",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D12",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h459facb504",
+"en": "★ Yours is C. We do not see this much bone loss at your age.",
+"ko": "환자분은 C예요. 이 나이에 이렇게 뼈가 많이 줄어든 건 흔하지 않아요.",
+"star": true,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "And how fast it is, so we call it grade, and yours is Grade C, which is the highest",
+"why": "관계절 · 길이",
+"type": "문법",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D12",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "ha44a5ab327",
+"en": "Is this something you were aware of?",
+"ko": "이런 걸 알고 계셨어요?",
+"star": false,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "(진단 뒤 반응 확인 없음)",
+"why": "튜터: 진단마다 반응 묻기",
+"type": "빠진 내용",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D12",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h0c072fbe7b",
+"en": "Can I ask how you clean your teeth?",
+"ko": "이를 어떻게 닦으시는지 여쭤봐도 될까요?",
+"star": false,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "Can I ask how do you clean your teeth?",
+"why": "간접의문문 어순",
+"type": "문법",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D14",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h8d54d28476",
+"en": "★ But a tooth has five surfaces. Brushing cleans three. Food gets stuck between your teeth.",
+"ko": "그런데 치아에는 면이 다섯 개 있어요. 칫솔질은 세 면만 닦아요. 음식은 치아 사이에 껴요.",
+"star": true,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "The tooth has five surfaces to clean, but only normal brushing can clean three surfaces. So between your teeth, the food can stuck there",
+"why": "can stuck ✕ · 길이",
+"type": "문법",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D16",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "he642d78253",
+"en": "It's hard to tell. It depends on your general health.",
+"ko": "말하기 어려워요. 전신 건강에 따라 달라요.",
+"star": false,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "I think it is recent, because you didn't have this kind of gum disease before",
+"why": "근거 없는 단정 (튜터)",
+"type": "판단·답하기",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D17",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h739a047353",
+"en": "You haven't seen a GP for years. There may be a hidden problem, like diabetes.",
+"ko": "몇 년 동안 GP를 안 보셨어요. 당뇨 같은 숨은 문제가 있을 수 있어요.",
+"star": false,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "the people who has diabetes can have this kind of much bone loss.",
+"why": "일반론 → 환자 중심 (튜터) · who has ✕",
+"type": "뜻·표현",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D17",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h91d67e5cb4",
+"en": "★ I just want to rule it out, to be safe. Please see your GP for a blood test.",
+"ko": "그냥 혹시 모르니 확인하고 싶어요. GP에서 혈액검사를 받아 보세요.",
+"star": true,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "I'm not sure, but I recommend you to visit your GP to have a blood test",
+"why": "recommend you to ✕ · I'm not sure로 시작",
+"type": "문법(동사 패턴)",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D18",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "hee22657fbc",
+"en": "★ Diabetes makes your mouth dry. It lowers blood flow. It raises bad bacteria. It lowers your immunity.",
+"ko": "당뇨는 입을 마르게 해요. 혈류를 줄여요. 나쁜 세균을 늘려요. 면역을 떨어뜨려요.",
+"star": true,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "the diabetes can narrow your blood vessel and can lower your immunity",
+"why": "입마름 빠짐 (4가지 중 3개)",
+"type": "빠진 내용",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D18",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h14a6cbf73e",
+"en": "There is a good GP nearby. I can write a letter for you.",
+"ko": "근처에 좋은 GP가 있어요. 제가 의뢰서를 써 드릴 수 있어요.",
+"star": false,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "I know which is a great GP right next door. So if you want, I can write a letter to refer you to GP.",
+"why": "which 관계절 ✕",
+"type": "문법",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D20",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "hde49b7ff9a",
+"en": "★ I will not remove any tooth today. Not without a blood test.",
+"ko": "오늘은 어떤 치아도 빼지 않을 거예요. 혈액검사 없이는 안 돼요.",
+"star": true,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "(환자 질문 \"Do I need to just have teeth removed?\"에 답 없음)",
+"why": "환자 질문에 바로 답하기",
+"type": "빠진 내용",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D21",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h93bb2c2566",
+"en": "★ Today I will start with a clean. It lowers the germs, but can't reach deep pockets.",
+"ko": "오늘은 스케일링부터 시작할게요. 세균은 줄지만, 깊은 주머니까지는 못 닿아요.",
+"star": true,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "The first one is do nothing… And the second one is refer you to a gum specialist",
+"why": "튜터: do nothing → by me → specialist",
+"type": "빠진 내용",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D21",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h9347540dda",
+"en": "For a deep clean, I'll refer you to a gum specialist.",
+"ko": "깊은 세정은 잇몸 전문의에게 의뢰해 드릴게요.",
+"star": false,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "so it is out of my scope and you need to see a specialist.",
+"why": "out of my scope → 환자가 \"왜 못 해요?\"",
+"type": "뜻·표현",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D21",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h5087fd095e",
+"en": "That's a fair question. Let me explain.",
+"ko": "좋은 질문이에요. 설명해 드릴게요.",
+"star": false,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "Sorry?",
+"why": "되묻기 대신 받아 주기",
+"type": "판단·답하기",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D22",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h28b832468c",
+"en": "I can do the first clean. The deep areas need special tools.",
+"ko": "첫 스케일링은 제가 할 수 있어요. 깊은 곳은 특수 기구가 필요해요.",
+"star": false,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "Because I want you to decide with all of the information.",
+"why": "질문에 답하지 않음",
+"type": "판단·답하기",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D23",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h829a948165",
+"en": "Your back teeth have spaces. They are hard to reach.",
+"ko": "어금니에는 틈이 있어요. 거기는 닿기 어려워요.",
+"star": false,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "the anatomy of your back teeth has some space to hard to reach.",
+"why": "to hard ✕",
+"type": "문법",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D24",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "h845d3adc7f",
+"en": "It costs more. But I still recommend it.",
+"ko": "비용은 더 들어요. 그래도 저는 권해 드려요.",
+"star": false,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "But they can cost more, but I recommend you to visit there.",
+"why": "but 두 번 · recommend you to ✕",
+"type": "문법(동사 패턴)",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D25",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "hf3dadcc594",
+"en": "After that, I will see you every three months.",
+"ko": "그 뒤에는 3개월마다 뵐게요.",
+"star": false,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "After taking a treatment there, I will review you every three months to check up.",
+"why": "문장 구조",
+"type": "뜻·표현",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D26",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "hffc6f011e9",
+"en": "Please brush twice a day. Clean between your teeth every day.",
+"ko": "하루 두 번 이를 닦아 주세요. 치아 사이도 매일 닦아 주세요.",
+"star": false,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "(예방 조언 없음)",
+"why": "튜터: preventive advice 빠짐",
+"type": "빠진 내용",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D26",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "hc7e6676666",
+"en": "Stopping smoking is a big part of your treatment.",
+"ko": "담배를 끊는 게 치료에서 큰 부분이에요.",
+"star": false,
+"cases": [
+"1-3 Badolski"
+],
+"wrong": [
+{
+"said": "(금연 조언 없음)",
+"why": "튜터: 금연 문장",
+"type": "빠진 내용",
+"round": "튜터 롤플레이",
+"case": "1-3 Badolski",
+"time": "D26",
+"date": "2026-12-05"
+}
+],
+"added": "2026-12-05",
+"seen": "2026-12-05"
+},
+{
+"id": "ha05bd13e77",
+"en": "can happen · could break",
+"ko": "생길 수 있어요 · 깨질 수 있어요",
+"star": false,
+"cases": [
+"5-6 Cooper"
+],
+"wrong": [
+{
+"said": "can be happen · could be break",
+"why": "be + 동사원형 ✕",
+"type": "문법",
+"round": "영 1회",
+"case": "5-6 Cooper",
+"time": "",
+"date": "2026-12-04"
+}
+],
+"added": "2026-12-04",
+"seen": "2026-12-04"
+},
+{
+"id": "h3389e55a07",
+"en": "the teeth are",
+"ko": "치아들이 (복수 동사 are)",
+"star": false,
+"cases": [
+"5-6 Cooper"
+],
+"wrong": [
+{
+"said": "the teeth is",
+"why": "복수 동사",
+"type": "문법",
+"round": "영 1회",
+"case": "5-6 Cooper",
+"time": "",
+"date": "2026-12-04"
+}
+],
+"added": "2026-12-04",
+"seen": "2026-12-04"
+},
+{
+"id": "hc8139c7141",
+"en": "I'll be quick.",
+"ko": "빨리 할게요.",
+"star": false,
+"cases": [
+"5-6 Cooper"
+],
+"wrong": [
+{
+"said": "I will be in hurry",
+"why": "표현",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "5-6 Cooper",
+"time": "",
+"date": "2026-12-04"
+}
+],
+"added": "2026-12-04",
+"seen": "2026-12-04"
+},
+{
+"id": "h7012d81bfa",
+"en": "Is that right?",
+"ko": "맞으세요?",
+"star": false,
+"cases": [
+"5-6 Cooper"
+],
+"wrong": [
+{
+"said": "Is it that right?",
+"why": "어순",
+"type": "문법",
+"round": "영 1회",
+"case": "5-6 Cooper",
+"time": "",
+"date": "2026-12-04"
+}
+],
+"added": "2026-12-04",
+"seen": "2026-12-04"
+},
+{
+"id": "h3a6d0c10da",
+"en": "I'll do my best.",
+"ko": "최선을 다할게요.",
+"star": false,
+"cases": [
+"5-6 Cooper"
+],
+"wrong": [
+{
+"said": "try to my best",
+"why": "표현",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "5-6 Cooper",
+"time": "",
+"date": "2026-12-04"
+}
+],
+"added": "2026-12-04",
+"seen": "2026-12-04"
+},
+{
+"id": "he75e60f31e",
+"en": "grind or clench your teeth",
+"ko": "이를 갈거나 꽉 물다",
+"star": false,
+"cases": [
+"5-6 Cooper"
+],
+"wrong": [
+{
+"said": "grind or clench your mouth",
+"why": "목적어",
+"type": "문법",
+"round": "영 1회",
+"case": "5-6 Cooper",
+"time": "",
+"date": "2026-12-04"
+}
+],
+"added": "2026-12-04",
+"seen": "2026-12-04"
+},
+{
+"id": "ha442dd9e88",
+"en": "Does it hurt when it rocks?",
+"ko": "흔들릴 때 아프세요?",
+"star": false,
+"cases": [
+"5-5 Cavalli"
+],
+"wrong": [
+{
+"said": "Is it hurt when it is rocking",
+"why": "do + 동사",
+"type": "문법",
+"round": "영 1회",
+"case": "5-5 Cavalli",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "h47e11ef786",
+"en": "How did you lose your teeth?",
+"ko": "이는 어떻게 잃으셨어요?",
+"star": false,
+"cases": [
+"5-5 Cavalli"
+],
+"wrong": [
+{
+"said": "why you lose your tooth-- teeth?",
+"why": "시제",
+"type": "문법",
+"round": "영 1회",
+"case": "5-5 Cavalli",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "he1b91ad24b",
+"en": "Let me explain why.",
+"ko": "이유를 설명해 드릴게요.",
+"star": false,
+"cases": [
+"5-5 Cavalli"
+],
+"wrong": [
+{
+"said": "let me explain you why",
+"why": "explain + 사람 ✕",
+"type": "문법(동사 패턴)",
+"round": "영 1회",
+"case": "5-5 Cavalli",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "h273100b9bd",
+"en": "The jawbone may not heal well after an extraction.",
+"ko": "이를 뺀 뒤 턱뼈가 잘 낫지 않을 수 있어요.",
+"star": false,
+"cases": [
+"5-5 Cavalli"
+],
+"wrong": [
+{
+"said": "the jawbone cannot heal after remove a tooth",
+"why": "단정 ✕",
+"type": "판단·답하기",
+"round": "영 1회",
+"case": "5-5 Cavalli",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "h155478e7c3",
+"en": "I'd recommend having it done here.",
+"ko": "여기서 치료받으시길 권해 드려요.",
+"star": false,
+"cases": [
+"5-5 Cavalli"
+],
+"wrong": [
+{
+"said": "I recommend you to have the treatment here",
+"why": "recommend you to ✕",
+"type": "문법(동사 패턴)",
+"round": "영 1회",
+"case": "5-5 Cavalli",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "h3a6bd51f0e",
+"en": "★ Your top jaw needs a special impression technique.",
+"ko": "위턱은 특별한 인상 채득 방법이 필요해요.",
+"star": true,
+"cases": [
+"5-5 Cavalli"
+],
+"wrong": [
+{
+"said": "it need a special mold technique",
+"why": "★ 문장",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "5-5 Cavalli",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "h466f60d69d",
+"en": "★ How do you feel about those teeth?",
+"ko": "그 치아들에 대해 어떻게 생각하세요?",
+"star": true,
+"cases": [
+"5-5 Cavalli"
+],
+"wrong": [
+{
+"said": "are you aware that is it wobbly?",
+"why": "판단 질문 ✕",
+"type": "판단·답하기",
+"round": "영 2회",
+"case": "5-5 Cavalli",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "hef1b1bba94",
+"en": "You may want to consider removing it.",
+"ko": "빼는 것도 고려해 보시면 좋겠어요.",
+"star": false,
+"cases": [
+"5-5 Cavalli"
+],
+"wrong": [
+{
+"said": "Take consider, please take considering to remove it",
+"why": "consider + -ing",
+"type": "뜻·표현",
+"round": "영 2회",
+"case": "5-5 Cavalli",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "h849176e746",
+"en": "Are you aware that dentures need regular check-ups?",
+"ko": "틀니도 정기 검진이 필요하다는 거 알고 계셨어요?",
+"star": false,
+"cases": [
+"5-5 Cavalli"
+],
+"wrong": [
+{
+"said": "do you aware that every dental treatment need a regular checkup",
+"why": "be동사",
+"type": "문법",
+"round": "영 2회",
+"case": "5-5 Cavalli",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "he3f5769cd0",
+"en": "A tooth could fall off the denture.",
+"ko": "틀니에서 치아가 떨어질 수 있어요.",
+"star": false,
+"cases": [
+"5-5 Cavalli"
+],
+"wrong": [
+{
+"said": "the teeth could be fall out",
+"why": "could + 동사원형",
+"type": "문법",
+"round": "영 2회",
+"case": "5-5 Cavalli",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "h22626d54ca",
+"en": "I just want to help you decide.",
+"ko": "결정하시는 걸 돕고 싶을 뿐이에요.",
+"star": false,
+"cases": [
+"5-5 Cavalli"
+],
+"wrong": [
+{
+"said": "I just let you know to help you to make a decision",
+"why": "간결",
+"type": "뜻·표현",
+"round": "영 2회",
+"case": "5-5 Cavalli",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "hde65f1e2c7",
+"en": "How did it break?",
+"ko": "어떻게 깨졌어요?",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "How did you broke it",
+"why": "did + 동사원형",
+"type": "문법",
+"round": "영 1회",
+"case": "5-4 Smart",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "h8a554c2f51",
+"en": "Why would you like a new denture?",
+"ko": "왜 새 틀니를 원하세요?",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "why do you make a new denture?",
+"why": "시제 · 뜻",
+"type": "문법",
+"round": "영 1회",
+"case": "5-4 Smart",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "h487631fc5a",
+"en": "It makes you look older.",
+"ko": "나이 들어 보이게 해요.",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "Your old denture has the not good looking",
+"why": "문장 구조",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "5-4 Smart",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "h6ef0098bad",
+"en": "I'm sorry to hear that.",
+"ko": "그 말씀을 들으니 안타까워요.",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "Oh, sorry for hear the...",
+"why": "to hear",
+"type": "문법",
+"round": "영 1회",
+"case": "5-4 Smart",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "h7970db3080",
+"en": "We call this denture stomatitis.",
+"ko": "이걸 의치성 구내염이라고 해요.",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "we can call it as denture stomatitis",
+"why": "call A B, as ✕",
+"type": "문법",
+"round": "영 1회",
+"case": "5-4 Smart",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "hd533036c9d",
+"en": "Please put a towel in the sink first.",
+"ko": "세면대에 수건을 먼저 깔아 주세요.",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "please cleaning it with a towel underneath",
+"why": "please + 동사원형 · 자료 문장",
+"type": "문법",
+"round": "영 1회",
+"case": "5-4 Smart",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "hc9e6aad8db",
+"en": "What were you doing when you dropped it?",
+"ko": "떨어뜨렸을 때 뭘 하고 계셨어요?",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "What were you do when you dropped it?",
+"why": "진행형",
+"type": "문법",
+"round": "영 2회",
+"case": "5-4 Smart",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "ha941c06331",
+"en": "Your gum can grow extra folds.",
+"ko": "잇몸이 겹겹이 자랄 수 있어요.",
+"star": false,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "The gum is grow and grumpy",
+"why": "is + 동사원형 ✕",
+"type": "문법",
+"round": "영 2회",
+"case": "5-4 Smart",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "hae326eb19a",
+"en": "★ Let's start with some Vaseline.",
+"ko": "바세린부터 발라 봐요.",
+"star": true,
+"cases": [
+"5-4 Smart"
+],
+"wrong": [
+{
+"said": "I will give you a Vaseline",
+"why": "★ 자료 문장",
+"type": "뜻·표현",
+"round": "영 2회",
+"case": "5-4 Smart",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "hbd5765038f",
+"en": "Let me explain how diabetes affects your gums.",
+"ko": "당뇨가 잇몸에 어떤 영향을 주는지 설명해 드릴게요.",
+"star": false,
+"cases": [
+"5-3 Naseem"
+],
+"wrong": [
+{
+"said": "I want to explain you about the diabetes",
+"why": "explain + 사람 ✕",
+"type": "문법(동사 패턴)",
+"round": "영 1회",
+"case": "5-3 Naseem",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "he33cedbb9d",
+"en": "What made you decide to replace it now?",
+"ko": "왜 지금 바꾸기로 하셨어요?",
+"star": false,
+"cases": [
+"5-3 Naseem"
+],
+"wrong": [
+{
+"said": "why do you want replace it now?",
+"why": "to 빠짐",
+"type": "빠진 내용",
+"round": "영 1회",
+"case": "5-3 Naseem",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "h6520cd4de2",
+"en": "Do the teeth next to the gaps hurt?",
+"ko": "빈 곳 옆 치아가 아프세요?",
+"star": false,
+"cases": [
+"5-3 Naseem"
+],
+"wrong": [
+{
+"said": "do you have any pain or discomfort on the tooths",
+"why": "teeth 복수형",
+"type": "문법",
+"round": "영 1회",
+"case": "5-3 Naseem",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "h7e18f373cb",
+"en": "★ The government runs a lot of programs.",
+"ko": "정부에서 하는 프로그램이 많아요.",
+"star": true,
+"cases": [
+"5-3 Naseem"
+],
+"wrong": [
+{
+"said": "government has so many programs",
+"why": "★ 문장",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "5-3 Naseem",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "he090e600b8",
+"en": "It is only for a few weeks.",
+"ko": "몇 주 동안만이에요.",
+"star": false,
+"cases": [
+"5-3 Naseem"
+],
+"wrong": [
+{
+"said": "it is temporary for some few weeks",
+"why": "some few ✕",
+"type": "문법",
+"round": "영 1회",
+"case": "5-3 Naseem",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "hd8c4740a53",
+"en": "Can I ask why you'd like implants?",
+"ko": "왜 임플란트를 원하시는지 여쭤봐도 될까요?",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "Can I ask why do you want implant?",
+"why": "간접의문문 어순",
+"type": "문법",
+"round": "영 1회",
+"case": "5-2 Heart valve",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "h1d80278920",
+"en": "That's good to hear.",
+"ko": "다행이네요.",
+"star": false,
+"cases": [
+"6-2 Caldarini",
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "That's good to hear that.",
+"why": "that 중복 (5-2와 같은 실수)",
+"type": "문법",
+"round": "영 1회",
+"case": "6-2 Caldarini",
+"time": "1:47.7",
+"date": "2026-12-06"
+},
+{
+"said": "that's good to hear that",
+"why": "that 중복",
+"type": "문법",
+"round": "영 1회",
+"case": "5-2 Heart valve",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-06"
+},
+{
+"id": "h0b952e4752",
+"en": "Do you grind or clench your teeth?",
+"ko": "이를 갈거나 꽉 무세요?",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "do you grind or clench your mouth, teeth?",
+"why": "목적어",
+"type": "문법",
+"round": "영 1회",
+"case": "5-2 Heart valve",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "hd4db73cba2",
+"en": "Your specialist will decide.",
+"ko": "전문의가 결정할 거예요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "your specialist do it",
+"why": "시제",
+"type": "문법",
+"round": "영 1회",
+"case": "5-2 Heart valve",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "he6ab8cb621",
+"en": "★ Let's find out together if implants are right for you.",
+"ko": "임플란트가 맞는지 같이 알아봐요.",
+"star": true,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "check if you are right person to have an implant",
+"why": "환자를 심사하는 말 → never-say",
+"type": "판단·답하기",
+"round": "영 1회",
+"case": "5-2 Heart valve",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "ha6c6064928",
+"en": "This medicine can make you bleed more after surgery.",
+"ko": "이 약 때문에 수술 뒤 피가 더 날 수 있어요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "it may irritate the stopping blood bleeding",
+"why": "뜻 불분명",
+"type": "뜻·표현",
+"round": "영 2회",
+"case": "5-2 Heart valve",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "h5fa8f472be",
+"en": "★ Your health is much more important than replacing your teeth.",
+"ko": "치아를 바꾸는 것보다 건강이 훨씬 더 중요해요.",
+"star": true,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "it is important that more important your body than the replacing the teeth",
+"why": "문장 구조",
+"type": "뜻·표현",
+"round": "영 2회",
+"case": "5-2 Heart valve",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "h793a839737",
+"en": "Take two grams of amoxicillin one hour before.",
+"ko": "한 시간 전에 아목시실린 2그램을 드세요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "take two gram of amoxicillin before one hour of surgery",
+"why": "어순",
+"type": "문법",
+"round": "영 2회",
+"case": "5-2 Heart valve",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "h6741ca8a53",
+"en": "Did your doctor mention any precautions for dental treatment?",
+"ko": "의사 선생님이 치과 치료 때 주의할 점을 말씀하셨나요?",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "does your doctor told you that the risk of dental treatment?",
+"why": "★ 문장 · 시제",
+"type": "문법",
+"round": "영 3회",
+"case": "5-2 Heart valve",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "hb264f629c0",
+"en": "Before I explain today's plan…",
+"ko": "오늘 계획을 설명해 드리기 전에…",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "Before explaining you the today's plan",
+"why": "explain + 사람 ✕ · the 빼기",
+"type": "문법(동사 패턴)",
+"round": "영 3회",
+"case": "5-2 Heart valve",
+"time": "",
+"date": "2026-12-03"
+}
+],
+"added": "2026-12-03",
+"seen": "2026-12-03"
+},
+{
+"id": "h902e7cee83",
+"en": "Is anything else worrying you about your mouth?",
+"ko": "입에 대해 다른 걱정은 없으세요?",
+"star": false,
+"cases": [
+"5-1 Ken"
+],
+"wrong": [
+{
+"said": "do you have another worries about your oral health?",
+"why": "another + 복수 ✕",
+"type": "문법",
+"round": "영 1회",
+"case": "5-1 Ken",
+"time": "",
+"date": "2026-12-02"
+}
+],
+"added": "2026-12-02",
+"seen": "2026-12-02"
+},
+{
+"id": "h249d4196ec",
+"en": "An X-ray is a flat picture. One root filling looks a bit short.",
+"ko": "엑스레이는 평면 사진이에요. 신경치료 하나가 조금 짧아 보여요.",
+"star": false,
+"cases": [
+"5-1 Ken"
+],
+"wrong": [
+{
+"said": "it is 2D image, so I'm not sure if there is a problem or not",
+"why": "자신감",
+"type": "문법",
+"round": "영 1회",
+"case": "5-1 Ken",
+"time": "",
+"date": "2026-12-02"
+}
+],
+"added": "2026-12-02",
+"seen": "2026-12-02"
+},
+{
+"id": "h686e5c99cd",
+"en": "No, it is a different tooth. It is the crowned tooth behind the gap.",
+"ko": "아니요, 다른 치아예요. 빈 곳 뒤에 크라운 씌운 치아예요.",
+"star": false,
+"cases": [
+"5-1 Ken"
+],
+"wrong": [
+{
+"said": "Uh, is the tooth that has a metal cap on it",
+"why": "질문에 맞는 답",
+"type": "판단·답하기",
+"round": "영 1회",
+"case": "5-1 Ken",
+"time": "",
+"date": "2026-12-02"
+}
+],
+"added": "2026-12-02",
+"seen": "2026-12-02"
+},
+{
+"id": "h0e9a3b3522",
+"en": "★ High cholesterol and gum disease make each other worse.",
+"ko": "고지혈증과 잇몸병은 서로를 더 나쁘게 해요.",
+"star": true,
+"cases": [
+"5-1 Ken"
+],
+"wrong": [
+{
+"said": "it can irritate our body",
+"why": "쉬운 ★ 문장",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "5-1 Ken",
+"time": "",
+"date": "2026-12-02"
+}
+],
+"added": "2026-12-02",
+"seen": "2026-12-02"
+},
+{
+"id": "h47706c6345",
+"en": "We will think about your age and health then.",
+"ko": "그때 나이와 건강 상태를 같이 고려할게요.",
+"star": false,
+"cases": [
+"5-1 Ken"
+],
+"wrong": [
+{
+"said": "with considering to your age",
+"why": "문법",
+"type": "문법",
+"round": "영 1회",
+"case": "5-1 Ken",
+"time": "",
+"date": "2026-12-02"
+}
+],
+"added": "2026-12-02",
+"seen": "2026-12-02"
+},
+{
+"id": "h9d11c26da7",
+"en": "One of these has happened.",
+"ko": "그중 하나가 생겼어요.",
+"star": false,
+"cases": [
+"4-9 Singh"
+],
+"wrong": [
+{
+"said": "one of it happen now",
+"why": "주어 · 시제",
+"type": "문법",
+"round": "영 1회",
+"case": "4-9 Singh",
+"time": "",
+"date": "2026-12-02"
+}
+],
+"added": "2026-12-02",
+"seen": "2026-12-02"
+},
+{
+"id": "h9ac6b68af5",
+"en": "I'm sorry this happened.",
+"ko": "이런 일이 생겨 죄송해요.",
+"star": false,
+"cases": [
+"4-9 Singh"
+],
+"wrong": [
+{
+"said": "I'm sorry to that happened now",
+"why": "문장 구조",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "4-9 Singh",
+"time": "",
+"date": "2026-12-02"
+}
+],
+"added": "2026-12-02",
+"seen": "2026-12-02"
+},
+{
+"id": "h03a5ed7b89",
+"en": "I can remove the root today.",
+"ko": "오늘 뿌리를 빼 드릴 수 있어요.",
+"star": false,
+"cases": [
+"4-9 Singh"
+],
+"wrong": [
+{
+"said": "remove this to- root by me here today",
+"why": "어순",
+"type": "문법",
+"round": "영 1회",
+"case": "4-9 Singh",
+"time": "",
+"date": "2026-12-02"
+}
+],
+"added": "2026-12-02",
+"seen": "2026-12-02"
+},
+{
+"id": "h5cc42c0317",
+"en": "We can leave it there.",
+"ko": "그대로 둘 수도 있어요.",
+"star": false,
+"cases": [
+"4-9 Singh"
+],
+"wrong": [
+{
+"said": "we can s- stay it there",
+"why": "leave",
+"type": "문법",
+"round": "영 1회",
+"case": "4-9 Singh",
+"time": "",
+"date": "2026-12-02"
+}
+],
+"added": "2026-12-02",
+"seen": "2026-12-02"
+},
+{
+"id": "h9497010793",
+"en": "I can't give an exact number.",
+"ko": "정확한 숫자는 말씀드리기 어려워요.",
+"star": false,
+"cases": [
+"4-9 Singh"
+],
+"wrong": [
+{
+"said": "I cannot for sure, so I will look it up",
+"why": "숫자 약속 안 하기",
+"type": "판단·답하기",
+"round": "영 1회",
+"case": "4-9 Singh",
+"time": "",
+"date": "2026-12-02"
+}
+],
+"added": "2026-12-02",
+"seen": "2026-12-02"
+},
+{
+"id": "h69774cc181",
+"en": "Yes. The risks are the same.",
+"ko": "네. 위험은 똑같아요.",
+"star": false,
+"cases": [
+"4-9 Singh"
+],
+"wrong": [
+{
+"said": "No, because it is same procedure",
+"why": "질문에 맞는 답",
+"type": "판단·답하기",
+"round": "영 1회",
+"case": "4-9 Singh",
+"time": "",
+"date": "2026-12-02"
+}
+],
+"added": "2026-12-02",
+"seen": "2026-12-02"
+},
+{
+"id": "h66003ec978",
+"en": "It cannot heal on its own.",
+"ko": "저절로 낫지 않아요.",
+"star": false,
+"cases": [
+"4-8 Terry"
+],
+"wrong": [
+{
+"said": "it cannot heal its own",
+"why": "heal on its own",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "4-8 Terry",
+"time": "",
+"date": "2026-12-02"
+}
+],
+"added": "2026-12-02",
+"seen": "2026-12-02"
+},
+{
+"id": "h7de7aba55f",
+"en": "The area around the root tip is swollen.",
+"ko": "뿌리 끝 주변이 부어 있어요.",
+"star": false,
+"cases": [
+"4-8 Terry"
+],
+"wrong": [
+{
+"said": "there will be a inflammation",
+"why": "쉬운 말",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "4-8 Terry",
+"time": "",
+"date": "2026-12-02"
+}
+],
+"added": "2026-12-02",
+"seen": "2026-12-02"
+},
+{
+"id": "h6eaca9c308",
+"en": "In the past, it was hard to see a dentist.",
+"ko": "예전에는 치과에 가기가 어려웠죠.",
+"star": false,
+"cases": [
+"4-8 Terry"
+],
+"wrong": [
+{
+"said": "back then, there is no chance to visit the dentist",
+"why": "과거 시제",
+"type": "문법",
+"round": "영 1회",
+"case": "4-8 Terry",
+"time": "",
+"date": "2026-12-02"
+}
+],
+"added": "2026-12-02",
+"seen": "2026-12-02"
+},
+{
+"id": "hd4fe1dc0c7",
+"en": "I put in a small sponge and a few stitches.",
+"ko": "작은 스펀지와 몇 바늘 꿰맸어요.",
+"star": false,
+"cases": [
+"4-8 Terry"
+],
+"wrong": [
+{
+"said": "with I put some gelatin sponge, and I will give you a stitch",
+"why": "문법 · 용어",
+"type": "문법",
+"round": "영 1회",
+"case": "4-8 Terry",
+"time": "",
+"date": "2026-12-02"
+}
+],
+"added": "2026-12-02",
+"seen": "2026-12-02"
+},
+{
+"id": "he4bbadf703",
+"en": "We treat every patient as if they could be infected.",
+"ko": "저희는 모든 환자를 감염 가능성이 있다고 보고 똑같이 대해요.",
+"star": false,
+"cases": [
+"4-8 Terry"
+],
+"wrong": [
+{
+"said": "we treat every patient can get infected",
+"why": "문장 구조",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "4-8 Terry",
+"time": "",
+"date": "2026-12-02"
+}
+],
+"added": "2026-12-02",
+"seen": "2026-12-02"
+},
+{
+"id": "hb5ed44d153",
+"en": "I can't promise, but…",
+"ko": "약속은 못 드리지만…",
+"star": false,
+"cases": [
+"4-8 Terry"
+],
+"wrong": [
+{
+"said": "I'm not sure for sure",
+"why": "중복 · 자신감",
+"type": "문법",
+"round": "영 1회",
+"case": "4-8 Terry",
+"time": "",
+"date": "2026-12-02"
+}
+],
+"added": "2026-12-02",
+"seen": "2026-12-02"
+},
+{
+"id": "h072880fd0d",
+"en": "I see you smoke about fifteen a day, and stopped three days ago. Is that right?",
+"ko": "하루 15개비쯤 피우시다가 3일 전에 끊으셨군요. 맞으세요?",
+"star": false,
+"cases": [
+"4-7 Crockett"
+],
+"wrong": [
+{
+"said": "I can see that you smoke and start to smoking a little bit and do drink alcohol",
+"why": "음주를 단정한 것처럼 들림",
+"type": "판단·답하기",
+"round": "영 1회",
+"case": "4-7 Crockett",
+"time": "",
+"date": "2026-11-29"
+}
+],
+"added": "2026-11-29",
+"seen": "2026-11-29"
+},
+{
+"id": "hd532f28291",
+"en": "Is the pain different from before the tooth came out?",
+"ko": "이를 빼기 전과 통증이 달라요?",
+"star": false,
+"cases": [
+"4-7 Crockett"
+],
+"wrong": [
+{
+"said": "is the pain has changed before and after tooth removal?",
+"why": "문법",
+"type": "문법",
+"round": "영 1회",
+"case": "4-7 Crockett",
+"time": "",
+"date": "2026-11-29"
+}
+],
+"added": "2026-11-29",
+"seen": "2026-11-29"
+},
+{
+"id": "h16d9629b52",
+"en": "★ I'd encourage you to talk to your dentist about it.",
+"ko": "그 치과의사와 직접 얘기해 보시길 권해 드려요.",
+"star": true,
+"cases": [
+"4-7 Crockett"
+],
+"wrong": [
+{
+"said": "Usually contact them directly is the first and the most effective way to communicate them",
+"why": "문법 + ★",
+"type": "문법",
+"round": "영 1회",
+"case": "4-7 Crockett",
+"time": "",
+"date": "2026-11-29"
+}
+],
+"added": "2026-11-29",
+"seen": "2026-11-29"
+},
+{
+"id": "h4365012703",
+"en": "You have every right to make a complaint.",
+"ko": "불만을 제기하실 권리가 충분히 있어요.",
+"star": false,
+"cases": [
+"4-7 Crockett"
+],
+"wrong": [
+{
+"said": "you have every right to claim a report",
+"why": "쓰지 않는 표현",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "4-7 Crockett",
+"time": "",
+"date": "2026-11-29"
+}
+],
+"added": "2026-11-29",
+"seen": "2026-11-29"
+},
+{
+"id": "h4e5d9eda4b",
+"en": "the teeth next to it",
+"ko": "그 옆 치아들",
+"star": false,
+"cases": [
+"4-7 Crockett"
+],
+"wrong": [
+{
+"said": "the remnant tooth",
+"why": "뜻 불분명",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "4-7 Crockett",
+"time": "",
+"date": "2026-11-29"
+}
+],
+"added": "2026-11-29",
+"seen": "2026-11-29"
+},
+{
+"id": "hae14d5fdd9",
+"en": "I recommend you see your GP.",
+"ko": "GP를 만나 보시길 권해요.",
+"star": false,
+"cases": [
+"5-4 Smart",
+"4-7 Crockett"
+],
+"wrong": [
+{
+"said": "I recommend you to visit your GP",
+"why": "recommend you to ✕",
+"type": "문법(동사 패턴)",
+"round": "영 2회",
+"case": "5-4 Smart",
+"time": "",
+"date": "2026-12-03"
+},
+{
+"said": "I recommend you to visit your GP",
+"why": "recommend you to ✕",
+"type": "문법(동사 패턴)",
+"round": "영 1회",
+"case": "4-7 Crockett",
+"time": "",
+"date": "2026-11-29"
+}
+],
+"added": "2026-11-29",
+"seen": "2026-12-03"
+},
+{
+"id": "h5ab9b59c32",
+"en": "★ Has the swelling changed in size?",
+"ko": "부기 크기가 달라졌어요?",
+"star": true,
+"cases": [
+"4-6 James"
+],
+"wrong": [
+{
+"said": "Is the swelling getting worse? The size and extent",
+"why": "★ 문장",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "4-6 James",
+"time": "",
+"date": "2026-11-27"
+}
+],
+"added": "2026-11-27",
+"seen": "2026-11-27"
+},
+{
+"id": "hbeefcee31b",
+"en": "Who started it, and why do you take it?",
+"ko": "누가 처방했고, 왜 드세요?",
+"star": false,
+"cases": [
+"4-6 James"
+],
+"wrong": [
+{
+"said": "who did you give it and why do you take it?",
+"why": "문법",
+"type": "문법",
+"round": "영 1회",
+"case": "4-6 James",
+"time": "",
+"date": "2026-11-27"
+}
+],
+"added": "2026-11-27",
+"seen": "2026-11-27"
+},
+{
+"id": "h77ba023a24",
+"en": "Aspirin stops the blood from clotting, so it oozes for longer.",
+"ko": "아스피린은 피가 굳는 걸 막아요. 그래서 피가 더 오래 스며 나와요.",
+"star": false,
+"cases": [
+"4-6 James"
+],
+"wrong": [
+{
+"said": "aspirin s-stop the blood clot formed",
+"why": "문법",
+"type": "문법",
+"round": "영 1회",
+"case": "4-6 James",
+"time": "",
+"date": "2026-11-27"
+}
+],
+"added": "2026-11-27",
+"seen": "2026-11-27"
+},
+{
+"id": "hb3ecba380a",
+"en": "It would be out of pocket for you.",
+"ko": "본인 부담이 될 거예요.",
+"star": false,
+"cases": [
+"4-6 James"
+],
+"wrong": [
+{
+"said": "it will be out of, out of pocket of yours",
+"why": "표현",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "4-6 James",
+"time": "",
+"date": "2026-11-27"
+}
+],
+"added": "2026-11-27",
+"seen": "2026-11-27"
+},
+{
+"id": "ha1c95c4990",
+"en": "I can't tell you for sure.",
+"ko": "확실하게는 말씀드리기 어려워요.",
+"star": false,
+"cases": [
+"4-6 James"
+],
+"wrong": [
+{
+"said": "I cannot sure for sure yet",
+"why": "문법",
+"type": "문법",
+"round": "영 1회",
+"case": "4-6 James",
+"time": "",
+"date": "2026-11-27"
+}
+],
+"added": "2026-11-27",
+"seen": "2026-11-27"
+},
+{
+"id": "h7c0da31c86",
+"en": "I will avoid using the needle many times.",
+"ko": "주사를 여러 번 놓지 않도록 할게요.",
+"star": false,
+"cases": [
+"4-6 James"
+],
+"wrong": [
+{
+"said": "I will not give here and there numbing injection",
+"why": "어색함",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "4-6 James",
+"time": "",
+"date": "2026-11-27"
+}
+],
+"added": "2026-11-27",
+"seen": "2026-11-27"
+},
+{
+"id": "h3580ae1161",
+"en": "Did your surgeon say you need antibiotics for dental treatment?",
+"ko": "외과 선생님이 치과 치료 때 항생제가 필요하다고 하셨어요?",
+"star": false,
+"cases": [
+"4-5 Mark"
+],
+"wrong": [
+{
+"said": "does your surgeon talk to that you need antibiotic",
+"why": "문법",
+"type": "문법",
+"round": "영 1회",
+"case": "4-5 Mark",
+"time": "",
+"date": "2026-11-26"
+}
+],
+"added": "2026-11-26",
+"seen": "2026-11-26"
+},
+{
+"id": "h0443d4dd9d",
+"en": "Long steroid use makes it harder for your body to cope with stress.",
+"ko": "스테로이드를 오래 쓰면 몸이 스트레스를 견디기 어려워져요.",
+"star": false,
+"cases": [
+"4-5 Mark"
+],
+"wrong": [
+{
+"said": "steroid can reduce the resistance of stress of our body",
+"why": "어색함",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "4-5 Mark",
+"time": "",
+"date": "2026-11-26"
+}
+],
+"added": "2026-11-26",
+"seen": "2026-11-26"
+},
+{
+"id": "h8bb80d0852",
+"en": "someone to stay with you all day",
+"ko": "하루 종일 곁에 있어 줄 사람",
+"star": false,
+"cases": [
+"4-5 Mark"
+],
+"wrong": [
+{
+"said": "someone who care you about 24 hours",
+"why": "문법",
+"type": "문법",
+"round": "영 1회",
+"case": "4-5 Mark",
+"time": "",
+"date": "2026-11-26"
+}
+],
+"added": "2026-11-26",
+"seen": "2026-11-26"
+},
+{
+"id": "haf78c702ad",
+"en": "options to help you relax",
+"ko": "긴장을 푸는 데 도움이 되는 방법들",
+"star": false,
+"cases": [
+"4-5 Mark"
+],
+"wrong": [
+{
+"said": "options to reduce the anxious",
+"why": "품사",
+"type": "문법",
+"round": "영 1회",
+"case": "4-5 Mark",
+"time": "",
+"date": "2026-11-26"
+}
+],
+"added": "2026-11-26",
+"seen": "2026-11-26"
+},
+{
+"id": "hde9c84ea66",
+"en": "avoid hard food for 24 hours",
+"ko": "24시간 동안 딱딱한 음식은 피하기",
+"star": false,
+"cases": [
+"4-5 Mark"
+],
+"wrong": [
+{
+"said": "avoid the hard and harsh food 24 hour",
+"why": "for 빠짐",
+"type": "빠진 내용",
+"round": "영 1회",
+"case": "4-5 Mark",
+"time": "",
+"date": "2026-11-26"
+}
+],
+"added": "2026-11-26",
+"seen": "2026-11-26"
+},
+{
+"id": "hcb7b6dbfe7",
+"en": "Who prescribed it?",
+"ko": "누가 처방했어요?",
+"star": false,
+"cases": [
+"4-4 Amara"
+],
+"wrong": [
+{
+"said": "who prescribed to this one?",
+"why": "to ✕",
+"type": "문법",
+"round": "영 1회",
+"case": "4-4 Amara",
+"time": "",
+"date": "2026-11-26"
+}
+],
+"added": "2026-11-26",
+"seen": "2026-11-26"
+},
+{
+"id": "hd0dcbb46f1",
+"en": "Have you had a tooth out before?",
+"ko": "전에 이를 뺀 적 있으세요?",
+"star": false,
+"cases": [
+"4-4 Amara"
+],
+"wrong": [
+{
+"said": "is it your first time to take out the tooth?",
+"why": "어색한 구조",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "4-4 Amara",
+"time": "",
+"date": "2026-11-26"
+}
+],
+"added": "2026-11-26",
+"seen": "2026-11-26"
+},
+{
+"id": "h5490226610",
+"en": "★ Use it 20 minutes on, 20 minutes off.",
+"ko": "20분 대고, 20분 떼세요.",
+"star": true,
+"cases": [
+"4-4 Amara"
+],
+"wrong": [
+{
+"said": "Put it in twenty minute and put it off twenty minute",
+"why": "★ 문장",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "4-4 Amara",
+"time": "",
+"date": "2026-11-26"
+}
+],
+"added": "2026-11-26",
+"seen": "2026-11-26"
+},
+{
+"id": "h043fe2f160",
+"en": "any bleeding that worries you",
+"ko": "걱정되는 출혈이 있으면",
+"star": false,
+"cases": [
+"4-4 Amara"
+],
+"wrong": [
+{
+"said": "bleeding causes you, uh, you irritate",
+"why": "뜻이 바뀜",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "4-4 Amara",
+"time": "",
+"date": "2026-11-26"
+}
+],
+"added": "2026-11-26",
+"seen": "2026-11-26"
+},
+{
+"id": "hc0fd372877",
+"en": "Panadol is usually enough.",
+"ko": "보통 파나돌이면 충분해요.",
+"star": false,
+"cases": [
+"4-4 Amara"
+],
+"wrong": [
+{
+"said": "Panadol was enough… there were not a big pain",
+"why": "시제",
+"type": "문법",
+"round": "영 1회",
+"case": "4-4 Amara",
+"time": "",
+"date": "2026-11-26"
+}
+],
+"added": "2026-11-26",
+"seen": "2026-11-26"
+},
+{
+"id": "h374f966720",
+"en": "I'd like to check your gums every three months.",
+"ko": "3개월마다 잇몸을 봐 드리고 싶어요.",
+"star": false,
+"cases": [
+"4-4 Amara"
+],
+"wrong": [
+{
+"said": "I strongly recommend you to review every three months",
+"why": "recommend you to ✕",
+"type": "문법(동사 패턴)",
+"round": "영 1회",
+"case": "4-4 Amara",
+"time": "",
+"date": "2026-11-26"
+}
+],
+"added": "2026-11-26",
+"seen": "2026-11-26"
+},
+{
+"id": "h6b522ebc06",
+"en": "★ Have you had a tooth removed before?",
+"ko": "전에 이를 뺀 적 있으세요?",
+"star": true,
+"cases": [
+"4-3 McKenzie"
+],
+"wrong": [
+{
+"said": "it is your first time to taken out a tooth",
+"why": "문법 · 단정하지 않기",
+"type": "판단·답하기",
+"round": "영 1회",
+"case": "4-3 McKenzie",
+"time": "",
+"date": "2026-11-25"
+}
+],
+"added": "2026-11-25",
+"seen": "2026-11-25"
+},
+{
+"id": "h7067db1aeb",
+"en": "I recommend taking the tooth out.",
+"ko": "이를 빼시길 권해요.",
+"star": false,
+"cases": [
+"4-3 McKenzie"
+],
+"wrong": [
+{
+"said": "I recommend a tooth removed",
+"why": "문법",
+"type": "문법",
+"round": "영 1회",
+"case": "4-3 McKenzie",
+"time": "",
+"date": "2026-11-25"
+}
+],
+"added": "2026-11-25",
+"seen": "2026-11-25"
+},
+{
+"id": "hceb36a0e62",
+"en": "Smoking can pull the clot out.",
+"ko": "담배를 피우면 피딱지가 빠질 수 있어요.",
+"star": false,
+"cases": [
+"4-3 McKenzie"
+],
+"wrong": [
+{
+"said": "it can get the blood out of the socket",
+"why": "피 → 피딱지",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "4-3 McKenzie",
+"time": "",
+"date": "2026-11-25"
+}
+],
+"added": "2026-11-25",
+"seen": "2026-11-25"
+},
+{
+"id": "hc649ffe4ad",
+"en": "bleeding, swelling, or an infection",
+"ko": "출혈, 부기, 또는 감염",
+"star": false,
+"cases": [
+"4-3 McKenzie"
+],
+"wrong": [
+{
+"said": "some after infection can be happened",
+"why": "수동형 ✕",
+"type": "문법",
+"round": "영 1회",
+"case": "4-3 McKenzie",
+"time": "",
+"date": "2026-11-25"
+}
+],
+"added": "2026-11-25",
+"seen": "2026-11-25"
+},
+{
+"id": "h481e5fbff2",
+"en": "It's not common, but I want you to know.",
+"ko": "흔하진 않지만 알고 계셨으면 해요.",
+"star": false,
+"cases": [
+"4-3 McKenzie"
+],
+"wrong": [
+{
+"said": "It is very not common, so I just tell you before it",
+"why": "문법",
+"type": "문법",
+"round": "영 1회",
+"case": "4-3 McKenzie",
+"time": "",
+"date": "2026-11-25"
+}
+],
+"added": "2026-11-25",
+"seen": "2026-11-25"
+},
+{
+"id": "h4b54ea118b",
+"en": "discuss ways to replace it",
+"ko": "대체 방법 의논하기",
+"star": false,
+"cases": [
+"4-3 McKenzie"
+],
+"wrong": [
+{
+"said": "discuss about the replacing options",
+"why": "discuss + about ✕",
+"type": "문법(동사 패턴)",
+"round": "영 1회",
+"case": "4-3 McKenzie",
+"time": "",
+"date": "2026-11-25"
+}
+],
+"added": "2026-11-25",
+"seen": "2026-11-25"
+},
+{
+"id": "hde9b55fd0a",
+"en": "Let me sit you up.",
+"ko": "의자를 세워 드릴게요.",
+"star": false,
+"cases": [
+"4-2 Espito"
+],
+"wrong": [
+{
+"said": "Let me sit up",
+"why": "내가 앉는다는 뜻이 됨",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "4-2 Espito",
+"time": "",
+"date": "2026-11-25"
+}
+],
+"added": "2026-11-25",
+"seen": "2026-11-25"
+},
+{
+"id": "hbe6a4f8205",
+"en": "★ I am sure you heard that sound earlier.",
+"ko": "아까 그 소리 들으셨을 거예요.",
+"star": true,
+"cases": [
+"4-2 Espito"
+],
+"wrong": [
+{
+"said": "I think you may heard some sounds",
+"why": "may heard ✕",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "4-2 Espito",
+"time": "",
+"date": "2026-11-25"
+}
+],
+"added": "2026-11-25",
+"seen": "2026-11-25"
+},
+{
+"id": "h948751ef7d",
+"en": "Do you remember we talked about possible complications before we started?",
+"ko": "시작하기 전에 생길 수 있는 합병증 얘기했던 거 기억나세요?",
+"star": false,
+"cases": [
+"4-2 Espito"
+],
+"wrong": [
+{
+"said": "we discuss about the possible complication before we proceed?",
+"why": "discuss about ✕ · 과거형",
+"type": "문법(동사 패턴)",
+"round": "영 1회",
+"case": "4-2 Espito",
+"time": "",
+"date": "2026-11-25"
+}
+],
+"added": "2026-11-25",
+"seen": "2026-11-25"
+},
+{
+"id": "heb9ad54e43",
+"en": "I will go ahead.",
+"ko": "계속 진행할게요.",
+"star": false,
+"cases": [
+"4-2 Espito"
+],
+"wrong": [
+{
+"said": "I will proceed it",
+"why": "proceed는 목적어 ✕",
+"type": "문법",
+"round": "영 1회",
+"case": "4-2 Espito",
+"time": "",
+"date": "2026-11-25"
+}
+],
+"added": "2026-11-25",
+"seen": "2026-11-25"
+},
+{
+"id": "h1b922e7e50",
+"en": "Leaving the infection there is riskier.",
+"ko": "감염을 그대로 두는 게 더 위험해요.",
+"star": false,
+"cases": [
+"4-2 Espito"
+],
+"wrong": [
+{
+"said": "leaving the infection left is not a good way",
+"why": "어색함",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "4-2 Espito",
+"time": "",
+"date": "2026-11-25"
+}
+],
+"added": "2026-11-25",
+"seen": "2026-11-25"
+},
+{
+"id": "h8b2a4b9622",
+"en": "Please do not rinse for 24 hours.",
+"ko": "24시간 동안 입을 헹구지 마세요.",
+"star": false,
+"cases": [
+"4-2 Espito"
+],
+"wrong": [
+{
+"said": "please don't rinse 24 hours",
+"why": "for 빠짐",
+"type": "빠진 내용",
+"round": "영 1회",
+"case": "4-2 Espito",
+"time": "",
+"date": "2026-11-25"
+}
+],
+"added": "2026-11-25",
+"seen": "2026-11-25"
+}
+]
+}
