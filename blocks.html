@@ -3313,7 +3313,7 @@ function runKr(caseId, from){
     bar(1);
     const first = SECS.find(x => x.caseId === c.id && x.idx === 0);
     const btns = [{ label:"목록으로", cls:"sec", go:quit }, { label:"다시", cls:"sec", go:() => runKr(c.id, R.krFrom) }];
-    if(first) btns.push({ label:"영어로 하기 ›", go:() => { FROM = "case"; openSec(first.code); } });
+    btns.push({ label:"영어로 하기 ›", go:() => { stopSpeak(); runFull(c.id, R.krFrom === "case" ? "case" : "full"); } });   // 같은 케이스 영어 롤플레이로
     dock(btns);
   };
   draw();
@@ -3675,7 +3675,7 @@ function runKrAI(caseId){
       const btns = [{ label:"목록으로", cls:"sec", go:back }, { label:"다시", cls:"sec", go:() => runKrAI(c.id) }];
       if(G.err && said) btns.splice(1, 0, { label:"다시 채점", cls:"sec", go:async () => {
         showGrading("다시 채점하는 중…"); const G2 = await grade(); if(R.W === W) showResult(G2); } });
-      if(first) btns.push({ label:"영어로 하기 ›", go:() => { FROM = "case"; openSec(first.code); } });
+      btns.push({ label:"영어로 하기 ›", go:() => { stopSpeak(); runFull(c.id, R.krFrom === "case" ? "case" : "full"); } });   // 같은 케이스 영어 롤플레이로
       dock(btns);
     };
     // 앱 안 채점은 끔 (채점은 다른 계정에서 — 결과 화면의 '채점 요청 복사'를 붙여넣기)
