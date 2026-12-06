@@ -258,6 +258,7 @@
       <button class="ent wide" id="goCase"><div class="t">케이스 선택</div><div class="d">케이스를 먼저 고르고 → 블록 연습 · 한글 롤플레이 · 3분 노트 · 영어 롤플레이 · 스크립트 듣기</div></button>
       <button class="ent rx wide" id="goLapse"><div class="t">놓친 문장 복습 (Anki)</div><div class="d" id="lapseD">블록 '한 문장씩 말하기'에서 놓침을 누른 문장만 모아 반복</div></button>
       <button class="ent wide" id="goClu"><div class="t">클러스터별 케이스</div><div class="d">클러스터 1 · 2 · 3으로 나눠서 케이스 고르기 (Nazia 시간분배표 기준)</div></button>
+      <button class="ent wide" id="goRpLog"><div class="t">이전 롤플레이</div><div class="d" id="rpLogD">끝낸 롤플레이 대화를 날짜 · 케이스 · 한국어/영어별로 보고 복사</div></button>
       <button class="ent cont wide hide" id="goLast"><div class="t" id="lastT"></div><div class="d" id="lastD"></div></button>
       <button class="ent typ" id="goType"><div class="t">블록 종류별</div><div class="d">57케이스의 같은 종류 블록을 모아서</div></button>
       <button class="ent rnd" id="goRand"><div class="t">랜덤으로 하기</div><div class="d">과목 · 블록 종류를 고르면 무작위로 출제 (놓친 것 위주 가능)</div></button>
@@ -273,7 +274,6 @@
     <details style="margin:4px 0 8px"><summary class="linkbtn">메뉴부터 고르기 (예전 방식)</summary>
     <div class="entry" style="margin-top:8px">
       <button class="ent kr wide" id="goKr"><div class="t">한글 롤플레이 (10분 전체)</div><div class="d">10분 롤플레이를 처음부터 끝까지 한국어로 — AI 환자와 대화하고 Claude가 채점, 그다음 영어로</div></button>
-      <button class="ent wide" id="goRpLog"><div class="t">이전 롤플레이</div><div class="d" id="rpLogD">끝낸 롤플레이 대화를 날짜 · 케이스 · 한국어/영어별로 보고 복사</div></button>
       <button class="ent full wide" id="goFull"><div class="t">전체 롤플레이 (10분 · AI 환자)</div><div class="d">대본 없이 10분 전체를 영어로 — AI 환자가 자유롭게 대화하고, 끝나면 대화와 채점 요청을 복사</div></button>
       <button class="ent all wide" id="goAll"><div class="t">스크립트 전체 듣기 (10분)</div><div class="d">케이스 대본을 처음부터 끝까지 영어로 듣기 — 블록 구분 · 시간 분배 · 키워드 표시</div></button>
       <button class="ent n3 wide" id="goN3"><div class="t">3분 노트 채점 (문 밖 3분)</div><div class="d">cue card만 보고 3:00 동안 노트를 타이핑 → 블록별 키워드로 채점 (★ 2점) · 끝나면 Claude가 바로 채점</div></button>
@@ -2459,13 +2459,24 @@ function runDeck(items, title, onBack, o){
    기록: { ts, lang:"ko"|"en", cid, name, sec, text } */
 const RPLOG_KEY = "blk.rplog", RPLOG_MAX = 300;
 const rpLogAll = () => LS.get(RPLOG_KEY, []) || [];
-function rpLogSave(lang, c, W){
+function rpLogSave(lang, c, W, partial, sec){
   if(!W || !W.log || !W.log.some(x => x.who === "dr")) return;      // 내가 한 말이 없으면 저장하지 않는다
   const list = rpLogAll();
-  list.push({ ts: Date.now(), lang: lang, cid: c.id, name: cpre(c) + shortTitle(c), sec: W.sec, text: convText(W.log, null, true) });
+  W._lid = W._lid || ("r" + Date.now() + Math.random().toString(36).slice(2, 6));   // 한 번의 롤플레이 = 기록 하나 (중간 저장 → 끝나면 덮어씀)
+  const rec = { id: W._lid, ts: Date.now(), lang: lang, cid: c.id, name: cpre(c) + shortTitle(c) + (partial ? " (중간에 나감)" : ""),
+                sec: sec != null ? sec : W.sec, text: convText(W.log, null, true) };
+  const at = list.findIndex(r => r && r.id === W._lid);
+  if(at >= 0) list.splice(at, 1);
+  list.push(rec);
   while(list.length > RPLOG_MAX) list.shift();
   if(!LS.set(RPLOG_KEY, list)){ list.splice(0, Math.ceil(list.length / 4)); LS.set(RPLOG_KEY, list); }   // 저장 공간이 차면 오래된 것부터 줄인다
 }
+/* 롤플레이 도중에 앱을 떠나도(뒤로가기 · 다른 앱 · 화면 끔 · 새로고침) 그때까지의 대화를 '이전 롤플레이'에 남긴다 */
+function rpDraftHook(lang, c, W, now){
+  R.rpDraft = () => { if(R.W === W && !W.ending) rpLogSave(lang, c, W, true, now()); };
+}
+window.addEventListener("pagehide", () => { if(R.rpDraft) R.rpDraft(); });
+document.addEventListener("visibilitychange", () => { if(document.visibilityState === "hidden" && R.rpDraft) R.rpDraft(); });
 const RP_LANG = { ko:"한국어", en:"영어" };
 function rpWhen(ts){
   const d = new Date(ts), p = n => String(n).padStart(2, "0");
@@ -3542,6 +3553,7 @@ function runKrAI(caseId){
               used:new Set(), free:KOPT.free };
   R.W = W;
   const now = () => W.acc + (W.seg ? (Date.now() - W.seg) / 1000 : 0);
+  rpDraftHook("ko", c, W, now);
   const clockOn = () => { if(!W.seg) W.seg = Date.now(); };
   const clockOff = () => { if(W.seg){ W.acc += (Date.now() - W.seg) / 1000; W.seg = 0; } };
   const alive = () => R.W === W && !W.ending;
@@ -3935,8 +3947,9 @@ function runFull(caseId, from){
   resetAttempt();
   const W = { state:"ready", acc:0, seg:0, sec:0, timer:null, log:[], tok:0, ending:false, userStop:false, note:"", thinkMsg:"", ptEnd:false, warned:false, used:new Set(), free:FOPT.free };
   R.W = W;
-  const back = () => { W.tok++; stopSpeak(); resetAttempt(); releaseHold(); R.fullFrom === "case" ? drawPick("case") : drawFull(); };
+  const back = () => { if(R.rpDraft) R.rpDraft(); W.tok++; stopSpeak(); resetAttempt(); releaseHold(); R.fullFrom === "case" ? drawPick("case") : drawFull(); };
   const now = () => W.acc + (W.seg ? (Date.now() - W.seg) / 1000 : 0);
+  rpDraftHook("en", c, W, now);
   const clockOn = () => { if(!W.seg) W.seg = Date.now(); };
   const clockOff = () => { if(W.seg){ W.acc += (Date.now() - W.seg) / 1000; W.seg = 0; } };
   const alive = () => R.W === W && !W.ending;
