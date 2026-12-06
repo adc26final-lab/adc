@@ -1600,7 +1600,7 @@ function drawCaseMenu(c){
     '<div class="part blkpart'+(openPart.case === c.id ? " open" : "")+'" data-p="'+esc(c.id)+'">' +
     '<button class="ph"><span class="pt"><b>블록 연습</b> '+esc((CIRC[0] || "1") + "–" + (CIRC[rows.length-1] || rows.length))+'</span><span class="pc">'+done+' / '+rows.length+'</span><span class="arrow">›</span></button>' +
     '<div class="list">' + rows.map(blockRowCase).join("") + '</div></div>' +
-    '<div class="part open"><div class="list" style="border-top:0">' + krRow(c.id) + n3Row(c) + fullRow(c.id) + allRow(c.id) + '</div></div>' +
+    '<div class="part open"><div class="list" style="border-top:0">' + krRow(c.id) + n3Row(c) + fullRow(c.id) + allRow(c.id) + cmplRow(c) + '</div></div>' +
     navBar("16px 0 0");
   $("parts").innerHTML = h;
   $("toCases").onclick = () => { SELCASE = null; PICKSRC === "cluster" ? drawCluster() : drawPick("case"); window.scrollTo(0, 0); };
@@ -1618,6 +1618,7 @@ function drawCaseMenu(c){
   document.querySelectorAll("#parts .allrow").forEach(b => b.onclick = () => runAll(b.dataset.k, "case"));
   document.querySelectorAll("#parts .fullrow").forEach(b => b.onclick = () => runFull(b.dataset.k, "case"));
   document.querySelectorAll("#parts .n3row").forEach(b => b.onclick = () => runN3(b.dataset.n, "case"));
+  document.querySelectorAll("#parts .cmplrow").forEach(b => b.onclick = () => drawCmpl(c));
 }
 function partHTML(key, title, rows, mode, cur){
   const done = rows.filter(x => isDone(x.code)).length;
@@ -2654,6 +2655,150 @@ function runLapse(ids){
     const btns = [{ label:"목록으로", cls:"sec", go:drawLapse }];
     if(left) btns.push({ label:"오늘 복습 계속", go:() => runLapse(shuffle(lapseDue())) });
     dock(btns);
+  };
+  draw();
+}
+
+/* ── Complaint 해결 (케이스별 민원 대응 문장) ──
+   Divya 6-3 Filling by Colleague의 '시험관 민원 발언 → 대응 문장'을 쉬운 영어로 정리한 것.
+   ex = 시험관 발언(영어, 환자 목소리로 읽어 줌) · sit = 영어 대사가 없는 상황 · lines = [영어, 한국어] · tip = 요령 */
+const CMPL = {
+  "6-3": { title:"Complaint 해결 · Filling by Colleague", src:"Divya · Orange set · Cluster 3 · 쉬운 영어판",
+    order:"사과(여러 표현으로) → 민원 절차 먼저 완결 → 엑스레이 설명 → 치료 선택지 → 비용",
+    groups:[
+      { h:"1. 대본 흐름 순서대로", items:[
+        { ex:"I'm only here to complain about your colleague.", exKo:"동료 민원 넣으러 왔어요", lines:[
+          ["Mr Amaro, I am sorry you are in pain.","통증이 있으셔서 죄송합니다."],["I apologise for my colleague.","동료를 대신해 사과드립니다."],["What happened was not acceptable.","일어난 일은 받아들일 수 없는 일입니다."]] },
+        { ex:"Your team didn't tell me you were away.", exKo:"휴가인 것도 안 알려줬잖아요", lines:[
+          ["You are right. My team should have told you.","맞습니다. 저희 팀이 알려드렸어야 했습니다."],["I am sorry for that too.","그 점도 죄송합니다."]] },
+        { ex:"I just want to put in a complaint.", exKo:"민원만 넣으면 돼요", step:"1단계 · 직접 대화 권유", lines:[
+          ["Of course. You have every right to complain.","물론입니다. 민원을 넣으실 권리가 있습니다."],["Would you like to talk to him first?","먼저 그분과 이야기해 보시겠어요?"],["You can tell him you are unhappy.","불만을 직접 말씀하실 수 있습니다."]] },
+        { ex:"I never want to see his face again.", exKo:"그 사람 얼굴 다시 보기 싫어요", step:"2단계 · 기록 확인 허락", lines:[
+          ["That is fine. You do not have to.","괜찮습니다. 그러실 필요 없습니다."],["Can I talk to him and check the notes?","제가 그분과 이야기하고 기록을 봐도 될까요?"],["I want to know why he did this.","왜 그렇게 했는지 알고 싶습니다."]] },
+        { ex:"Do what you like. I still want to complain.", exKo:"마음대로 하세요. 그래도 민원 넣을 거예요", step:"3단계 · 기관 안내 + 함께하겠다는 약속", lines:[
+          ["You have every right to complain.","민원을 넣으실 권리가 있습니다."],["You can contact AHPRA or the HCCC.","AHPRA나 HCCC에 연락하실 수 있습니다."],["After today's treatment, I will sit with you.","오늘 진료가 끝나면 제가 함께 앉겠습니다."],["I will show you how to do it online.","온라인으로 하는 방법을 보여드리겠습니다."]] },
+        { ex:"Was that filling needed? Yes or no.", exKo:"그 충전 필요했어요? 예, 아니오로", tip:"바로 인정할수록 시간을 아낀다", lines:[
+          ["No. A filling was not the right treatment.","아니요. 충전은 맞는 치료가 아니었습니다."],["Your tooth did need treatment.","치료가 필요했던 것은 맞습니다."],["But it needed a different one.","하지만 다른 치료가 필요했습니다."]] },
+        { ex:"He didn't even take an X-ray.", exKo:"엑스레이도 안 찍었잖아요", lines:[
+          ["You are right. He should have taken an X-ray.","맞습니다. 엑스레이를 찍었어야 했습니다."],["I am truly sorry. That was not acceptable.","정말 죄송합니다. 받아들일 수 없는 일입니다."],["I know this is very upsetting.","정말 속상하신 것 압니다."],["I took an X-ray today.","오늘 엑스레이를 찍었습니다."],["May I explain what is happening?","무슨 일인지 설명드려도 될까요?"]] },
+        { ex:"I'm not paying a cent for any of this.", exKo:"한 푼도 안 낼 거예요", lines:[
+          ["I would feel the same, Mr Amaro.","저라도 똑같이 느꼈을 겁니다."],["There is no charge for today.","오늘은 비용을 받지 않겠습니다."],["Let's get you out of pain first.","우선 통증부터 없애 드리겠습니다."]] },
+        { sit:"마무리 요약", lines:[
+          ["Let me sum up.","정리하겠습니다."],["Today I will fix your pain for free.","오늘은 비용 없이 통증을 해결해 드립니다."],["After that, I will help you make a complaint.","그다음 민원 넣는 것을 도와드리겠습니다."],["Do you have any questions?","궁금한 점 있으세요?"]] } ]},
+      { h:"2. 압박이 더 들어올 때", items:[
+        { ex:"Do the whole treatment for free.", exKo:"전체 치료도 공짜로 해 줘", tip:"요구가 아니라 부탁하는 톤. 쉽게 전부 무료로 합의하지 말 것", lines:[
+          ["I understand your frustration.","답답하신 것 이해합니다."],["A root canal takes a lot of time and materials.","근관치료는 시간과 재료가 많이 듭니다."],["Could you cover part of the cost?","비용 일부를 부담해 주실 수 있을까요?"],["I would really appreciate it.","그렇게 해 주시면 정말 감사하겠습니다."]] },
+        { sit:"그래도 더 밀어붙임", lines:[
+          ["Please leave it with me.","일단 저에게 맡겨 주세요."],["I will talk to my team and the practice manager.","팀, 실장님과 이야기하겠습니다."],["We will find a fair solution.","공정한 방법을 찾겠습니다."],["Today, let me get you out of pain.","오늘은 통증부터 해결해 드리겠습니다."]] },
+        { ex:"Give me a refund. Don't touch me.", exKo:"환불해 줘. 손대지 마", tip:"환불은 해 주되, 돈만 돌려주고 보내지 말 것", lines:[
+          ["That is fair, Mr Amaro.","충분히 그러실 수 있습니다."],["I understand how you feel.","어떤 마음이신지 압니다."],["I am happy to give you a refund.","기꺼이 환불해 드리겠습니다."],["But please let me help with your pain.","다만 통증만큼은 덜어 드리게 해 주세요."],["I will respect your decision.","결정은 존중하겠습니다."],["I know this is on us.","저희 책임인 것 압니다."]] },
+        { ex:"I don't trust you. I'll go somewhere else.", exKo:"못 믿겠어. 다른 데 갈 거야", lines:[
+          ["I am truly sorry you feel this way.","그렇게 느끼시게 해서 정말 죄송합니다."],["It hurts me too.","저도 마음이 아픕니다."],["Please give us one more chance.","한 번만 더 기회를 주세요."],["But if you want another clinic, I will respect that.","그래도 다른 곳을 원하시면 존중하겠습니다."]] },
+        { ex:"So you want to pull it out?", exKo:"뽑으라는 거예요?", lines:[
+          ["No, I do not want to remove your tooth.","아니요, 치아를 뽑고 싶다는 게 아닙니다."],["I must tell you all the options.","모든 선택지를 알려 드려야 합니다."],["That is my duty.","그게 제 의무입니다."]] },
+        { sit:"시험관이 몇 분째 소리만 지름 · 사과를 바꿔 가며 반복", lines:[
+          ["I know you are upset.","화나신 것 압니다."],["I know you are frustrated.","답답하신 것 압니다."],["I am so sorry.","정말 죄송합니다."],["I know this is disappointing.","실망스러우신 것 압니다."]] },
+        { sit:"틈이 나면 · Divya가 통과한 문장", lines:[
+          ["Mr Amaro, we will take this very seriously.","이 일을 아주 심각하게 받아들이겠습니다."],["I will talk to my team about this.","팀과 이 일을 이야기하겠습니다."],["This was not acceptable.","받아들일 수 없는 일이었습니다."],["But please let me explain what I can do.","다만 제가 해 드릴 수 있는 것을 설명하게 해 주세요."]] } ]},
+      { h:"3. 이렇게 말하지 말 것 → 이렇게", items:[
+        { sit:"✕ “There are agencies. I will give you the details.” (떠넘기는 느낌)", tip:"내 일이기도 하다는 느낌, 끝까지 함께하겠다는 뉘앙스", lines:[
+          ["After today's treatment, I will sit with you.","오늘 진료 끝나면 함께 앉겠습니다."],["I will show you how to do it online.","온라인으로 하는 방법을 보여드리겠습니다."]] },
+        { sit:"✕ “Yes, but after a nerve treatment…” (조건을 붙여 답을 미룸)", tip:"예/아니오를 미루면 대화가 끝나지 않는다", lines:[
+          ["No. A filling was not the right treatment.","아니요. 충전은 맞는 치료가 아니었습니다."]] } ]} ],
+    foot:"Nazia 해설과 다른 점: Nazia는 민원 이유를 먼저 묻는다. 동료를 벌하고 싶으면 내부 절차와 AHPRA, 돈을 돌려받고 싶으면 Health Complaints Commissioner. Divya는 이유를 묻지 않고 AHPRA와 HCCC를 함께 안내한다." }
+};
+const cmplOf = c => c && (CMPL[ctag(c)] || null);
+function cmplItems(key){             // 연습용 카드: ctx = 시험관 발언, en/ko = 대응 문장 전체
+  const d = CMPL[key], out = [];
+  d.groups.forEach((g, gi) => g.items.forEach((it, i) => out.push({
+    id:"cmpl:" + key + ":" + gi + "." + i, code:key + " Complaint", head:(it.step ? it.step + " · " : "") + (it.sit || it.exKo || g.h),
+    ctx:it.ex || "", sit:it.sit || "", tip:it.tip || "",
+    en:it.lines.map(l => l[0]).join(" "), ko:it.lines.map(l => l[1]).join(" ") })));
+  return out;
+}
+function cmplRow(c){
+  const d = cmplOf(c); if(!d) return "";
+  const n = cmplItems(ctag(c)).length;
+  return '<button class="row cmplrow" data-k="'+esc(c.id)+'"><span class="cd">민원</span><span class="tt">Complaint 해결 — 시험관 민원 발언 대응'+
+    '<div class="st">'+n+'개 상황 · 시험관 말 듣고 → 대응 문장 말하기 · '+esc(d.src)+'</div></span></button>';
+}
+function drawCmpl(c, hideAns){
+  const key = ctag(c), d = CMPL[key]; if(!d) return;
+  FROM = "case";
+  show("s-pick");
+  $("pickTitle").textContent = key + " · " + d.title;
+  $("pickLede").textContent = d.src + ". 순서: " + d.order;
+  const items = cmplItems(key);
+  let h = '<button class="linkbtn" id="cmplBack" style="margin:-4px 0 8px">← '+esc(key)+' 케이스 메뉴로</button>' +
+    '<div class="part open"><div class="list" style="border-top:0">' +
+    '<button class="row" id="cmplSeq"><span class="cd">순서</span><span class="tt">순서대로 연습 — '+items.length+'개<div class="st">시험관 발언을 듣고 → 한국어를 보고 → 🎤 대응 문장을 영어로</div></span></button>' +
+    '<button class="row" id="cmplMix"><span class="cd">섞기</span><span class="tt">섞어서 연습 — '+items.length+'개<div class="st">순서 없이 아무 발언이나 바로 받아치기</div></span></button>' +
+    '</div></div>' +
+    '<p class="note" style="margin-top:14px"><button class="linkbtn" id="cmplVeil">'+(hideAns ? "대응 문장 보이기" : "대응 문장 가리기 (혼자 떠올려 보기)")+'</button> · 시험관 발언의 ▶는 환자 목소리, 대응의 ▶는 Dentist 목소리</p>';
+  let k = 0;
+  d.groups.forEach(g => {
+    h += '<div class="subj">'+esc(g.h)+'</div>';
+    g.items.forEach(it => { const i = k++;
+      h += '<div class="turn dr" style="padding-bottom:10px">' +
+        (it.ex ? '<div class="who" style="color:var(--amber)">시험관 <button class="linkbtn cmplEx" data-i="'+i+'" style="font-size:13px">▶</button></div>' +
+                 '<div class="en" style="font-weight:600">“'+esc(it.ex)+'”</div><div class="ko" style="margin-bottom:8px">'+esc(it.exKo)+'</div>'
+               : '<div class="who" style="color:var(--amber)">'+esc(it.sit)+'</div>') +
+        (it.step ? '<div class="who" style="margin-top:4px">'+esc(it.step)+'</div>' : "") +
+        '<div class="who" style="margin-top:6px">대응 <button class="linkbtn cmplAns" data-i="'+i+'" style="font-size:13px">▶</button></div>' +
+        '<div'+(hideAns ? ' class="cmplHid" style="filter:blur(6px);cursor:pointer" title="눌러서 보기"' : "")+'>' +
+        it.lines.map(l => '<div class="en">'+esc(l[0])+'</div><div class="ko" style="font-size:13px;margin-bottom:4px">'+esc(l[1])+'</div>').join("") + '</div>' +
+        (it.tip ? '<div class="ko" style="color:var(--red);font-size:13px;margin-top:4px">→ '+esc(it.tip)+'</div>' : "") +
+        '</div>';
+    });
+  });
+  if(d.foot) h += '<p class="note" style="margin-top:16px">※ '+esc(d.foot)+'</p>';
+  $("parts").innerHTML = h;
+  $("cmplBack").onclick = () => { drawCaseMenu(c); window.scrollTo(0, 0); };
+  $("cmplSeq").onclick = () => runCmpl(c, items.slice());
+  $("cmplMix").onclick = () => runCmpl(c, shuffle(items.slice()));
+  $("cmplVeil").onclick = () => drawCmpl(c, !hideAns);
+  document.querySelectorAll("#parts .cmplEx").forEach(b => b.onclick = () => speak(items[+b.dataset.i].ctx, "pt"));
+  document.querySelectorAll("#parts .cmplAns").forEach(b => b.onclick = () => sayAnswer(items[+b.dataset.i].en));
+  document.querySelectorAll("#parts .cmplHid").forEach(e => e.onclick = () => { e.style.filter = "none"; });
+}
+function runCmpl(c, Q){
+  const key = ctag(c);
+  R.k = 0; R.veil = true; R.got = 0; R.missN = 0; R.saidK = -1;
+  openRun(key + " · Complaint 해결", "시험관 발언을 듣고, 한국어를 보고 🎤 말하기를 누른 뒤 대응 문장을 영어로 말하세요. 놓침 → 몇 장 뒤 다시.");
+  resetAttempt();
+  const draw = () => {
+    const it = Q[R.k];
+    if(it.ctx && R.saidK !== R.k){ R.saidK = R.k; setTimeout(() => speak(it.ctx, "pt"), 150); }
+    $("runBody").innerHTML = '<div class="one">' +
+      '<div class="src">'+esc(it.head)+'</div>' +
+      (it.ctx ? '<div class="ctx">시험관: '+esc(it.ctx)+'</div>' : '<div class="ctx">상황: '+esc(it.sit)+'</div>') +
+      '<div class="ko">'+esc(it.ko)+'</div><div class="en'+(R.veil && A.phase !== "done" ? " veil" : "")+'">'+esc(it.en)+'</div>' +
+      (it.tip && !(R.veil && A.phase !== "done") ? '<p class="note" style="color:var(--red);margin:10px 0 0">→ '+esc(it.tip)+'</p>' : "") + '</div>' +
+      attemptHTML() +
+      '<p class="counter">'+(R.k+1)+' / '+Q.length+'  ·  말함 '+R.got+' · 놓침 '+R.missN+'</p>';
+    bar(R.k / Q.length);
+    const btns = attemptDock(it, R.veil, end, () => { R.veil = false; draw(); sayAnswer(it.en); }, mark);
+    if(it.ctx && (A.phase === "idle" || A.phase === "done")) btns.splice(btns.length - 1, 0, { label:"시험관 다시", cls:"sec", go:() => speak(it.ctx, "pt") });
+    dock(btns);
+  };
+  A.redraw = draw;
+  const mark = v => {
+    const it = Q[R.k];
+    ST.seen[it.id] = (ST.seen[it.id]||0) + 1;
+    if(v) R.got++;
+    else{ R.missN++; ST.miss[it.id] = (ST.miss[it.id]||0) + 1; Q.splice(Math.min(Q.length, R.k + 4), 0, it); }
+    saveST();
+    stopSpeak(); resetAttempt(); A.redraw = draw;
+    R.k++; R.veil = true;
+    if(R.k >= Q.length) return end();
+    draw();
+  };
+  const end = () => {
+    stopSpeak(); resetAttempt();
+    openRun(key + " · Complaint 해결 · 결과", "");
+    $("runBody").innerHTML = '<div class="score">'+R.got+' / '+R.k+'</div><p class="note" style="margin-top:0">말한 상황 / 본 상황 (다시 나온 것 포함)</p>';
+    bar(1);
+    dock([{ label:"목록으로", cls:"sec", go:() => drawCmpl(c) }, { label:"섞어서 다시", go:() => runCmpl(c, shuffle(cmplItems(key))) }]);
   };
   draw();
 }
