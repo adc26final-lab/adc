@@ -550,10 +550,16 @@ function deckFor(c){
 
 let CASES = [], SECS = [], NOKO = 0, HASDUP = false;
 /* 출제 안 되는 케이스 — 예전에 JSON · 원본으로 넣은 것이 이 기기 저장 공간에 남아 있어도 보이지 않게 하고 지운다.
-   2026-12-06: 6-4 Amalgam replacement (원본 문서에는 없음). 원본 문서에서 새로 온 케이스(src "gdoc")는 건드리지 않는다 */
+   2026-12-06: 6-4 Amalgam replacement (원본 문서 1·2·3에는 없음).
+   · 제목 · id · 모듈 이름에 amalgam + replac 이 들어 있으면 어디서 왔든(원본 문서 표시 gdoc 포함) 지운다
+   · 번호 6-4는 원본 문서에서 새로 온 케이스(src "gdoc")가 아닐 때만 지운다 (나중에 진짜 6-4가 생길 수 있으므로) */
 const CASE_GONE = new Set(["6-4"]);
-const caseGone = c => !!c && c.src !== "gdoc" && (CASE_GONE.has(String(c.cat || "")) || CASE_GONE.has(String(c.code || ""))
-  || (/amalgam/i.test(String(c.title || "")) && /replac/i.test(String(c.title || ""))));
+const caseGone = c => {
+  if(!c || typeof c !== "object") return false;
+  const hay = [c.title, c.id, c.moduleName, c.code, c.name].map(x => String(x || "")).join(" ");
+  if(/amalgam|아말감/i.test(hay) && /replac|교체/i.test(hay)) return true;
+  return c.src !== "gdoc" && (CASE_GONE.has(String(c.cat || "")) || CASE_GONE.has(String(c.code || "")));
+};
 function loadData(){
   CASES = []; SECS = []; NOKO = 0;
   let idx = LS.get("osce.index", []);
@@ -1419,7 +1425,7 @@ async function syncSrc(why){
   const tickBox = setInterval(() => { if(SRC.busy) srcBoxDraw(); }, 1000);
   const ac = typeof AbortController === "function" ? new AbortController() : null;
   const bell = ac ? setTimeout(() => ac.abort(), 240000) : null;
-  const force = HASDUP && SRC.dupRev !== SRC.rev;           // 중복 케이스가 있으면 이 버전에서 한 번만 전체를 다시 받아 정리한다
+  const force = (HASDUP && SRC.dupRev !== SRC.rev) || !LS.get("blk.clean1206", false);   // 12-06 정리: 한 번은 전체를 다시 받아 문서에 없는 케이스를 지운다           // 중복 케이스가 있으면 이 버전에서 한 번만 전체를 다시 받아 정리한다
   const haveRev = CASES.length && SRC.rev && !force ? SRC.rev : "";
   let v = null;
   const done = () => { SRC.busy = false; clearInterval(tickBox); if(bell) clearTimeout(bell); };
@@ -1444,7 +1450,8 @@ async function syncSrc(why){
   done();
   SRC.warn = Array.isArray(v.warnings) ? v.warnings : [];
   try{ storeCases(v.cases); }catch(e){ SRC.err = e.message || "저장하지 못했습니다."; srcBoxDraw(); return false; }
-  const gone = dropStale(v.cases);
+  const gone = dropStale(v.cases, !haveRev);       // 전체를 받았을 때만 문서에서 빠진 케이스를 지운다
+  LS.set("blk.clean1206", true);
   const first = !SRC.rev;
   SRC.rev = v.rev || ""; SRC.dupRev = SRC.rev; SRC.at = Date.now();
   loadData();
@@ -1478,8 +1485,9 @@ $("srcSync").onclick = () => syncSrc("button");
 
 /* 원본 문서에서 받은 케이스와 강의 코드(D2-3 등)는 같은데 id만 다른 예전 케이스를 지운다.
    대본을 다시 만들면 id가 바뀌는데, 예전 것이 저장 공간에 남아 같은 케이스가 두 번 보이던 문제. 연습 기록(코드 기준)은 그대로 남는다 */
-function dropStale(list){
+function dropStale(list, full){
   const ids = new Set(list.map(c => c.id)), codes = new Set(list.map(c => c.code).filter(Boolean));
+  const hasDoc = !!full && list.filter(c => c.src === "gdoc").length >= 20;   // 원본 문서 전체를 제대로 받은 경우에만 문서에서 빠진 케이스를 지운다
   let idx = LS.get("osce.index", []); if(!Array.isArray(idx)) return 0;
   let n = 0;
   idx = idx.filter(x => {
@@ -1489,6 +1497,9 @@ function dropStale(list){
     let code = x && typeof x === "object" ? x.code : "";
     if(!code){ const c = LS.get("osce.c." + id, null); code = c && c.code; }
     if(code && codes.has(code)){ LS.del("osce.c." + id); n++; return false; }
+    // 예전에 원본 문서에서 받았는데(src "gdoc") 지금 원본 문서에는 없는 케이스 → 지운다 (문서에서 지운 케이스가 앱에 계속 남던 문제)
+    const c = LS.get("osce.c." + id, null);
+    if(c && c.src === "gdoc" && hasDoc){ LS.del("osce.c." + id); n++; return false; }
     return true;
   });
   LS.set("osce.index", idx);
