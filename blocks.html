@@ -2864,8 +2864,10 @@ function runAll(caseId, from){
           { label:"다음 블록 ›", cls:"sec", off: cb >= c.blocks.length - 1, go:() => { const k = firstOf(cb + 1); if(k >= 0) jump(k); } },
           { label: A.playing ? "■ 정지" : (A.i > 0 && A.i < T.length ? "▶ 이어 듣기" : "▶ 처음부터 듣기"), go: toggle }]);
   };
-  // 재생 중에는 자동 스크롤 없음(지금 대사만 하얗게 표시). 블록 이동 버튼처럼 직접 옮길 때만 한 번 그 위치로 간다
-  const scrollNow = () => { if(!A.goto) return; A.goto = false; const el = $("at" + A.i); if(el && A.playing) el.scrollIntoView({ block:"center", behavior:"smooth" }); };
+  // 전체 스크립트 듣기: 재생 중에는 읽는 대사를 따라 화면이 저절로 내려간다 (지금 대사를 화면 가운데로).
+  // 대사를 눌러 옮긴 바로 그때만 화면을 움직이지 않고, 다음 대사부터 다시 따라간다
+  const scrollNow = auto => { const want = A.goto || (auto && !A.skip); A.goto = false; A.skip = false; if(!want) return;
+    const el = $("at" + A.i); if(el && A.playing) el.scrollIntoView({ block:"center", behavior:"smooth" }); };
   const clockOn = () => { if(!A.t0) A.t0 = Date.now(); if(!A.timer) A.timer = setInterval(() => { if(R.A !== A){ clearInterval(A.timer); A.timer = null; return; } const e = $("aEl"); if(e) e.textContent = mmss(elapsed()); }, 500); };
   const clockOff = () => { if(A.t0){ A.acc += (Date.now() - A.t0) / 1000; A.t0 = 0; } if(A.timer){ clearInterval(A.timer); A.timer = null; } };
   const step = gen => {
@@ -2878,14 +2880,14 @@ function runAll(caseId, from){
     const x = T[A.i];
     const run = runOf(T, A.i, k => T[k].t, k => T[k].b === x.b);   // 같은 블록 · 같은 사람의 연속 대사는 한 번에
     A.j = run.j;
-    draw(); scrollNow();
+    draw(); scrollNow(true);
     speak(run.text, run.who, () => {
       if(R.A !== A || !A.playing || gen !== A.gen) return;
       const nb = T[run.j] && T[run.j].b !== x.b;      // 블록이 바뀌면 조금 더 쉰다
       A.i = run.j; setTimeout(() => step(gen), nb ? 700 : 200);
     });
   };
-  const jump = (k, go = true) => { stopSpeak(); A.gen++; A.i = k; A.playing = true; A.goto = go; clockOn(); step(A.gen); };
+  const jump = (k, go = true) => { stopSpeak(); A.gen++; A.i = k; A.playing = true; A.goto = go; A.skip = !go; clockOn(); step(A.gen); };
   const toggle = () => {
     if(A.playing){ A.playing = false; A.gen++; stopSpeak(); clockOff(); draw(); return; }
     if(A.i >= T.length) A.i = 0;
