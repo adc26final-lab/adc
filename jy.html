@@ -2,24 +2,25 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
 <title>자주 틀리는 문장 — ADC OSCE 영어 말하기 카드</title>
 <style>
 :root{--bg:#f6f5f1;--card:#fff;--ink:#1f2328;--muted:#6b7280;--line:#e5e3dc;--accent:#1d4ed8;--red:#c0392b;--green:#15803d;--amber:#b45309}
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;line-height:1.5}
 header{padding:14px 18px 8px;max-width:820px;margin:0 auto}
 h1{font-size:19px;margin:0 0 2px}
 .sub{color:var(--muted);font-size:13px}
 .bar{max-width:820px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-select,button,label.chk{font:inherit;font-size:14px}
-select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+select,button,label.chk,input{font:inherit;font-size:14px}
+select,input[type=password],input[type=text]{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
 label.chk{display:flex;gap:5px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
 .stats{margin-left:auto;color:var(--muted);font-size:13px}
 .prog{max-width:820px;margin:4px auto 0;padding:0 18px}
 .prog div{height:5px;background:var(--line);border-radius:3px;overflow:hidden}
 .prog span{display:block;height:100%;background:var(--accent);width:0}
-main{max-width:820px;margin:12px auto 40px;padding:0 18px}
+main{max-width:820px;margin:12px auto 30px;padding:0 18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--muted);margin-bottom:12px}
 .tag{border:1px solid var(--line);border-radius:999px;padding:1px 8px;background:#fafaf8}
@@ -27,38 +28,48 @@ main{max-width:820px;margin:12px auto 40px;padding:0 18px}
 .ko{font-size:24px;font-weight:600;line-height:1.45;margin:4px 0 16px}
 .hint{color:var(--muted);font-size:13px;margin-bottom:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
-button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;cursor:pointer}
+button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;cursor:pointer;color:var(--ink)}
 button:hover{border-color:#c9c6bd}
+button:disabled{opacity:.5;cursor:default}
 button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-button.mic.on{background:var(--red);border-color:var(--red);color:#fff}
-.heard{margin-top:12px;padding:10px 12px;border-radius:10px;background:#f3f4f6;font-size:15px;display:none}
-.heard b{font-weight:600}
-.score{font-weight:700}
-.answer{display:none;margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+button.live{background:var(--red);border-color:var(--red);color:#fff}
+.heard{margin-top:12px;padding:10px 12px;border-radius:10px;background:#f3f4f6;font-size:15px}
+.heard .lb{font-size:12px;color:var(--muted)}
+.heard .said{font-size:16px}
+.vd{display:inline-block;margin-top:6px;font-weight:700;padding:1px 8px;border-radius:6px}
+.vd.o{color:var(--green);background:#e8f6ec}.vd.p{color:var(--amber);background:#fdf3e4}.vd.x{color:var(--red);background:#fdecea}
+.fb{font-size:14px;margin-top:4px}
+.fx{font-size:15px;margin-top:6px;color:var(--accent);font-weight:600}
+.er{color:var(--red);font-size:14px}
+.answer{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
 .en{font-size:22px;font-weight:600;color:var(--green);line-height:1.45}
-.en .w.miss{background:#fde68a;border-radius:3px}
 .st{color:var(--red);font-weight:700}
-.wrongs{margin-top:12px}
 .wrong{font-size:14px;padding:8px 10px;border-left:3px solid #f1c4bd;background:#fffaf9;border-radius:0 8px 8px 0;margin-top:6px}
 .wrong .said{color:var(--red);text-decoration:line-through;text-decoration-thickness:1px}
 .wrong .why{color:var(--muted);font-size:13px}
-.rate{display:none;margin-top:16px;gap:8px;flex-wrap:wrap}
+.rate{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
 .rate button{flex:1;min-width:110px}
 .rate .again{border-color:#f1c4bd;color:var(--red)}
 .rate .hard{border-color:#f5d0a9;color:var(--amber)}
 .rate .good{border-color:#b9e3c6;color:var(--green)}
 .rate .easy{border-color:#bfd3fb;color:var(--accent)}
+.rate .pick{outline:2px solid currentColor;outline-offset:1px}
 .rate small{display:block;font-size:11px;color:var(--muted)}
 .done{text-align:center;padding:40px 10px;color:var(--muted)}
 .keys{color:var(--muted);font-size:12px;margin-top:14px}
 kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:11px;background:#fff}
-footer{max-width:820px;margin:0 auto 30px;padding:0 18px;color:var(--muted);font-size:12px}
+details.set{max-width:820px;margin:0 auto 30px;padding:0 18px;font-size:14px}
+details.set summary{cursor:pointer;color:var(--muted);font-size:13px}
+.setbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:8px;display:grid;gap:8px}
+.setbox label{font-size:13px;color:var(--muted)}
+.note{color:var(--muted);font-size:12px;margin:0}
+.ok{color:var(--green)}.no{color:var(--red)}
 </style>
 </head>
 <body>
 <header>
   <h1>자주 틀리는 문장</h1>
-  <div class="sub">ADC OSCE 영어 롤플레이에서 내가 틀린 문장 · 217장 (★ 48장) · 한국어를 보고 영어로 말한 뒤 정답을 확인하세요</div>
+  <div class="sub">ADC OSCE 영어 롤플레이에서 내가 틀린 문장 · 217장 (★ 48장) · 한국어를 보고 영어로 말하면 Claude가 채점해요</div>
 </header>
 <div class="bar">
   <select id="caseSel"><option value="">모든 케이스</option></select>
@@ -67,36 +78,378 @@ footer{max-width:820px;margin:0 auto 30px;padding:0 18px;color:var(--muted);font
     <option value="all">전체 한 번씩</option>
   </select>
   <label class="chk"><input type="checkbox" id="starOnly"> ★ 문장만</label>
-  <label class="chk"><input type="checkbox" id="autoSpeak"> 정답 자동 듣기</label>
   <span class="stats" id="stats"></span>
 </div>
 <div class="prog"><div><span id="progBar"></span></div></div>
 <main id="main"></main>
-<footer>기록은 이 브라우저에만 저장돼요. 말하기 인식은 Chrome · Edge에서 마이크를 허용하면 동작해요. <button id="resetBtn" style="padding:2px 8px;font-size:12px">기록 초기화</button></footer>
+
+<details class="set" id="setBox">
+  <summary>설정 — 읽기 · 인식 · 채점 (롤플레이 · 섹션 페이지와 같은 키와 설정을 써요)</summary>
+  <div class="setbox">
+    <div id="keyState" class="note"></div>
+    <label for="engine">정답 읽기</label>
+    <select id="engine">
+      <option value="tts">Dentist 목소리 (섹션 페이지에서 고른 호주 음성) — 무료</option>
+      <option value="11">ElevenLabs — 공부 페이지에서 설정한 키 · 목소리</option>
+    </select>
+    <label for="sttSel">말하기 인식</label>
+    <select id="sttSel">
+      <option value="browser">브라우저 인식 — 무료, 말하는 동안 글자가 보임</option>
+      <option value="scribe">ElevenLabs Scribe — 녹음 후 전송, 더 정확 (크레딧 사용)</option>
+    </select>
+    <label for="gradeSel">Claude 채점</label>
+    <select id="gradeSel">
+      <option value="fast">켜기 — 빠른 모델 (Haiku)</option>
+      <option value="rp">켜기 — 롤플레이 페이지와 같은 모델</option>
+      <option value="off">끄기 — 말한 것만 보여 주고 직접 평가</option>
+    </select>
+    <div id="keyInputs" class="setbox" style="margin-top:4px;display:none">
+      <p class="note">키가 이 페이지에서 안 보이면 여기 넣으세요. 롤플레이 페이지와 같은 곳에 저장돼요.</p>
+      <label for="kClaude">Claude API 키</label><input type="password" id="kClaude" placeholder="sk-ant-…">
+      <label for="kEl">ElevenLabs API 키</label><input type="password" id="kEl">
+      <button id="kSave">키 저장</button>
+    </div>
+    <button id="resetBtn" style="justify-self:start;font-size:12px;padding:4px 10px">복습 기록 초기화</button>
+  </div>
+</details>
 
 <script>
 const CARDS = [{"en": "Before I give my opinion, may I ask a few questions?", "ko": "제 의견을 말씀드리기 전에 몇 가지 여쭤봐도 될까요?", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "Hey, can I ask us some questions before I told, tell you my opinion", "why": "told 시제", "type": "문법", "round": "영 2회", "case": "6-2 Caldarini"}, {"said": "before tell you the re-- uh, the, my o-- my opinion, can I ask some questions?", "why": "before + 동사원형 ✕", "type": "문법", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c000"}, {"en": "★ Why do you want to treat this tooth?", "ko": "왜 이 치아를 치료하고 싶으세요?", "star": true, "cases": ["6-2 Caldarini"], "wrong": [{"said": "Can I ask why do you want to treat these tooth?", "why": "간접의문문 어순", "type": "문법", "round": "영 2회", "case": "6-2 Caldarini"}, {"said": "And can I ask why do you want to treat this tooth?", "why": "간접의문문 어순 (6-1 · 5-2와 같은 실수) · 위치가 늦음", "type": "문법", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c001"}, {"en": "Do your gums ever bleed?", "ko": "잇몸에서 피가 난 적이 있으세요?", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "Do you have some bleed?", "why": "bleed는 동사", "type": "문법", "round": "영 2회", "case": "6-2 Caldarini"}], "id": "c002"}, {"en": "★ How long have you been taking Fosamax?", "ko": "포사맥스는 얼마나 오래 드셨어요?", "star": true, "cases": ["6-2 Caldarini"], "wrong": [{"said": "How long have you taken po- Posamax?", "why": "계속 복용 = 현재완료 진행", "type": "문법", "round": "영 2회", "case": "6-2 Caldarini"}, {"said": "how long have you been on them, the F-Fosamax?", "why": "them ✕ · 어순", "type": "문법", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c003"}, {"en": "Apart from those two, when did you last see a dentist?", "ko": "그 두 곳 말고, 마지막으로 치과에 가신 게 언제예요?", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "when was your last dental visit, excluding those two dental", "why": "문장 끊김", "type": "문법", "round": "영 2회", "case": "6-2 Caldarini"}], "id": "c004"}, {"en": "I found two problems in your mouth.", "ko": "입안에서 문제 두 가지를 찾았어요.", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "You have some conditions in oral health.", "why": "뜻 불분명", "type": "뜻·표현", "round": "영 2회", "case": "6-2 Caldarini"}], "id": "c005"}, {"en": "★ Usually the roots are protected in the bone. But the bone is going down.", "ko": "보통 뿌리는 뼈 안에서 보호돼요. 그런데 뼈가 내려가고 있어요.", "star": true, "cases": ["6-2 Caldarini"], "wrong": [{"said": "second one is root cavity… the food stuck there can cause this", "why": "원인이 반대 (음식 낌 = 결과)", "type": "빠진 내용", "round": "영 2회", "case": "6-2 Caldarini"}, {"said": "(뿌리가 드러난 이유 없음)", "why": "★ 문장 빠짐", "type": "빠진 내용", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c006"}, {"en": "Yes, it is a hole. ★ This decay is touching the filling.", "ko": "네, 구멍이에요. 이 충치가 충전재에 닿아 있어요.", "star": true, "cases": ["6-2 Caldarini"], "wrong": [{"said": "Yes, it is hole.", "why": "★ 문장", "type": "문법", "round": "영 2회", "case": "6-2 Caldarini"}], "id": "c007"}, {"en": "This changes what we can do for the tooth.", "ko": "이것 때문에 이 치아에 할 수 있는 치료가 달라져요.", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "It can make an impact on the treatment plan.", "why": "뜻 불분명", "type": "뜻·표현", "round": "영 2회", "case": "6-2 Caldarini"}], "id": "c008"}, {"en": "Has your doctor talked about your bone medicine and teeth?", "ko": "의사 선생님이 뼈 약과 치아에 대해 말씀하신 적 있으세요?", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "does your doctor told you about the impact of osteophoresis medicine?", "why": "does + told ✕ · 용어", "type": "문법", "round": "영 2회", "case": "6-2 Caldarini"}], "id": "c009"}, {"en": "Sometimes the jaw bone does not heal after a tooth comes out.", "ko": "가끔 이를 뺀 뒤 턱뼈가 낫지 않을 때가 있어요.", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "After removal, it cannot heal well more than eight weeks.", "why": "문장 구조", "type": "문법", "round": "영 2회", "case": "6-2 Caldarini"}], "id": "c010"}, {"en": "If it does not heal in eight weeks, we call it MRONJ.", "ko": "8주가 지나도 낫지 않으면 MRONJ라고 불러요.", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "MRNJ, medication-related osteonecrosis of the jaw. Osteo means bone, necrosis means dying.", "why": "풀네임 → 환자 \"the bone can die?\"", "type": "판단·답하기", "round": "영 2회", "case": "6-2 Caldarini"}], "id": "c011"}, {"en": "Diabetes makes this risk a bit higher.", "ko": "당뇨가 있으면 이 위험이 조금 더 높아져요.", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "Yes, it is. And the diabetes can increase.", "why": "목적어 없음 · Yes가 동의로 들림", "type": "문법", "round": "영 2회", "case": "6-2 Caldarini"}], "id": "c012"}, {"en": "★ You are two years on this medicine. So the risk is still not extremely high.", "ko": "이 약을 2년 드셨어요. 그래서 위험이 아직 아주 높지는 않아요.", "star": true, "cases": ["6-2 Caldarini"], "wrong": [{"said": "you take only two years, so it is not that high", "why": "시제 · ★ 문장", "type": "문법", "round": "영 2회", "case": "6-2 Caldarini"}], "id": "c013"}, {"en": "I will come back to implants. First, may I explain the options?", "ko": "임플란트 얘기는 조금 뒤에 다시 할게요. 먼저 치료 방법을 설명해 드려도 될까요?", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "Before tell you about the implant option, I can explain you about other options", "why": "before + 동사원형 ✕ · explain you ✕", "type": "문법", "round": "영 2회", "case": "6-2 Caldarini"}], "id": "c014"}, {"en": "★ A second root canal has a lower success rate.", "ko": "신경치료를 다시 하면 성공률이 낮아요.", "star": true, "cases": ["6-2 Caldarini"], "wrong": [{"said": "it has some low success rate compared to the previous one", "why": "비교급 · ★ 문장", "type": "문법", "round": "영 2회", "case": "6-2 Caldarini"}], "id": "c015"}, {"en": "★ We would need to trim your gum and bone. ★ This is quite an aggressive procedure.", "ko": "잇몸과 뼈를 다듬어야 해요. 꽤 적극적인 수술이에요.", "star": true, "cases": ["6-2 Caldarini"], "wrong": [{"said": "we need to do, uh, some surgery… The surgery we call the tooth crown lengthening.", "why": "용어 먼저", "type": "뜻·표현", "round": "영 2회", "case": "6-2 Caldarini"}], "id": "c016"}, {"en": "Sorry, I wasn't clear. There are two reasons.", "ko": "죄송해요, 제가 분명하게 말씀을 못 드렸네요. 이유가 두 가지 있어요.", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "Because the reason I told you before, I recommend you to see a specialist.", "why": "방어적 · recommend you to ✕", "type": "판단·답하기", "round": "영 2회", "case": "6-2 Caldarini"}], "id": "c017"}, {"en": "★ So what I recommend is to remove this tooth.", "ko": "그래서 제 권고는 이 치아를 빼는 거예요.", "star": true, "cases": ["6-2 Caldarini"], "wrong": [{"said": "I recommend you to remove this tooth because…", "why": "recommend you to ✕", "type": "문법", "round": "영 2회", "case": "6-2 Caldarini"}, {"said": "(환자가 두 번 물은 권고에 답 없음)", "why": "★ 문장 빠짐 · Divya critical fail 1", "type": "빠진 내용", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c018"}, {"en": "Are you happy with this plan?", "ko": "이 계획 괜찮으세요?", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "Do you-- Which one do you prefer?", "why": "권고 뒤 선택을 넘김", "type": "판단·답하기", "round": "영 2회", "case": "6-2 Caldarini"}], "id": "c019"}, {"en": "★ It is root treated. It is brittle.", "ko": "신경치료를 한 치아예요. 부서지기 쉬워요.", "star": true, "cases": ["6-2 Caldarini"], "wrong": [{"said": "I told you before, because the, the tooth can, uh, tooth is brittle", "why": "방어적 · 반복", "type": "판단·답하기", "round": "영 2회", "case": "6-2 Caldarini"}], "id": "c020"}, {"en": "★ The bone problem could already be there, so a CBCT, a 3D X-ray, will help.", "ko": "뼈 문제가 이미 있을 수도 있어요. 그래서 3D 엑스레이인 CBCT가 도움이 돼요.", "star": true, "cases": ["6-2 Caldarini"], "wrong": [{"said": "What if it's already there? I'm not sure on this X-ray", "why": "불확실하게 들림", "type": "판단·답하기", "round": "영 2회", "case": "6-2 Caldarini"}], "id": "c021"}, {"en": "★ Since you are not in pain, there is no rush.", "ko": "지금 아프지 않으시니까 서두를 필요는 없어요.", "star": true, "cases": ["6-2 Caldarini"], "wrong": [{"said": "you are not in pain now, pain or... So we need, we don't need to hurry.", "why": "반대말로 시작", "type": "뜻·표현", "round": "영 2회", "case": "6-2 Caldarini"}, {"said": "So you don't have pain right now, so we don't need to hurry.", "why": "so 두 번 · ★ 문장", "type": "뜻·표현", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c022"}, {"en": "First, please see your GP. Then I will see you again.", "ko": "먼저 GP를 만나 보세요. 그다음에 제가 다시 볼게요.", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "I will refer you to your GP… then I will review you, and then I will refer you to oral surgeon", "why": "한 문장에 세 단계", "type": "뜻·표현", "round": "영 2회", "case": "6-2 Caldarini"}], "id": "c023"}, {"en": "Do you have any questions?", "ko": "궁금한 점 있으세요?", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "Does that make sense so far? (마지막)", "why": "마무리 질문", "type": "빠진 내용", "round": "영 2회", "case": "6-2 Caldarini"}], "id": "c024"}, {"en": "I'll see you again in three months.", "ko": "3개월 뒤에 다시 뵐게요.", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "Okay. See you soon.", "why": "리뷰 날짜", "type": "빠진 내용", "round": "영 2회", "case": "6-2 Caldarini"}, {"said": "And then after that, I will review you.", "why": "리뷰 날짜 빠짐", "type": "빠진 내용", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c025"}, {"en": "I understand you're here about your upper left tooth. Is that right?", "ko": "왼쪽 위 치아 때문에 오신 걸로 알고 있어요. 맞으세요?", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "I understand you are here for the, your upper left t-tooth. Is that right?", "why": "끊긴 말 · 전치사", "type": "문법", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c026"}, {"en": "Do you have any pain in this tooth?", "ko": "이 치아가 아프세요?", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "Do you have pain on these tooth?", "why": "전치사", "type": "문법", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c027"}, {"en": "Does food get stuck there?", "ko": "거기에 음식이 끼나요?", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "does the food stuck there?", "why": "does + stuck ✕ (6-1과 같은 실수)", "type": "문법", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c028"}, {"en": "How do you clean your teeth at home?", "ko": "집에서 이를 어떻게 닦으세요?", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "Now, how do you clean then", "why": "목적어 빠짐", "type": "문법", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c029"}, {"en": "★ How long has food been getting stuck there?", "ko": "언제부터 거기에 음식이 끼었어요?", "star": true, "cases": ["6-2 Caldarini"], "wrong": [{"said": "how long have you had this discomfort, the foot is stuck in the", "why": "끊긴 문장", "type": "문법", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c030"}, {"en": "I see you have osteoporosis. Do you have any other medical conditions?", "ko": "골다공증이 있으시군요. 다른 지병도 있으세요?", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "I understand that you have, uh, osteoporosis, and do you have any other medica- medical condition?", "why": "두 문장으로", "type": "문법", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c031"}, {"en": "That's good to hear.", "ko": "다행이네요.", "star": false, "cases": ["6-2 Caldarini", "5-2 Heart valve"], "wrong": [{"said": "That's good to hear that.", "why": "that 중복 (5-2와 같은 실수)", "type": "문법", "round": "영 1회", "case": "6-2 Caldarini"}, {"said": "that's good to hear that", "why": "that 중복", "type": "문법", "round": "영 1회", "case": "5-2 Heart valve"}], "id": "c032"}, {"en": "You have two problems. Gum disease, and decay on the root.", "ko": "문제가 두 가지 있어요. 잇몸병, 그리고 뿌리 충치예요.", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "you have some conditions which is called a gum disease and, uh, root cavity", "why": "관계절 · which is ✕", "type": "문법", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c033"}, {"en": "Your gums bleed. That is a sign of gum disease.", "ko": "잇몸에서 피가 나요. 그건 잇몸병의 신호예요.", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "Because your gums are bleed and it's the sign of the gum disease.", "why": "are + bleed ✕ · Because 단독 문장", "type": "문법", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c034"}, {"en": "Food gets stuck there. Then decay starts.", "ko": "거기에 음식이 껴요. 그러면 충치가 시작돼요.", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "After your food being stuck there, then it can cause a caries there.", "why": "문장 구조", "type": "뜻·표현", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c035"}, {"en": "★ This decay is touching the filling.", "ko": "이 충치가 충전재에 닿아 있어요.", "star": true, "cases": ["6-2 Caldarini"], "wrong": [{"said": "you can see the dark shadow at the tip of the root. It means there is a infection.", "why": "큐카드에 없는 뿌리 끝 감염을 단정", "type": "판단·답하기", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c036"}, {"en": "★ This tooth has already lost a lot of structure.", "ko": "이 치아는 이미 많이 깨져 나갔어요.", "star": true, "cases": ["6-2 Caldarini"], "wrong": [{"said": "So of course, I can say, uh, I can save this tooth.", "why": "살릴 수 있다고 약속 → 권고와 반대", "type": "판단·답하기", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c037"}, {"en": "Can I tell you the treatment options?", "ko": "치료 방법을 말씀드려도 될까요?", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "can you tell me the o- treatment options?", "why": "you · I가 바뀌어 뜻이 반대", "type": "뜻·표현", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c038"}, {"en": "It costs more and needs a specialist. You may keep the tooth a few more years.", "ko": "비용이 더 들고 전문의가 필요해요. 치아를 몇 년 더 쓸 수는 있어요.", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "it costs more because it needs the specialist treatment, and it can have add this tooth for some more years.", "why": "문법 · 뜻 불분명", "type": "문법", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c039"}, {"en": "★ A second root canal has a lower success rate. This is quite an aggressive procedure.", "ko": "신경치료를 다시 하면 성공률이 낮아요. 꽤 적극적인 수술이에요.", "star": true, "cases": ["6-2 Caldarini"], "wrong": [{"said": "(재RCT 성공률 · 수술 정도 없음)", "why": "★ 문장 빠짐", "type": "빠진 내용", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c040"}, {"en": "Has your doctor told you how this medicine affects your mouth?", "ko": "의사 선생님이 이 약이 입에 어떤 영향을 주는지 말씀하셨나요?", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "Have your doctor, uh, told you about the, uh, how affect your medicine to oral health?", "why": "have ✕ · 어순", "type": "문법", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c041"}, {"en": "Your bone medicine can slow down healing in the jaw.", "ko": "뼈 약 때문에 턱의 상처가 늦게 나을 수 있어요.", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "The osteoporosis medication you take, uh, can irritate the bone healing.", "why": "irritate 뜻 오류 (5-2와 같은 실수)", "type": "뜻·표현", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c042"}, {"en": "You have taken it for over four years. So your risk is higher.", "ko": "4년 넘게 드셨어요. 그래서 위험이 더 높아요.", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "It is very rare, but it can irritate the bone healing.", "why": "4년 초과인데 위험을 낮게 말함 · irritate", "type": "판단·답하기", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c043"}, {"en": "If the bone doesn't heal in eight weeks, we call it MRONJ.", "ko": "8주가 지나도 뼈가 낫지 않으면 MRONJ라고 불러요.", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "the bone cannot heal more than eight weeks, then we can call it MRNJ, medication-related osteonecrosis of the jaw.", "why": "풀네임으로 겁줌 (5-5와 같은 실수)", "type": "판단·답하기", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c044"}, {"en": "How do you feel about that?", "ko": "그 얘기 들으시니 어떠세요?", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "how do you feel that", "why": "about 빠짐", "type": "문법", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c045"}, {"en": "Simply put, the bone may heal very slowly.", "ko": "쉽게 말하면, 뼈가 아주 천천히 나을 수 있어요.", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "to say it simple, uh, the your bone cannot heal well more than eight weeks.", "why": "the your ✕ · 문장 구조", "type": "문법", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c046"}, {"en": "Then we can plan with more information.", "ko": "그러면 정보가 더 모인 뒤에 계획을 세울 수 있어요.", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "we can make a plan for the more-- with the more information.", "why": "끊긴 말 · the ✕", "type": "문법", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c047"}, {"en": "★ The bone problem could already be there. A CBCT, a 3D X-ray, will help.", "ko": "뼈 문제가 이미 있을 수도 있어요. 3D 엑스레이인 CBCT가 도움이 돼요.", "star": true, "cases": ["6-2 Caldarini"], "wrong": [{"said": "(전문의 이유 2개 중 하나 빠짐)", "why": "★ 문장 빠짐", "type": "빠진 내용", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c048"}, {"en": "Some bleeding is normal at first. Keep cleaning, and it will stop.", "ko": "처음에는 피가 좀 나는 게 정상이에요. 계속 닦으시면 멈춰요.", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "if there is bleeding, don't worry and, uh, please brush it properly, then the bleeding would stop.", "why": "would ✕ · 문장 구조", "type": "문법", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c049"}, {"en": "Brush twice a day, and clean between your teeth.", "ko": "하루 두 번 이를 닦고, 치아 사이도 닦아 주세요.", "star": false, "cases": ["6-2 Caldarini"], "wrong": [{"said": "please brush twice a day, including your between teeth", "why": "between teeth 어순", "type": "문법", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c050"}, {"en": "★ We like to give replacements above the gum.", "ko": "저희는 잇몸 위에서 대체하는 걸 선호해요.", "star": true, "cases": ["6-2 Caldarini"], "wrong": [{"said": "(대체 방법 없음)", "why": "★ 문장 빠짐", "type": "빠진 내용", "round": "영 1회", "case": "6-2 Caldarini"}], "id": "c051"}, {"en": "Do your gums bleed at any other time?", "ko": "다른 때에도 잇몸에서 피가 나세요?", "star": false, "cases": ["6-1 Sam"], "wrong": [{"said": "do your gums bleed except cleaning your teeth", "why": "except + -ing 어색", "type": "문법", "round": "영 1회", "case": "6-1 Sam"}], "id": "c052"}, {"en": "Do your teeth hurt or feel sensitive?", "ko": "이가 아프거나 시리세요?", "star": false, "cases": ["6-1 Sam"], "wrong": [{"said": "any pain or sensitivity on your teeth?", "why": "전치사 on ✕", "type": "문법", "round": "영 1회", "case": "6-1 Sam"}], "id": "c053"}, {"en": "★ What is the main goal you want to reach?", "ko": "이루고 싶은 가장 큰 목표가 뭐예요?", "star": true, "cases": ["6-1 Sam"], "wrong": [{"said": "I know that you, uh, try to exercise a lot. What is your goal?", "why": "★ 문장", "type": "뜻·표현", "round": "영 1회", "case": "6-1 Sam"}], "id": "c054"}, {"en": "I'd love to help you get there.", "ko": "그 목표에 가시도록 꼭 돕고 싶어요.", "star": false, "cases": ["6-1 Sam"], "wrong": [{"said": "And I can help you if I have anything to help you.", "why": "뜻 불분명", "type": "뜻·표현", "round": "영 1회", "case": "6-1 Sam"}], "id": "c055"}, {"en": "Can you tell me about your daily routine?", "ko": "하루 일과를 말씀해 주시겠어요?", "star": false, "cases": ["6-1 Sam"], "wrong": [{"said": "Please tell me your exercise", "why": "문장 끊김", "type": "문법", "round": "영 1회", "case": "6-1 Sam"}], "id": "c056"}, {"en": "What do you drink when you train? / What do you eat between sessions?", "ko": "운동할 때 뭘 드세요? / 운동 사이에는 뭘 드세요?", "star": false, "cases": ["6-1 Sam"], "wrong": [{"said": "what food and what drink do you take before and after and during exercise", "why": "질문 묶음", "type": "뜻·표현", "round": "영 1회", "case": "6-1 Sam"}], "id": "c057"}, {"en": "★ May I ask why you take them?", "ko": "그걸 왜 드시는지 여쭤봐도 될까요?", "star": true, "cases": ["6-1 Sam"], "wrong": [{"said": "can I ask why do you drink sports drink?", "why": "간접의문문 어순", "type": "문법", "round": "영 1회", "case": "6-1 Sam"}], "id": "c058"}, {"en": "★ Do the bars get stuck between your teeth?", "ko": "바가 치아 사이에 끼나요?", "star": true, "cases": ["6-1 Sam"], "wrong": [{"said": "does the food stuck there in between when you have a, uh, protein bar", "why": "does + stuck ✕", "type": "문법", "round": "영 1회", "case": "6-1 Sam"}], "id": "c059"}, {"en": "How often do you snack in a day?", "ko": "하루에 간식을 얼마나 자주 드세요?", "star": false, "cases": ["6-1 Sam"], "wrong": [{"said": "do you have a snack? How frequently and how much", "why": "질문 묶음", "type": "뜻·표현", "round": "영 1회", "case": "6-1 Sam"}], "id": "c060"}, {"en": "You don't drink much water. Is that right?", "ko": "물을 많이 안 드시는군요. 맞으세요?", "star": false, "cases": ["6-1 Sam"], "wrong": [{"said": "you didn't take much water. Is that right?", "why": "시제", "type": "문법", "round": "영 1회", "case": "6-1 Sam"}], "id": "c061"}, {"en": "★ I will not ask you to stop everything. Let's take small steps.", "ko": "전부 끊으라고 하지 않을게요. 조금씩 바꿔 봐요.", "star": true, "cases": ["6-1 Sam"], "wrong": [{"said": "change a little bit for a baby step would be great", "why": "문장 구조 · would be great 권고", "type": "뜻·표현", "round": "영 1회", "case": "6-1 Sam"}], "id": "c062"}, {"en": "★ You can keep the sports drink for long runs. At the gym, water is enough.", "ko": "긴 달리기 때는 스포츠음료를 계속 드셔도 돼요. 헬스장에서는 물이면 충분해요.", "star": true, "cases": ["6-1 Sam"], "wrong": [{"said": "changing the sports drink to electrolyte would be great. But over an hour session…", "why": "뜻이 엇갈림", "type": "뜻·표현", "round": "영 1회", "case": "6-1 Sam"}], "id": "c063"}, {"en": "Please use a straw. Is that okay?", "ko": "빨대를 써 주세요. 괜찮으세요?", "star": false, "cases": ["6-1 Sam"], "wrong": [{"said": "change the way to drinking… use a straw. Is it, is it okay?", "why": "문법", "type": "문법", "round": "영 1회", "case": "6-1 Sam"}], "id": "c064"}, {"en": "Both problems are still mild.", "ko": "두 문제 모두 아직 가벼워요.", "star": false, "cases": ["6-1 Sam"], "wrong": [{"said": "two type of, uh, two things are not that severe now", "why": "끊긴 말", "type": "뜻·표현", "round": "영 1회", "case": "6-1 Sam"}], "id": "c065"}, {"en": "★ There are two problems here. And two acids.", "ko": "여기 문제가 두 가지 있어요. 그리고 산도 두 가지예요.", "star": true, "cases": ["6-1 Sam"], "wrong": [{"said": "you have two acidic problem here", "why": "★ 문장", "type": "뜻·표현", "round": "영 1회", "case": "6-1 Sam"}], "id": "c066"}, {"en": "The drink acid wears your teeth. That makes them sensitive. We call this erosion.", "ko": "음료의 산이 치아를 닳게 해요. 그래서 시려요. 이걸 침식이라고 해요.", "star": false, "cases": ["6-1 Sam"], "wrong": [{"said": "they can cause your teeth more sensitive, we call it erosion", "why": "cause + 형용사 ✕", "type": "문법(동사 패턴)", "round": "영 1회", "case": "6-1 Sam"}], "id": "c067"}, {"en": "★ What is easy for you to change? What is hard to give up?", "ko": "바꾸기 쉬운 건 뭐예요? 끊기 어려운 건 뭐예요?", "star": true, "cases": ["6-1 Sam"], "wrong": [{"said": "do you have any things to change easily? And what would you think would be hard to change?", "why": "어순", "type": "문법", "round": "영 1회", "case": "6-1 Sam"}], "id": "c068"}, {"en": "Try drinks with sweeteners. Germs can't turn them into acid.", "ko": "감미료가 든 음료를 드셔 보세요. 세균이 그걸로 산을 못 만들어요.", "star": false, "cases": ["6-1 Sam"], "wrong": [{"said": "the artificial sweetener that the bacteria cannot, cannot break it", "why": "관계절 · it 중복", "type": "문법", "round": "영 1회", "case": "6-1 Sam"}], "id": "c069"}, {"en": "Your chart shows about 30 teaspoons a day. ★ The daily limit is about six teaspoons.", "ko": "차트를 보면 하루에 약 30티스푼이에요. 하루 권장량은 약 6티스푼이에요.", "star": true, "cases": ["6-1 Sam"], "wrong": [{"said": "you take three-- 30 teaspoons of sugar in a day", "why": "★ 빠짐", "type": "빠진 내용", "round": "영 1회", "case": "6-1 Sam"}], "id": "c070"}, {"en": "Before training, have a sandwich or some cereal.", "ko": "운동 전에는 샌드위치나 시리얼을 드세요.", "star": false, "cases": ["6-1 Sam"], "wrong": [{"said": "the sandwich or cereal like, like hard-- high carbo-- carb food", "why": "용어 · 끊긴 말", "type": "뜻·표현", "round": "영 1회", "case": "6-1 Sam"}], "id": "c071"}, {"en": "Please avoid sticky bars.", "ko": "끈적한 바는 피해 주세요.", "star": false, "cases": ["6-1 Sam"], "wrong": [{"said": "And not the sticky one, but, uh, not the sticky one.", "why": "반복", "type": "뜻·표현", "round": "영 1회", "case": "6-1 Sam"}], "id": "c072"}, {"en": "Shall we find a sports dietitian together? They can look after your diet.", "ko": "스포츠 영양사를 같이 찾아볼까요? 식단을 봐 줄 거예요.", "star": false, "cases": ["6-1 Sam"], "wrong": [{"said": "I can recommend you to visit the dietician. They can help you, uh, nutrition.", "why": "recommend you to ✕", "type": "문법(동사 패턴)", "round": "영 1회", "case": "6-1 Sam"}], "id": "c073"}, {"en": "I'm sorry your denture feels loose.", "ko": "틀니가 헐거우시다니 안타까워요.", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "I am sorry to hear that you have a loose tooth—a loose denture.", "why": "말을 고쳐 다시 함 · 대시", "type": "뜻·표현", "round": "튜터 롤플레이", "case": "5-4 Smart"}], "id": "c074"}, {"en": "When does it feel loose? Please tell me more.", "ko": "언제 헐겁게 느껴지세요? 좀 더 말씀해 주세요.", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "Can you tell me what happened when you feel loose?", "why": "시제 · 뜻 불분명", "type": "문법", "round": "튜터 롤플레이", "case": "5-4 Smart"}], "id": "c075"}, {"en": "★ Can I ask why you want a new denture?", "ko": "왜 새 틀니를 원하시는지 여쭤봐도 될까요?", "star": true, "cases": ["5-4 Smart"], "wrong": [{"said": "Can I ask what you are expecting to have after fixing the loose one?", "why": "길고 어색함 · 진짜 동기 질문", "type": "뜻·표현", "round": "튜터 롤플레이", "case": "5-4 Smart"}], "id": "c076"}, {"en": "★ How did you end up breaking it? What were you doing?", "ko": "어쩌다 깨졌어요? 뭘 하고 계셨어요?", "star": true, "cases": ["5-4 Smart"], "wrong": [{"said": "What were you doing when the denture was broke?", "why": "was broke ✕", "type": "문법", "round": "튜터 롤플레이", "case": "5-4 Smart"}], "id": "c077"}, {"en": "Next time, put a towel in the sink first.", "ko": "다음에는 세면대에 수건을 먼저 깔아 주세요.", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "Did you put a towel underneath when you were cleaning it, or put water in the sink?", "why": "질문 묶음 · 병력 중 조언처럼 들림", "type": "뜻·표현", "round": "튜터 롤플레이", "case": "5-4 Smart"}], "id": "c078"}, {"en": "I see you don't wear a lower denture. Can I ask why?", "ko": "아래 틀니는 안 끼시는군요. 이유를 여쭤봐도 될까요?", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "Then I can see that you didn't wear your lower denture. Can I ask why?", "why": "시제 · 군더더기 Then", "type": "문법", "round": "튜터 롤플레이", "case": "5-4 Smart"}], "id": "c079"}, {"en": "Third, it is broken. So it can't stick to your gum.", "ko": "세 번째로, 틀니가 깨졌어요. 그래서 잇몸에 붙지 않아요.", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "because your upper denture need the seal to do not loose", "why": "문법 · 뜻 불분명", "type": "문법", "round": "튜터 롤플레이", "case": "5-4 Smart"}], "id": "c080"}, {"en": "There are three reasons. First, your denture is old.", "ko": "이유가 세 가지 있어요. 첫째, 틀니가 오래됐어요.", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "So, because your denture—there are a few reasons here.", "why": "끊긴 말 · 결론 먼저", "type": "뜻·표현", "round": "튜터 롤플레이", "case": "5-4 Smart"}], "id": "c081"}, {"en": "Today I can put a soft lining inside your denture.", "ko": "오늘 틀니 안쪽에 부드러운 재료를 깔아 드릴 수 있어요.", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "First, I can fix it, fix it today, to put some soft material on the surface of your denture", "why": "반복 · 문장 구조", "type": "뜻·표현", "round": "튜터 롤플레이", "case": "5-4 Smart"}], "id": "c082"}, {"en": "★ Two, we send it to the lab. They will do a better job.", "ko": "둘째, 기공소에 보내는 방법이에요. 거기서 더 잘해 줘요.", "star": true, "cases": ["5-4 Smart"], "wrong": [{"said": "And the second option is to make a new denture.", "why": "reline 2옵션 빠짐", "type": "빠진 내용", "round": "튜터 롤플레이", "case": "5-4 Smart"}], "id": "c083"}, {"en": "Before a new denture, your gum must be healthy. The roof of your mouth looks red.", "ko": "새 틀니 전에 잇몸이 건강해야 해요. 입천장이 빨개 보여요.", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "But before starting to make a new denture, I can see that your roof of your mouth is red. Are you aware of it?", "why": "But로 시작 · your 중복 · 판단 질문", "type": "판단·답하기", "round": "튜터 롤플레이", "case": "5-4 Smart"}], "id": "c084"}, {"en": "It looks red and sore. Let me find the cause.", "ko": "빨갛고 헐어 보여요. 원인을 찾아볼게요.", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "The roof of mouth looks very red and it is—it looks inflamed. Because there are some reason here.", "why": "끊긴 말 · Because 단독 문장", "type": "뜻·표현", "round": "튜터 롤플레이", "case": "5-4 Smart"}], "id": "c085"}, {"en": "Your gum under the denture is inflamed. We call this denture stomatitis.", "ko": "틀니 밑 잇몸에 염증이 있어요. 의치성 구내염이라고 해요.", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "There would be an infection.", "why": "튜터: infection ✕ (항생제 요구로 이어짐) · 진단명 빠짐", "type": "뜻·표현", "round": "튜터 롤플레이", "case": "5-4 Smart"}], "id": "c086"}, {"en": "The gum can grow extra folds. Then a denture won't fit.", "ko": "잇몸이 겹겹이 자라날 수 있어요. 그러면 틀니가 안 맞아요.", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "the gum can grow and looks bumpy. We call it denture hyperplasia.", "why": "용어보다 결과 먼저", "type": "뜻·표현", "round": "튜터 롤플레이", "case": "5-4 Smart"}], "id": "c087"}, {"en": "Yes. We take our shoes off at night. Your gums need a rest too.", "ko": "네. 밤에는 신발을 벗잖아요. 잇몸도 쉬어야 해요.", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "Yes, it is, because like take off shoes at night, we need to take your denture out at night.", "why": "문장 구조", "type": "뜻·표현", "round": "튜터 롤플레이", "case": "5-4 Smart"}], "id": "c088"}, {"en": "If it isn't better in a month, I may give an antifungal.", "ko": "한 달 뒤에도 나아지지 않으면 항진균제를 드릴 수도 있어요.", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "But if it does not get better, we need to take another action like medicine.", "why": "막연함 · 튜터 기준 1개월", "type": "뜻·표현", "round": "튜터 롤플레이", "case": "5-4 Smart"}], "id": "c089"}, {"en": "Please use a soft brush and mild soap. Toothpaste scratches the denture.", "ko": "부드러운 솔과 순한 비누를 써 주세요. 치약은 틀니를 긁어요.", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "So please clean your denture with soft brush and mild soap, with towel—put a towel or put the water in the sink.", "why": "끊긴 말 · 치약 이유 빠짐", "type": "빠진 내용", "round": "튜터 롤플레이", "case": "5-4 Smart"}], "id": "c090"}, {"en": "★ Can I ask why it's urgent for you?", "ko": "왜 급하신지 여쭤봐도 될까요?", "star": true, "cases": ["5-4 Smart"], "wrong": [{"said": "Can I ask why you are urgent to have the new denture?", "why": "you are urgent ✕", "type": "문법", "round": "튜터 롤플레이", "case": "5-4 Smart"}], "id": "c091"}, {"en": "Meanwhile, I can reline your denture today. Is that okay?", "ko": "그동안 오늘 틀니를 리라인해 드릴 수 있어요. 괜찮으세요?", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "So I can—then before that, I can fix it, the loose denture, for you.", "why": "끊긴 말 · 어순", "type": "문법", "round": "튜터 롤플레이", "case": "5-4 Smart"}], "id": "c092"}, {"en": "It lasts up to a month. It looks and fits better.", "ko": "최대 한 달 정도 가요. 보기에도 낫고 더 잘 맞아요.", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "It last not a long time, but it can help you...", "why": "장점 · 기간 빠짐", "type": "빠진 내용", "round": "튜터 롤플레이", "case": "5-4 Smart"}], "id": "c093"}, {"en": "The downside is an extra cost.", "ko": "단점은 추가 비용이에요.", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "(비용 · 단점 없음)", "why": "튜터: 옵션마다 장단점", "type": "빠진 내용", "round": "튜터 롤플레이", "case": "5-4 Smart"}], "id": "c094"}, {"en": "I'll see you in two weeks. Then we can plan your new denture.", "ko": "2주 뒤에 뵐게요. 그때 새 틀니 계획을 세워요.", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "we will review you in two weeks, then we can discuss to start the new denture.", "why": "discuss to ✕", "type": "문법(동사 패턴)", "round": "튜터 롤플레이", "case": "5-4 Smart"}], "id": "c095"}, {"en": "Not now. If it doesn't heal, we can try an antifungal.", "ko": "지금은 아니에요. 낫지 않으면 항진균제를 써 볼 수 있어요.", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "then we can consider the antifungal or antifungal medication.", "why": "반복 · 끊긴 말", "type": "뜻·표현", "round": "튜터 롤플레이", "case": "5-4 Smart"}], "id": "c096"}, {"en": "Thank you for being patient during the X-rays and exam.", "ko": "엑스레이 찍고 검사하는 동안 기다려 주셔서 감사해요.", "star": false, "cases": ["1-3 Badolski"], "wrong": [{"said": "thank you for being patient during X-ray and examine you", "why": "examine → exam", "type": "문법", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c097"}, {"en": "I know you came for a check-up and clean.", "ko": "검진과 스케일링 받으러 오신 걸로 알고 있어요.", "star": false, "cases": ["1-3 Badolski"], "wrong": [{"said": "I know that you are here for check-up.", "why": "요청(clean) 빠짐", "type": "빠진 내용", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c098"}, {"en": "I have some X-ray findings to share. Do you mind if I ask a few questions first?", "ko": "엑스레이 결과를 말씀드릴 게 있어요. 먼저 몇 가지 여쭤봐도 될까요?", "star": false, "cases": ["1-3 Badolski"], "wrong": [{"said": "I have something to share with you on X-ray. Can I ask a few questions?", "why": "자연스러운 순서", "type": "뜻·표현", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c099"}, {"en": "Were your teeth and gums fine about five years ago?", "ko": "5년 전쯤에는 이와 잇몸이 괜찮으셨어요?", "star": false, "cases": ["1-3 Badolski"], "wrong": [{"said": "Before the five years, do you have any problem on your gum or your teeth?", "why": "시제 · 전치사", "type": "문법", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c100"}, {"en": "How has your general health been? When did you last see your GP?", "ko": "요즘 몸 상태는 어떠셨어요? GP는 마지막으로 언제 보셨어요?", "star": false, "cases": ["1-3 Badolski"], "wrong": [{"said": "Do you have any medical conditions? But I can see that you're fit and healthy.", "why": "유도 질문 · 튜터: GP 질문 필수", "type": "판단·답하기", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c101"}, {"en": "Smoking helps germs grow under your gums. They eat the bone quietly.", "ko": "흡연은 잇몸 밑에서 세균이 자라게 해요. 세균이 조용히 뼈를 갉아먹어요.", "star": false, "cases": ["1-3 Badolski"], "wrong": [{"said": "Seven cigarettes a day. Okay.", "why": "흡연을 연결하지 않음 (튜터)", "type": "빠진 내용", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c102"}, {"en": "So your gums bleed sometimes. Your front teeth are a bit sensitive. Is that right?", "ko": "그러니까 가끔 잇몸에서 피가 나고, 앞니가 조금 시리시군요. 맞으세요?", "star": false, "cases": ["1-3 Badolski"], "wrong": [{"said": "I can see that you have bleeding on your teeth and have some sensitivity on your front teeth", "why": "bleeding on your teeth ✕", "type": "뜻·표현", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c103"}, {"en": "It affects more than a third of your teeth. We call this generalised.", "ko": "치아의 3분의 1 넘게 영향을 받았어요. 이걸 전반적이라고 해요.", "star": false, "cases": ["1-3 Badolski"], "wrong": [{"said": "more than 30% of your teeth are having the gum disease, so we call it generalized.", "why": "진행형 ✕ · 길이", "type": "문법", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c104"}, {"en": "★ There are four stages. Yours is the highest, stage four.", "ko": "단계가 네 개 있어요. 환자분은 가장 높은 4단계예요.", "star": true, "cases": ["1-3 Badolski"], "wrong": [{"said": "We call the gum disease as two ways: how severe it is and how fast it is.", "why": "call as ✕ · 튜터: 환자에겐 짧게", "type": "문법", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c105"}, {"en": "★ Yours is C. We do not see this much bone loss at your age.", "ko": "환자분은 C예요. 이 나이에 이렇게 뼈가 많이 줄어든 건 흔하지 않아요.", "star": true, "cases": ["1-3 Badolski"], "wrong": [{"said": "And how fast it is, so we call it grade, and yours is Grade C, which is the highest", "why": "관계절 · 길이", "type": "문법", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c106"}, {"en": "Is this something you were aware of?", "ko": "이런 걸 알고 계셨어요?", "star": false, "cases": ["1-3 Badolski"], "wrong": [{"said": "(진단 뒤 반응 확인 없음)", "why": "튜터: 진단마다 반응 묻기", "type": "빠진 내용", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c107"}, {"en": "Can I ask how you clean your teeth?", "ko": "이를 어떻게 닦으시는지 여쭤봐도 될까요?", "star": false, "cases": ["1-3 Badolski"], "wrong": [{"said": "Can I ask how do you clean your teeth?", "why": "간접의문문 어순", "type": "문법", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c108"}, {"en": "★ But a tooth has five surfaces. Brushing cleans three. Food gets stuck between your teeth.", "ko": "그런데 치아에는 면이 다섯 개 있어요. 칫솔질은 세 면만 닦아요. 음식은 치아 사이에 껴요.", "star": true, "cases": ["1-3 Badolski"], "wrong": [{"said": "The tooth has five surfaces to clean, but only normal brushing can clean three surfaces. So between your teeth, the food can stuck there", "why": "can stuck ✕ · 길이", "type": "문법", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c109"}, {"en": "It's hard to tell. It depends on your general health.", "ko": "말하기 어려워요. 전신 건강에 따라 달라요.", "star": false, "cases": ["1-3 Badolski"], "wrong": [{"said": "I think it is recent, because you didn't have this kind of gum disease before", "why": "근거 없는 단정 (튜터)", "type": "판단·답하기", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c110"}, {"en": "You haven't seen a GP for years. There may be a hidden problem, like diabetes.", "ko": "몇 년 동안 GP를 안 보셨어요. 당뇨 같은 숨은 문제가 있을 수 있어요.", "star": false, "cases": ["1-3 Badolski"], "wrong": [{"said": "the people who has diabetes can have this kind of much bone loss.", "why": "일반론 → 환자 중심 (튜터) · who has ✕", "type": "뜻·표현", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c111"}, {"en": "★ I just want to rule it out, to be safe. Please see your GP for a blood test.", "ko": "그냥 혹시 모르니 확인하고 싶어요. GP에서 혈액검사를 받아 보세요.", "star": true, "cases": ["1-3 Badolski"], "wrong": [{"said": "I'm not sure, but I recommend you to visit your GP to have a blood test", "why": "recommend you to ✕ · I'm not sure로 시작", "type": "문법(동사 패턴)", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c112"}, {"en": "★ Diabetes makes your mouth dry. It lowers blood flow. It raises bad bacteria. It lowers your immunity.", "ko": "당뇨는 입을 마르게 해요. 혈류를 줄여요. 나쁜 세균을 늘려요. 면역을 떨어뜨려요.", "star": true, "cases": ["1-3 Badolski"], "wrong": [{"said": "the diabetes can narrow your blood vessel and can lower your immunity", "why": "입마름 빠짐 (4가지 중 3개)", "type": "빠진 내용", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c113"}, {"en": "There is a good GP nearby. I can write a letter for you.", "ko": "근처에 좋은 GP가 있어요. 제가 의뢰서를 써 드릴 수 있어요.", "star": false, "cases": ["1-3 Badolski"], "wrong": [{"said": "I know which is a great GP right next door. So if you want, I can write a letter to refer you to GP.", "why": "which 관계절 ✕", "type": "문법", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c114"}, {"en": "★ I will not remove any tooth today. Not without a blood test.", "ko": "오늘은 어떤 치아도 빼지 않을 거예요. 혈액검사 없이는 안 돼요.", "star": true, "cases": ["1-3 Badolski"], "wrong": [{"said": "(환자 질문 \"Do I need to just have teeth removed?\"에 답 없음)", "why": "환자 질문에 바로 답하기", "type": "빠진 내용", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c115"}, {"en": "★ Today I will start with a clean. It lowers the germs, but can't reach deep pockets.", "ko": "오늘은 스케일링부터 시작할게요. 세균은 줄지만, 깊은 주머니까지는 못 닿아요.", "star": true, "cases": ["1-3 Badolski"], "wrong": [{"said": "The first one is do nothing… And the second one is refer you to a gum specialist", "why": "튜터: do nothing → by me → specialist", "type": "빠진 내용", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c116"}, {"en": "For a deep clean, I'll refer you to a gum specialist.", "ko": "깊은 세정은 잇몸 전문의에게 의뢰해 드릴게요.", "star": false, "cases": ["1-3 Badolski"], "wrong": [{"said": "so it is out of my scope and you need to see a specialist.", "why": "out of my scope → 환자가 \"왜 못 해요?\"", "type": "뜻·표현", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c117"}, {"en": "That's a fair question. Let me explain.", "ko": "좋은 질문이에요. 설명해 드릴게요.", "star": false, "cases": ["1-3 Badolski"], "wrong": [{"said": "Sorry?", "why": "되묻기 대신 받아 주기", "type": "판단·답하기", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c118"}, {"en": "I can do the first clean. The deep areas need special tools.", "ko": "첫 스케일링은 제가 할 수 있어요. 깊은 곳은 특수 기구가 필요해요.", "star": false, "cases": ["1-3 Badolski"], "wrong": [{"said": "Because I want you to decide with all of the information.", "why": "질문에 답하지 않음", "type": "판단·답하기", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c119"}, {"en": "Your back teeth have spaces. They are hard to reach.", "ko": "어금니에는 틈이 있어요. 거기는 닿기 어려워요.", "star": false, "cases": ["1-3 Badolski"], "wrong": [{"said": "the anatomy of your back teeth has some space to hard to reach.", "why": "to hard ✕", "type": "문법", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c120"}, {"en": "It costs more. But I still recommend it.", "ko": "비용은 더 들어요. 그래도 저는 권해 드려요.", "star": false, "cases": ["1-3 Badolski"], "wrong": [{"said": "But they can cost more, but I recommend you to visit there.", "why": "but 두 번 · recommend you to ✕", "type": "문법(동사 패턴)", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c121"}, {"en": "After that, I will see you every three months.", "ko": "그 뒤에는 3개월마다 뵐게요.", "star": false, "cases": ["1-3 Badolski"], "wrong": [{"said": "After taking a treatment there, I will review you every three months to check up.", "why": "문장 구조", "type": "뜻·표현", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c122"}, {"en": "Please brush twice a day. Clean between your teeth every day.", "ko": "하루 두 번 이를 닦아 주세요. 치아 사이도 매일 닦아 주세요.", "star": false, "cases": ["1-3 Badolski"], "wrong": [{"said": "(예방 조언 없음)", "why": "튜터: preventive advice 빠짐", "type": "빠진 내용", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c123"}, {"en": "Stopping smoking is a big part of your treatment.", "ko": "담배를 끊는 게 치료에서 큰 부분이에요.", "star": false, "cases": ["1-3 Badolski"], "wrong": [{"said": "(금연 조언 없음)", "why": "튜터: 금연 문장", "type": "빠진 내용", "round": "튜터 롤플레이", "case": "1-3 Badolski"}], "id": "c124"}, {"en": "can happen · could break", "ko": "생길 수 있어요 · 깨질 수 있어요", "star": false, "cases": ["5-6 Cooper"], "wrong": [{"said": "can be happen · could be break", "why": "be + 동사원형 ✕", "type": "문법", "round": "영 1회", "case": "5-6 Cooper"}], "id": "c125"}, {"en": "the teeth are", "ko": "치아들이 (복수 동사 are)", "star": false, "cases": ["5-6 Cooper"], "wrong": [{"said": "the teeth is", "why": "복수 동사", "type": "문법", "round": "영 1회", "case": "5-6 Cooper"}], "id": "c126"}, {"en": "I'll be quick.", "ko": "빨리 할게요.", "star": false, "cases": ["5-6 Cooper"], "wrong": [{"said": "I will be in hurry", "why": "표현", "type": "뜻·표현", "round": "영 1회", "case": "5-6 Cooper"}], "id": "c127"}, {"en": "Is that right?", "ko": "맞으세요?", "star": false, "cases": ["5-6 Cooper"], "wrong": [{"said": "Is it that right?", "why": "어순", "type": "문법", "round": "영 1회", "case": "5-6 Cooper"}], "id": "c128"}, {"en": "I'll do my best.", "ko": "최선을 다할게요.", "star": false, "cases": ["5-6 Cooper"], "wrong": [{"said": "try to my best", "why": "표현", "type": "뜻·표현", "round": "영 1회", "case": "5-6 Cooper"}], "id": "c129"}, {"en": "grind or clench your teeth", "ko": "이를 갈거나 꽉 물다", "star": false, "cases": ["5-6 Cooper"], "wrong": [{"said": "grind or clench your mouth", "why": "목적어", "type": "문법", "round": "영 1회", "case": "5-6 Cooper"}], "id": "c130"}, {"en": "Does it hurt when it rocks?", "ko": "흔들릴 때 아프세요?", "star": false, "cases": ["5-5 Cavalli"], "wrong": [{"said": "Is it hurt when it is rocking", "why": "do + 동사", "type": "문법", "round": "영 1회", "case": "5-5 Cavalli"}], "id": "c131"}, {"en": "How did you lose your teeth?", "ko": "이는 어떻게 잃으셨어요?", "star": false, "cases": ["5-5 Cavalli"], "wrong": [{"said": "why you lose your tooth-- teeth?", "why": "시제", "type": "문법", "round": "영 1회", "case": "5-5 Cavalli"}], "id": "c132"}, {"en": "Let me explain why.", "ko": "이유를 설명해 드릴게요.", "star": false, "cases": ["5-5 Cavalli"], "wrong": [{"said": "let me explain you why", "why": "explain + 사람 ✕", "type": "문법(동사 패턴)", "round": "영 1회", "case": "5-5 Cavalli"}], "id": "c133"}, {"en": "The jawbone may not heal well after an extraction.", "ko": "이를 뺀 뒤 턱뼈가 잘 낫지 않을 수 있어요.", "star": false, "cases": ["5-5 Cavalli"], "wrong": [{"said": "the jawbone cannot heal after remove a tooth", "why": "단정 ✕", "type": "판단·답하기", "round": "영 1회", "case": "5-5 Cavalli"}], "id": "c134"}, {"en": "I'd recommend having it done here.", "ko": "여기서 치료받으시길 권해 드려요.", "star": false, "cases": ["5-5 Cavalli"], "wrong": [{"said": "I recommend you to have the treatment here", "why": "recommend you to ✕", "type": "문법(동사 패턴)", "round": "영 1회", "case": "5-5 Cavalli"}], "id": "c135"}, {"en": "★ Your top jaw needs a special impression technique.", "ko": "위턱은 특별한 인상 채득 방법이 필요해요.", "star": true, "cases": ["5-5 Cavalli"], "wrong": [{"said": "it need a special mold technique", "why": "★ 문장", "type": "뜻·표현", "round": "영 1회", "case": "5-5 Cavalli"}], "id": "c136"}, {"en": "★ How do you feel about those teeth?", "ko": "그 치아들에 대해 어떻게 생각하세요?", "star": true, "cases": ["5-5 Cavalli"], "wrong": [{"said": "are you aware that is it wobbly?", "why": "판단 질문 ✕", "type": "판단·답하기", "round": "영 2회", "case": "5-5 Cavalli"}], "id": "c137"}, {"en": "You may want to consider removing it.", "ko": "빼는 것도 고려해 보시면 좋겠어요.", "star": false, "cases": ["5-5 Cavalli"], "wrong": [{"said": "Take consider, please take considering to remove it", "why": "consider + -ing", "type": "뜻·표현", "round": "영 2회", "case": "5-5 Cavalli"}], "id": "c138"}, {"en": "Are you aware that dentures need regular check-ups?", "ko": "틀니도 정기 검진이 필요하다는 거 알고 계셨어요?", "star": false, "cases": ["5-5 Cavalli"], "wrong": [{"said": "do you aware that every dental treatment need a regular checkup", "why": "be동사", "type": "문법", "round": "영 2회", "case": "5-5 Cavalli"}], "id": "c139"}, {"en": "A tooth could fall off the denture.", "ko": "틀니에서 치아가 떨어질 수 있어요.", "star": false, "cases": ["5-5 Cavalli"], "wrong": [{"said": "the teeth could be fall out", "why": "could + 동사원형", "type": "문법", "round": "영 2회", "case": "5-5 Cavalli"}], "id": "c140"}, {"en": "I just want to help you decide.", "ko": "결정하시는 걸 돕고 싶을 뿐이에요.", "star": false, "cases": ["5-5 Cavalli"], "wrong": [{"said": "I just let you know to help you to make a decision", "why": "간결", "type": "뜻·표현", "round": "영 2회", "case": "5-5 Cavalli"}], "id": "c141"}, {"en": "How did it break?", "ko": "어떻게 깨졌어요?", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "How did you broke it", "why": "did + 동사원형", "type": "문법", "round": "영 1회", "case": "5-4 Smart"}], "id": "c142"}, {"en": "Why would you like a new denture?", "ko": "왜 새 틀니를 원하세요?", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "why do you make a new denture?", "why": "시제 · 뜻", "type": "문법", "round": "영 1회", "case": "5-4 Smart"}], "id": "c143"}, {"en": "It makes you look older.", "ko": "나이 들어 보이게 해요.", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "Your old denture has the not good looking", "why": "문장 구조", "type": "뜻·표현", "round": "영 1회", "case": "5-4 Smart"}], "id": "c144"}, {"en": "I'm sorry to hear that.", "ko": "그 말씀을 들으니 안타까워요.", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "Oh, sorry for hear the...", "why": "to hear", "type": "문법", "round": "영 1회", "case": "5-4 Smart"}], "id": "c145"}, {"en": "We call this denture stomatitis.", "ko": "이걸 의치성 구내염이라고 해요.", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "we can call it as denture stomatitis", "why": "call A B, as ✕", "type": "문법", "round": "영 1회", "case": "5-4 Smart"}], "id": "c146"}, {"en": "Please put a towel in the sink first.", "ko": "세면대에 수건을 먼저 깔아 주세요.", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "please cleaning it with a towel underneath", "why": "please + 동사원형 · 자료 문장", "type": "문법", "round": "영 1회", "case": "5-4 Smart"}], "id": "c147"}, {"en": "What were you doing when you dropped it?", "ko": "떨어뜨렸을 때 뭘 하고 계셨어요?", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "What were you do when you dropped it?", "why": "진행형", "type": "문법", "round": "영 2회", "case": "5-4 Smart"}], "id": "c148"}, {"en": "Your gum can grow extra folds.", "ko": "잇몸이 겹겹이 자랄 수 있어요.", "star": false, "cases": ["5-4 Smart"], "wrong": [{"said": "The gum is grow and grumpy", "why": "is + 동사원형 ✕", "type": "문법", "round": "영 2회", "case": "5-4 Smart"}], "id": "c149"}, {"en": "★ Let's start with some Vaseline.", "ko": "바세린부터 발라 봐요.", "star": true, "cases": ["5-4 Smart"], "wrong": [{"said": "I will give you a Vaseline", "why": "★ 자료 문장", "type": "뜻·표현", "round": "영 2회", "case": "5-4 Smart"}], "id": "c150"}, {"en": "I recommend you see your GP.", "ko": "GP를 만나 보시길 권해요.", "star": false, "cases": ["5-4 Smart", "4-7 Crockett"], "wrong": [{"said": "I recommend you to visit your GP", "why": "recommend you to ✕", "type": "문법(동사 패턴)", "round": "영 2회", "case": "5-4 Smart"}, {"said": "I recommend you to visit your GP", "why": "recommend you to ✕", "type": "문법(동사 패턴)", "round": "영 1회", "case": "4-7 Crockett"}], "id": "c151"}, {"en": "Let me explain how diabetes affects your gums.", "ko": "당뇨가 잇몸에 어떤 영향을 주는지 설명해 드릴게요.", "star": false, "cases": ["5-3 Naseem"], "wrong": [{"said": "I want to explain you about the diabetes", "why": "explain + 사람 ✕", "type": "문법(동사 패턴)", "round": "영 1회", "case": "5-3 Naseem"}], "id": "c152"}, {"en": "What made you decide to replace it now?", "ko": "왜 지금 바꾸기로 하셨어요?", "star": false, "cases": ["5-3 Naseem"], "wrong": [{"said": "why do you want replace it now?", "why": "to 빠짐", "type": "빠진 내용", "round": "영 1회", "case": "5-3 Naseem"}], "id": "c153"}, {"en": "Do the teeth next to the gaps hurt?", "ko": "빈 곳 옆 치아가 아프세요?", "star": false, "cases": ["5-3 Naseem"], "wrong": [{"said": "do you have any pain or discomfort on the tooths", "why": "teeth 복수형", "type": "문법", "round": "영 1회", "case": "5-3 Naseem"}], "id": "c154"}, {"en": "★ The government runs a lot of programs.", "ko": "정부에서 하는 프로그램이 많아요.", "star": true, "cases": ["5-3 Naseem"], "wrong": [{"said": "government has so many programs", "why": "★ 문장", "type": "뜻·표현", "round": "영 1회", "case": "5-3 Naseem"}], "id": "c155"}, {"en": "It is only for a few weeks.", "ko": "몇 주 동안만이에요.", "star": false, "cases": ["5-3 Naseem"], "wrong": [{"said": "it is temporary for some few weeks", "why": "some few ✕", "type": "문법", "round": "영 1회", "case": "5-3 Naseem"}], "id": "c156"}, {"en": "Can I ask why you'd like implants?", "ko": "왜 임플란트를 원하시는지 여쭤봐도 될까요?", "star": false, "cases": ["5-2 Heart valve"], "wrong": [{"said": "Can I ask why do you want implant?", "why": "간접의문문 어순", "type": "문법", "round": "영 1회", "case": "5-2 Heart valve"}], "id": "c157"}, {"en": "Do you grind or clench your teeth?", "ko": "이를 갈거나 꽉 무세요?", "star": false, "cases": ["5-2 Heart valve"], "wrong": [{"said": "do you grind or clench your mouth, teeth?", "why": "목적어", "type": "문법", "round": "영 1회", "case": "5-2 Heart valve"}], "id": "c158"}, {"en": "Your specialist will decide.", "ko": "전문의가 결정할 거예요.", "star": false, "cases": ["5-2 Heart valve"], "wrong": [{"said": "your specialist do it", "why": "시제", "type": "문법", "round": "영 1회", "case": "5-2 Heart valve"}], "id": "c159"}, {"en": "★ Let's find out together if implants are right for you.", "ko": "임플란트가 맞는지 같이 알아봐요.", "star": true, "cases": ["5-2 Heart valve"], "wrong": [{"said": "check if you are right person to have an implant", "why": "환자를 심사하는 말 → never-say", "type": "판단·답하기", "round": "영 1회", "case": "5-2 Heart valve"}], "id": "c160"}, {"en": "This medicine can make you bleed more after surgery.", "ko": "이 약 때문에 수술 뒤 피가 더 날 수 있어요.", "star": false, "cases": ["5-2 Heart valve"], "wrong": [{"said": "it may irritate the stopping blood bleeding", "why": "뜻 불분명", "type": "뜻·표현", "round": "영 2회", "case": "5-2 Heart valve"}], "id": "c161"}, {"en": "★ Your health is much more important than replacing your teeth.", "ko": "치아를 바꾸는 것보다 건강이 훨씬 더 중요해요.", "star": true, "cases": ["5-2 Heart valve"], "wrong": [{"said": "it is important that more important your body than the replacing the teeth", "why": "문장 구조", "type": "뜻·표현", "round": "영 2회", "case": "5-2 Heart valve"}], "id": "c162"}, {"en": "Take two grams of amoxicillin one hour before.", "ko": "한 시간 전에 아목시실린 2그램을 드세요.", "star": false, "cases": ["5-2 Heart valve"], "wrong": [{"said": "take two gram of amoxicillin before one hour of surgery", "why": "어순", "type": "문법", "round": "영 2회", "case": "5-2 Heart valve"}], "id": "c163"}, {"en": "Did your doctor mention any precautions for dental treatment?", "ko": "의사 선생님이 치과 치료 때 주의할 점을 말씀하셨나요?", "star": false, "cases": ["5-2 Heart valve"], "wrong": [{"said": "does your doctor told you that the risk of dental treatment?", "why": "★ 문장 · 시제", "type": "문법", "round": "영 3회", "case": "5-2 Heart valve"}], "id": "c164"}, {"en": "Before I explain today's plan…", "ko": "오늘 계획을 설명해 드리기 전에…", "star": false, "cases": ["5-2 Heart valve"], "wrong": [{"said": "Before explaining you the today's plan", "why": "explain + 사람 ✕ · the 빼기", "type": "문법(동사 패턴)", "round": "영 3회", "case": "5-2 Heart valve"}], "id": "c165"}, {"en": "Is anything else worrying you about your mouth?", "ko": "입에 대해 다른 걱정은 없으세요?", "star": false, "cases": ["5-1 Ken"], "wrong": [{"said": "do you have another worries about your oral health?", "why": "another + 복수 ✕", "type": "문법", "round": "영 1회", "case": "5-1 Ken"}], "id": "c166"}, {"en": "An X-ray is a flat picture. One root filling looks a bit short.", "ko": "엑스레이는 평면 사진이에요. 신경치료 하나가 조금 짧아 보여요.", "star": false, "cases": ["5-1 Ken"], "wrong": [{"said": "it is 2D image, so I'm not sure if there is a problem or not", "why": "자신감", "type": "문법", "round": "영 1회", "case": "5-1 Ken"}], "id": "c167"}, {"en": "No, it is a different tooth. It is the crowned tooth behind the gap.", "ko": "아니요, 다른 치아예요. 빈 곳 뒤에 크라운 씌운 치아예요.", "star": false, "cases": ["5-1 Ken"], "wrong": [{"said": "Uh, is the tooth that has a metal cap on it", "why": "질문에 맞는 답", "type": "판단·답하기", "round": "영 1회", "case": "5-1 Ken"}], "id": "c168"}, {"en": "★ High cholesterol and gum disease make each other worse.", "ko": "고지혈증과 잇몸병은 서로를 더 나쁘게 해요.", "star": true, "cases": ["5-1 Ken"], "wrong": [{"said": "it can irritate our body", "why": "쉬운 ★ 문장", "type": "뜻·표현", "round": "영 1회", "case": "5-1 Ken"}], "id": "c169"}, {"en": "We will think about your age and health then.", "ko": "그때 나이와 건강 상태를 같이 고려할게요.", "star": false, "cases": ["5-1 Ken"], "wrong": [{"said": "with considering to your age", "why": "문법", "type": "문법", "round": "영 1회", "case": "5-1 Ken"}], "id": "c170"}, {"en": "One of these has happened.", "ko": "그중 하나가 생겼어요.", "star": false, "cases": ["4-9 Singh"], "wrong": [{"said": "one of it happen now", "why": "주어 · 시제", "type": "문법", "round": "영 1회", "case": "4-9 Singh"}], "id": "c171"}, {"en": "I'm sorry this happened.", "ko": "이런 일이 생겨 죄송해요.", "star": false, "cases": ["4-9 Singh"], "wrong": [{"said": "I'm sorry to that happened now", "why": "문장 구조", "type": "뜻·표현", "round": "영 1회", "case": "4-9 Singh"}], "id": "c172"}, {"en": "I can remove the root today.", "ko": "오늘 뿌리를 빼 드릴 수 있어요.", "star": false, "cases": ["4-9 Singh"], "wrong": [{"said": "remove this to- root by me here today", "why": "어순", "type": "문법", "round": "영 1회", "case": "4-9 Singh"}], "id": "c173"}, {"en": "We can leave it there.", "ko": "그대로 둘 수도 있어요.", "star": false, "cases": ["4-9 Singh"], "wrong": [{"said": "we can s- stay it there", "why": "leave", "type": "문법", "round": "영 1회", "case": "4-9 Singh"}], "id": "c174"}, {"en": "I can't give an exact number.", "ko": "정확한 숫자는 말씀드리기 어려워요.", "star": false, "cases": ["4-9 Singh"], "wrong": [{"said": "I cannot for sure, so I will look it up", "why": "숫자 약속 안 하기", "type": "판단·답하기", "round": "영 1회", "case": "4-9 Singh"}], "id": "c175"}, {"en": "Yes. The risks are the same.", "ko": "네. 위험은 똑같아요.", "star": false, "cases": ["4-9 Singh"], "wrong": [{"said": "No, because it is same procedure", "why": "질문에 맞는 답", "type": "판단·답하기", "round": "영 1회", "case": "4-9 Singh"}], "id": "c176"}, {"en": "It cannot heal on its own.", "ko": "저절로 낫지 않아요.", "star": false, "cases": ["4-8 Terry"], "wrong": [{"said": "it cannot heal its own", "why": "heal on its own", "type": "뜻·표현", "round": "영 1회", "case": "4-8 Terry"}], "id": "c177"}, {"en": "The area around the root tip is swollen.", "ko": "뿌리 끝 주변이 부어 있어요.", "star": false, "cases": ["4-8 Terry"], "wrong": [{"said": "there will be a inflammation", "why": "쉬운 말", "type": "뜻·표현", "round": "영 1회", "case": "4-8 Terry"}], "id": "c178"}, {"en": "In the past, it was hard to see a dentist.", "ko": "예전에는 치과에 가기가 어려웠죠.", "star": false, "cases": ["4-8 Terry"], "wrong": [{"said": "back then, there is no chance to visit the dentist", "why": "과거 시제", "type": "문법", "round": "영 1회", "case": "4-8 Terry"}], "id": "c179"}, {"en": "I put in a small sponge and a few stitches.", "ko": "작은 스펀지와 몇 바늘 꿰맸어요.", "star": false, "cases": ["4-8 Terry"], "wrong": [{"said": "with I put some gelatin sponge, and I will give you a stitch", "why": "문법 · 용어", "type": "문법", "round": "영 1회", "case": "4-8 Terry"}], "id": "c180"}, {"en": "We treat every patient as if they could be infected.", "ko": "저희는 모든 환자를 감염 가능성이 있다고 보고 똑같이 대해요.", "star": false, "cases": ["4-8 Terry"], "wrong": [{"said": "we treat every patient can get infected", "why": "문장 구조", "type": "뜻·표현", "round": "영 1회", "case": "4-8 Terry"}], "id": "c181"}, {"en": "I can't promise, but…", "ko": "약속은 못 드리지만…", "star": false, "cases": ["4-8 Terry"], "wrong": [{"said": "I'm not sure for sure", "why": "중복 · 자신감", "type": "문법", "round": "영 1회", "case": "4-8 Terry"}], "id": "c182"}, {"en": "I see you smoke about fifteen a day, and stopped three days ago. Is that right?", "ko": "하루 15개비쯤 피우시다가 3일 전에 끊으셨군요. 맞으세요?", "star": false, "cases": ["4-7 Crockett"], "wrong": [{"said": "I can see that you smoke and start to smoking a little bit and do drink alcohol", "why": "음주를 단정한 것처럼 들림", "type": "판단·답하기", "round": "영 1회", "case": "4-7 Crockett"}], "id": "c183"}, {"en": "Is the pain different from before the tooth came out?", "ko": "이를 빼기 전과 통증이 달라요?", "star": false, "cases": ["4-7 Crockett"], "wrong": [{"said": "is the pain has changed before and after tooth removal?", "why": "문법", "type": "문법", "round": "영 1회", "case": "4-7 Crockett"}], "id": "c184"}, {"en": "★ I'd encourage you to talk to your dentist about it.", "ko": "그 치과의사와 직접 얘기해 보시길 권해 드려요.", "star": true, "cases": ["4-7 Crockett"], "wrong": [{"said": "Usually contact them directly is the first and the most effective way to communicate them", "why": "문법 + ★", "type": "문법", "round": "영 1회", "case": "4-7 Crockett"}], "id": "c185"}, {"en": "You have every right to make a complaint.", "ko": "불만을 제기하실 권리가 충분히 있어요.", "star": false, "cases": ["4-7 Crockett"], "wrong": [{"said": "you have every right to claim a report", "why": "쓰지 않는 표현", "type": "뜻·표현", "round": "영 1회", "case": "4-7 Crockett"}], "id": "c186"}, {"en": "the teeth next to it", "ko": "그 옆 치아들", "star": false, "cases": ["4-7 Crockett"], "wrong": [{"said": "the remnant tooth", "why": "뜻 불분명", "type": "뜻·표현", "round": "영 1회", "case": "4-7 Crockett"}], "id": "c187"}, {"en": "★ Has the swelling changed in size?", "ko": "부기 크기가 달라졌어요?", "star": true, "cases": ["4-6 James"], "wrong": [{"said": "Is the swelling getting worse? The size and extent", "why": "★ 문장", "type": "뜻·표현", "round": "영 1회", "case": "4-6 James"}], "id": "c188"}, {"en": "Who started it, and why do you take it?", "ko": "누가 처방했고, 왜 드세요?", "star": false, "cases": ["4-6 James"], "wrong": [{"said": "who did you give it and why do you take it?", "why": "문법", "type": "문법", "round": "영 1회", "case": "4-6 James"}], "id": "c189"}, {"en": "Aspirin stops the blood from clotting, so it oozes for longer.", "ko": "아스피린은 피가 굳는 걸 막아요. 그래서 피가 더 오래 스며 나와요.", "star": false, "cases": ["4-6 James"], "wrong": [{"said": "aspirin s-stop the blood clot formed", "why": "문법", "type": "문법", "round": "영 1회", "case": "4-6 James"}], "id": "c190"}, {"en": "It would be out of pocket for you.", "ko": "본인 부담이 될 거예요.", "star": false, "cases": ["4-6 James"], "wrong": [{"said": "it will be out of, out of pocket of yours", "why": "표현", "type": "뜻·표현", "round": "영 1회", "case": "4-6 James"}], "id": "c191"}, {"en": "I can't tell you for sure.", "ko": "확실하게는 말씀드리기 어려워요.", "star": false, "cases": ["4-6 James"], "wrong": [{"said": "I cannot sure for sure yet", "why": "문법", "type": "문법", "round": "영 1회", "case": "4-6 James"}], "id": "c192"}, {"en": "I will avoid using the needle many times.", "ko": "주사를 여러 번 놓지 않도록 할게요.", "star": false, "cases": ["4-6 James"], "wrong": [{"said": "I will not give here and there numbing injection", "why": "어색함", "type": "뜻·표현", "round": "영 1회", "case": "4-6 James"}], "id": "c193"}, {"en": "Did your surgeon say you need antibiotics for dental treatment?", "ko": "외과 선생님이 치과 치료 때 항생제가 필요하다고 하셨어요?", "star": false, "cases": ["4-5 Mark"], "wrong": [{"said": "does your surgeon talk to that you need antibiotic", "why": "문법", "type": "문법", "round": "영 1회", "case": "4-5 Mark"}], "id": "c194"}, {"en": "Long steroid use makes it harder for your body to cope with stress.", "ko": "스테로이드를 오래 쓰면 몸이 스트레스를 견디기 어려워져요.", "star": false, "cases": ["4-5 Mark"], "wrong": [{"said": "steroid can reduce the resistance of stress of our body", "why": "어색함", "type": "뜻·표현", "round": "영 1회", "case": "4-5 Mark"}], "id": "c195"}, {"en": "someone to stay with you all day", "ko": "하루 종일 곁에 있어 줄 사람", "star": false, "cases": ["4-5 Mark"], "wrong": [{"said": "someone who care you about 24 hours", "why": "문법", "type": "문법", "round": "영 1회", "case": "4-5 Mark"}], "id": "c196"}, {"en": "options to help you relax", "ko": "긴장을 푸는 데 도움이 되는 방법들", "star": false, "cases": ["4-5 Mark"], "wrong": [{"said": "options to reduce the anxious", "why": "품사", "type": "문법", "round": "영 1회", "case": "4-5 Mark"}], "id": "c197"}, {"en": "avoid hard food for 24 hours", "ko": "24시간 동안 딱딱한 음식은 피하기", "star": false, "cases": ["4-5 Mark"], "wrong": [{"said": "avoid the hard and harsh food 24 hour", "why": "for 빠짐", "type": "빠진 내용", "round": "영 1회", "case": "4-5 Mark"}], "id": "c198"}, {"en": "Who prescribed it?", "ko": "누가 처방했어요?", "star": false, "cases": ["4-4 Amara"], "wrong": [{"said": "who prescribed to this one?", "why": "to ✕", "type": "문법", "round": "영 1회", "case": "4-4 Amara"}], "id": "c199"}, {"en": "Have you had a tooth out before?", "ko": "전에 이를 뺀 적 있으세요?", "star": false, "cases": ["4-4 Amara"], "wrong": [{"said": "is it your first time to take out the tooth?", "why": "어색한 구조", "type": "뜻·표현", "round": "영 1회", "case": "4-4 Amara"}], "id": "c200"}, {"en": "★ Use it 20 minutes on, 20 minutes off.", "ko": "20분 대고, 20분 떼세요.", "star": true, "cases": ["4-4 Amara"], "wrong": [{"said": "Put it in twenty minute and put it off twenty minute", "why": "★ 문장", "type": "뜻·표현", "round": "영 1회", "case": "4-4 Amara"}], "id": "c201"}, {"en": "any bleeding that worries you", "ko": "걱정되는 출혈이 있으면", "star": false, "cases": ["4-4 Amara"], "wrong": [{"said": "bleeding causes you, uh, you irritate", "why": "뜻이 바뀜", "type": "뜻·표현", "round": "영 1회", "case": "4-4 Amara"}], "id": "c202"}, {"en": "Panadol is usually enough.", "ko": "보통 파나돌이면 충분해요.", "star": false, "cases": ["4-4 Amara"], "wrong": [{"said": "Panadol was enough… there were not a big pain", "why": "시제", "type": "문법", "round": "영 1회", "case": "4-4 Amara"}], "id": "c203"}, {"en": "I'd like to check your gums every three months.", "ko": "3개월마다 잇몸을 봐 드리고 싶어요.", "star": false, "cases": ["4-4 Amara"], "wrong": [{"said": "I strongly recommend you to review every three months", "why": "recommend you to ✕", "type": "문법(동사 패턴)", "round": "영 1회", "case": "4-4 Amara"}], "id": "c204"}, {"en": "★ Have you had a tooth removed before?", "ko": "전에 이를 뺀 적 있으세요?", "star": true, "cases": ["4-3 McKenzie"], "wrong": [{"said": "it is your first time to taken out a tooth", "why": "문법 · 단정하지 않기", "type": "판단·답하기", "round": "영 1회", "case": "4-3 McKenzie"}], "id": "c205"}, {"en": "I recommend taking the tooth out.", "ko": "이를 빼시길 권해요.", "star": false, "cases": ["4-3 McKenzie"], "wrong": [{"said": "I recommend a tooth removed", "why": "문법", "type": "문법", "round": "영 1회", "case": "4-3 McKenzie"}], "id": "c206"}, {"en": "Smoking can pull the clot out.", "ko": "담배를 피우면 피딱지가 빠질 수 있어요.", "star": false, "cases": ["4-3 McKenzie"], "wrong": [{"said": "it can get the blood out of the socket", "why": "피 → 피딱지", "type": "뜻·표현", "round": "영 1회", "case": "4-3 McKenzie"}], "id": "c207"}, {"en": "bleeding, swelling, or an infection", "ko": "출혈, 부기, 또는 감염", "star": false, "cases": ["4-3 McKenzie"], "wrong": [{"said": "some after infection can be happened", "why": "수동형 ✕", "type": "문법", "round": "영 1회", "case": "4-3 McKenzie"}], "id": "c208"}, {"en": "It's not common, but I want you to know.", "ko": "흔하진 않지만 알고 계셨으면 해요.", "star": false, "cases": ["4-3 McKenzie"], "wrong": [{"said": "It is very not common, so I just tell you before it", "why": "문법", "type": "문법", "round": "영 1회", "case": "4-3 McKenzie"}], "id": "c209"}, {"en": "discuss ways to replace it", "ko": "대체 방법 의논하기", "star": false, "cases": ["4-3 McKenzie"], "wrong": [{"said": "discuss about the replacing options", "why": "discuss + about ✕", "type": "문법(동사 패턴)", "round": "영 1회", "case": "4-3 McKenzie"}], "id": "c210"}, {"en": "Let me sit you up.", "ko": "의자를 세워 드릴게요.", "star": false, "cases": ["4-2 Espito"], "wrong": [{"said": "Let me sit up", "why": "내가 앉는다는 뜻이 됨", "type": "뜻·표현", "round": "영 1회", "case": "4-2 Espito"}], "id": "c211"}, {"en": "★ I am sure you heard that sound earlier.", "ko": "아까 그 소리 들으셨을 거예요.", "star": true, "cases": ["4-2 Espito"], "wrong": [{"said": "I think you may heard some sounds", "why": "may heard ✕", "type": "뜻·표현", "round": "영 1회", "case": "4-2 Espito"}], "id": "c212"}, {"en": "Do you remember we talked about possible complications before we started?", "ko": "시작하기 전에 생길 수 있는 합병증 얘기했던 거 기억나세요?", "star": false, "cases": ["4-2 Espito"], "wrong": [{"said": "we discuss about the possible complication before we proceed?", "why": "discuss about ✕ · 과거형", "type": "문법(동사 패턴)", "round": "영 1회", "case": "4-2 Espito"}], "id": "c213"}, {"en": "I will go ahead.", "ko": "계속 진행할게요.", "star": false, "cases": ["4-2 Espito"], "wrong": [{"said": "I will proceed it", "why": "proceed는 목적어 ✕", "type": "문법", "round": "영 1회", "case": "4-2 Espito"}], "id": "c214"}, {"en": "Leaving the infection there is riskier.", "ko": "감염을 그대로 두는 게 더 위험해요.", "star": false, "cases": ["4-2 Espito"], "wrong": [{"said": "leaving the infection left is not a good way", "why": "어색함", "type": "뜻·표현", "round": "영 1회", "case": "4-2 Espito"}], "id": "c215"}, {"en": "Please do not rinse for 24 hours.", "ko": "24시간 동안 입을 헹구지 마세요.", "star": false, "cases": ["4-2 Espito"], "wrong": [{"said": "please don't rinse 24 hours", "why": "for 빠짐", "type": "빠진 내용", "round": "영 1회", "case": "4-2 Espito"}], "id": "c216"}];
-const KEY = "adc_osce_wrong_sentences_v1";
-let store = {};
-try { store = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { store = {}; }
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+const $ = id => document.getElementById(id);
+const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[ch]));
+const clean = t => String(t || "").replace(/★/g, "").replace(/\s+/g, " ").trim();
+const starHtml = t => esc(t).replace(/★/g, '<span class="st">★</span>');
+const shuffle = a => { for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 
+/* ── 저장: 롤플레이(index) · 섹션(sections) · 공부(study) 페이지와 같은 키를 그대로 쓴다 ── */
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } },
+  raw(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  setRaw(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+};
+const opt = {
+  get eng(){ return LS.get("sec.engine", "tts"); }, set eng(v){ LS.set("sec.engine", v); },
+  get elk(){ return LS.raw("osce.elkey") || ""; },
+  get elv(){ return LS.raw("osce.elvoice") || ""; }
+};
+const FAST_MODEL = "claude-haiku-4-5-20251001";
+const AI = {
+  get key(){ return LS.raw("osce.key") || ""; },
+  get rpModel(){ return LS.raw("osce.model") || "claude-sonnet-5"; },
+  get srl(){ return LS.raw("osce.srlang") || "en-AU"; },
+  get stt(){ const v = LS.get("sec.stt", null); return v || (LS.raw("osce.stt") === "scribe" ? "scribe" : "browser"); },
+  set stt(v){ LS.set("sec.stt", v); },
+  get grade(){ return LS.get("sec.grade", "fast"); }, set grade(v){ LS.set("sec.grade", v); },
+  get model(){ return AI.grade === "rp" ? AI.rpModel : FAST_MODEL; },
+  get on(){ return AI.grade !== "off" && !!AI.key; }
+};
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const canMic = () => AI.stt === "scribe" ? !!(navigator.mediaDevices && window.MediaRecorder) : !!SR;
+
+/* ── 복습 기록 (이 페이지 전용) ── */
+const KEY = "jy.cards.v1";
+let store = LS.get(KEY, {}) || {};
+const save = () => LS.set(KEY, store);
 const DAY = 86400000;
-function st(id){ return store[id] || (store[id] = {ease:2.5, ivl:0, due:0, reps:0, lapses:0}); }
-function isDue(id){ const s = store[id]; return !s || s.due <= Date.now(); }
+const st = id => store[id] || (store[id] = { ease:2.5, ivl:0, due:0, reps:0, lapses:0 });
+const isDue = id => { const s = store[id]; return !s || s.due <= Date.now(); };
 
-const caseSel = document.getElementById("caseSel");
+/* ── 음성 (섹션 페이지와 같은 방식) ── */
+const canSpeak = "speechSynthesis" in window;
+let vDr = null;
+function voicesReady(){
+  return new Promise(res => {
+    if(!canSpeak) return res([]);
+    const now = speechSynthesis.getVoices();
+    if(now && now.length) return res(now);
+    let done = false; const fin = () => { if(!done){ done = true; res(speechSynthesis.getVoices() || []); } };
+    speechSynthesis.onvoiceschanged = fin; setTimeout(fin, 1500);
+  });
+}
+function voiceScore(v){
+  const lang = (v.lang || "").replace("_","-"); let sc = 0;
+  if(lang.startsWith("en-AU")) sc += 10; else if(lang.startsWith("en-NZ")) sc += 5; else if(lang.startsWith("en-GB")) sc += 4; else if(lang.startsWith("en")) sc += 1;
+  if(/natural/i.test(v.name)) sc += 20; else if(/online|neural/i.test(v.name)) sc += 12; else if(/google/i.test(v.name)) sc += 3;
+  return sc;
+}
+voicesReady().then(vs => {
+  const en = (vs || []).filter(v => v.lang && v.lang.startsWith("en")).sort((a,b) => voiceScore(b) - voiceScore(a));
+  vDr = en.find(v => v.name === LS.get("sec.vdr", "")) || en[0] || null;
+});
+const SPD = {             // 섹션 페이지의 Dentist 읽기 속도(wpm)를 그대로 따른다
+  get dr(){ return +LS.get("sec.wpm.dr", 0) || 110; },
+  base(k){ const m = LS.get("sec.vwpm", {}) || {}, b = m[k]; return (b > 60 && b < 400) ? b : 165; },
+  rate(k){ return Math.min(2, Math.max(0.5, Math.round(SPD.dr / SPD.base(k) * 100) / 100)); }
+};
+let AC = null, lastSound = 0;
+const markSound = () => { lastSound = Date.now(); };
+function wakeAudio(){
+  try{
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if(Ctx){
+      if(!AC) AC = new Ctx();
+      if(AC.state === "suspended") AC.resume().catch(() => {});
+      const buf = AC.createBuffer(1, Math.floor(AC.sampleRate * 0.6), AC.sampleRate);
+      const ch = buf.getChannelData(0); for(let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * 0.0005;
+      const src = AC.createBufferSource(); src.buffer = buf; src.connect(AC.destination); src.start();
+    }
+  }catch(e){}
+  return new Promise(r => setTimeout(r, 400));
+}
+const isCold = () => Date.now() - lastSound > 2000;
+async function playUrl(url, rate){
+  if(isCold()) await wakeAudio();
+  const a = new Audio(url); if(rate) a.playbackRate = rate;
+  a.onplaying = markSound; a.onended = markSound;
+  await a.play();
+  return a;
+}
+let speakToken = 0, elAudio = null, elWarned = false;
+function stopSpeak(){ speakToken++; if(canSpeak) speechSynthesis.cancel(); if(elAudio){ try{ elAudio.pause(); }catch(e){} } }
+function speak(text, slow){
+  const t = clean(text), tok = ++speakToken;
+  if(!canSpeak || !t) return;
+  const busy = speechSynthesis.speaking || speechSynthesis.pending;
+  if(busy) speechSynthesis.cancel();
+  const begin = cold => {
+    if(tok !== speakToken) return;
+    if(cold){ const w = new SpeechSynthesisUtterance("."); w.volume = 0; if(vDr){ w.voice = vDr; w.lang = vDr.lang; } speechSynthesis.speak(w); }
+    const u = new SpeechSynthesisUtterance(t);
+    if(vDr){ u.voice = vDr; u.lang = vDr.lang; } else u.lang = "en-AU";
+    u.rate = SPD.rate(vDr ? vDr.name : "") * (slow ? 0.75 : 1);
+    u.onstart = markSound; u.onend = markSound; u.onerror = markSound;
+    speechSynthesis.speak(u);
+  };
+  if(isCold()) wakeAudio().then(() => begin(true));
+  else setTimeout(() => begin(false), busy ? 160 : 0);
+}
+async function elFetch(url, o){
+  for(let i = 0; ; i++){
+    const res = await fetch(url, o);
+    if(res.status !== 429 || i >= 2) return res;
+    await new Promise(r => setTimeout(r, 1200 * (i + 1)));
+  }
+}
+async function elError(res){
+  let s = "", msg = "";
+  try{ const j = await res.json(), d = j && j.detail;
+    if(d && typeof d === "object"){ s = d.status || d.code || ""; msg = d.message || ""; } else if(d) msg = String(d); }catch(e){}
+  const k = (s + " " + msg).toLowerCase(); let m;
+  if(res.status === 429) m = /busy|traffic/.test(k) ? "ElevenLabs 서버가 지금 붐빕니다. 잠시 뒤 다시 해 보세요." : "ElevenLabs 동시 요청 한도에 걸렸습니다. 잠시 뒤 다시 해 보세요.";
+  else if(res.status === 402 || /quota|credit|insufficient/.test(k)) m = "ElevenLabs 크레딧이 부족합니다.";
+  else if(/permission/.test(k)) m = "이 API 키에 이 기능 권한이 꺼져 있습니다. ElevenLabs → API Keys에서 Text to Speech · Speech to Text 권한을 켜세요.";
+  else if(/voice|free user/.test(k)) m = "이 목소리는 지금 요금제에서 API로 쓸 수 없습니다. 공부 페이지에서 다른 목소리를 고르세요.";
+  else if(res.status === 401) m = "ElevenLabs 키가 거부됐습니다.";
+  else m = "ElevenLabs 오류 " + res.status;
+  return new Error(m);
+}
+async function elevenPlay(text, slow){
+  const key = opt.elk, vid = opt.elv;
+  if(!key || !vid) throw new Error("ElevenLabs 키 또는 목소리가 비어 있습니다. 공부 페이지에서 먼저 설정하세요.");
+  const res = await elFetch("https://api.elevenlabs.io/v1/text-to-speech/" + encodeURIComponent(vid), {
+    method:"POST", headers:{ "xi-api-key":key, "content-type":"application/json", "accept":"audio/mpeg" },
+    body: JSON.stringify({ text:text, model_id:"eleven_turbo_v2_5", voice_settings:{ stability:0.4, similarity_boost:0.75, style:0.35 } }) });
+  if(!res.ok) throw await elError(res);
+  const url = URL.createObjectURL(await res.blob());
+  if(elAudio){ try{ elAudio.pause(); }catch(e){} }
+  elAudio = await playUrl(url, SPD.rate("11:" + vid) * (slow ? 0.75 : 1));
+  elAudio.onended = () => { markSound(); URL.revokeObjectURL(url); };
+}
+async function sayAnswer(text, slow){
+  stopSpeak();
+  if(opt.eng === "11"){
+    try{ await elevenPlay(clean(text), slow); return; }
+    catch(e){ if(!elWarned){ elWarned = true; alert(e.message + "\n기본 음성으로 계속합니다."); } }
+  }
+  speak(text, slow);
+}
+
+/* ── 말하기 인식 (섹션 페이지와 같은 방식: 브라우저 인식 또는 ElevenLabs Scribe) ── */
+function mergeSpeech(acc, part){
+  const a = (acc || "").trim(), b = (part || "").trim();
+  if(!b) return a; if(!a) return b;
+  const la = a.toLowerCase(), lb = b.toLowerCase();
+  if(lb.startsWith(la)) return b;
+  if(la.endsWith(lb)) return a;
+  const wa = a.split(/\s+/), wb = b.split(/\s+/), max = Math.min(wa.length, wb.length, 8);
+  const norm = x => x.toLowerCase().replace(/[^a-z0-9']/g, "");
+  for(let k = max; k >= 1; k--){
+    let same = true;
+    for(let i = 0; i < k; i++) if(norm(wa[wa.length-k+i]) !== norm(wb[i])){ same = false; break; }
+    if(same) return wa.concat(wb.slice(k)).join(" ");
+  }
+  return a + " " + b;
+}
+const A = { phase:"idle", said:"", live:"", res:null, err:"", rec:null, want:false, carry:"", buf:"", restarts:0, mr:null, chunks:[], stream:null, busyMsg:"" };
+function killListen(){
+  A.want = false;
+  const r = A.rec; A.rec = null;
+  if(r){ try{ r.onresult = r.onerror = r.onend = null; r.abort(); }catch(e){} }
+  if(A.mr && A.mr.state !== "inactive"){ try{ A.mr.onstop = null; A.mr.stop(); }catch(e){} }
+  if(A.stream){ try{ A.stream.getTracks().forEach(t => t.stop()); }catch(e){} A.stream = null; }
+}
+function resetAttempt(){ killListen(); Object.assign(A, { phase:"idle", said:"", live:"", res:null, err:"", carry:"", buf:"", busyMsg:"" }); }
+function recMime(){ for(const t of ["audio/mp4","audio/webm;codecs=opus","audio/webm"]) if(window.MediaRecorder && MediaRecorder.isTypeSupported(t)) return t; return ""; }
+function startSR(){
+  let r; try{ r = new SR(); }catch(e){ A.err = "음성 인식을 시작할 수 없습니다."; A.phase = "idle"; draw(); return; }
+  r.lang = AI.srl; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1;
+  A.rec = r;
+  r.onresult = e => {
+    if(A.rec !== r) return;
+    A.restarts = 0;
+    let fin = "", interim = "";
+    for(let i = 0; i < e.results.length; i++){
+      if(e.results[i].isFinal) fin = mergeSpeech(fin, e.results[i][0].transcript);
+      else interim = mergeSpeech(interim, e.results[i][0].transcript);
+    }
+    A.buf = mergeSpeech(A.carry, fin);
+    A.live = mergeSpeech(A.buf, interim);
+    const el = $("liveTxt"); if(el) el.textContent = A.live || "…";
+  };
+  r.onerror = e => {
+    if(A.rec !== r) return;
+    const k = e && e.error;
+    if(k === "aborted" || k === "no-speech") return;
+    A.want = false;
+    A.err = (k === "not-allowed" || k === "service-not-allowed") ? "마이크 권한이 거부됐습니다. 브라우저 설정에서 허용하세요."
+          : k === "network" ? "음성 인식에 인터넷이 필요합니다." : "음성 인식 오류: " + k;
+  };
+  r.onend = () => {
+    if(A.rec !== r) return;
+    A.carry = A.buf = A.live || A.buf;
+    if(A.want && A.restarts++ < 6){ setTimeout(() => { if(A.want) startSR(); }, 150); return; }
+    A.rec = null;
+    if(A.phase === "listen" && !A.want && !A.err) return;
+    if(A.phase === "listen") finishListen();
+  };
+  try{ r.start(); }catch(e){ A.err = "음성 인식을 시작할 수 없습니다."; A.phase = "idle"; draw(); }
+}
+async function listenStart(){
+  stopSpeak(); resetAttempt();
+  if(!canMic()){ A.err = AI.stt === "scribe" ? "이 브라우저는 녹음을 지원하지 않습니다." : "이 브라우저는 음성 인식을 지원하지 않습니다. 크롬이나 엣지를 쓰세요."; draw(); return; }
+  A.phase = "listen"; A.want = true;
+  if(AI.stt === "scribe"){
+    if(!opt.elk){ A.phase = "idle"; A.err = "ElevenLabs 키가 없습니다. 설정에서 브라우저 인식으로 바꾸거나 키를 넣으세요."; draw(); return; }
+    try{
+      A.stream = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true, autoGainControl:true } });
+      const mt = recMime();
+      A.mr = mt ? new MediaRecorder(A.stream, { mimeType:mt }) : new MediaRecorder(A.stream);
+      A.chunks = []; A.mr.ondataavailable = e => { if(e.data && e.data.size) A.chunks.push(e.data); };
+      A.mr.start();
+    }catch(e){ A.phase = "idle"; A.err = "마이크를 쓸 수 없습니다. 권한을 확인하세요."; }
+    draw(); return;
+  }
+  draw(); startSR();
+}
+async function listenStop(){
+  if(A.phase !== "listen") return;
+  A.want = false;
+  if(AI.stt === "scribe"){
+    const blob = await new Promise(res => {
+      const mr = A.mr; if(!mr || mr.state === "inactive") return res(null);
+      let done = false; const fin = () => { if(done) return; done = true;
+        res(A.chunks.length ? new Blob(A.chunks, { type:A.chunks[0].type || "audio/webm" }) : null); };
+      mr.onstop = fin; setTimeout(fin, 2000); try{ mr.stop(); }catch(e){ fin(); }
+    });
+    if(A.stream){ A.stream.getTracks().forEach(t => t.stop()); A.stream = null; }
+    if(!blob || blob.size < 1200){ A.phase = "idle"; A.err = "녹음된 소리가 없습니다. 다시 말해 보세요."; draw(); return; }
+    A.phase = "busy"; A.busyMsg = "받아쓰는 중…"; draw();
+    try{ A.live = await scribeText(blob); }
+    catch(e){ A.phase = "idle"; A.err = e.message; draw(); return; }
+    return finishListen();
+  }
+  const r = A.rec;
+  if(r) await new Promise(res => { const prev = r.onend; r.onend = () => { try{ prev && prev(); }catch(e){} res(); }; try{ r.stop(); }catch(e){ res(); } setTimeout(res, 1500); });
+  A.rec = null;
+  finishListen();
+}
+async function scribeText(blob){
+  let lastErr = "";
+  for(const model of ["scribe_v2", "scribe_v1"]){
+    const fd = new FormData();
+    fd.append("file", blob, "turn.webm"); fd.append("model_id", model); fd.append("language_code", "en");
+    let res;
+    try{ res = await elFetch("https://api.elevenlabs.io/v1/speech-to-text", { method:"POST", headers:{ "xi-api-key":opt.elk }, body:fd }); }
+    catch(e){ throw new Error("받아쓰기 서버에 닿지 못했습니다."); }
+    if(res.ok){ const j = await res.json(); return (j && j.text ? j.text : "").trim(); }
+    if([401,402,403,429].includes(res.status)) throw await elError(res);
+    try{ const j = await res.json(); lastErr = (j.detail && (j.detail.message || j.detail)) || ""; }catch(e){}
+    if(res.status !== 400 && res.status !== 404 && res.status !== 422) throw new Error("받아쓰기 오류 " + res.status);
+  }
+  throw new Error("받아쓰기 오류" + (lastErr ? " — " + lastErr : ""));
+}
+async function finishListen(){
+  const said = (A.live || A.buf || "").replace(/\s+/g, " ").trim();
+  killListen();
+  if(!said){ A.phase = "idle"; A.err = A.err || "말을 알아듣지 못했습니다. 다시 말해 보세요."; draw(); return; }
+  A.said = said; A.err = "";
+  if(AI.on){
+    A.phase = "busy"; A.busyMsg = "Claude 채점 중…"; draw();
+    try{ A.res = await gradeLine(cur, said); }
+    catch(e){ A.res = null; A.err = "채점 실패: " + e.message; }
+  }
+  A.phase = "done"; shownAnswer = true;
+  draw();
+  sayAnswer(cur.en);
+}
+
+/* ── Claude 채점 (섹션 페이지와 같은 기준 · 같은 키) ── */
+const GRADE_SYS = [
+  "You grade one spoken line in ADC Part 2 OSCE communication practice (Australian dental licensing exam).",
+  "The candidate is a Korean dentist. They see the Korean meaning of the dentist's line and must say it in English to the patient.",
+  "This card comes from the candidate's own past mistakes. The past wrong version is given so you can check the same mistake is not repeated.",
+  "Compare the candidate's words with the model answer. The candidate's words come from speech recognition:",
+  "ignore recognition errors, missing punctuation, filler words, and small slips that sound alike (this/these, a/an, final -s).",
+  "Different wording is fine. Judge whether the patient would get the same message, including key facts",
+  "(numbers, drug names, doses, timings, options, warnings, the reason given), and whether the past mistake came back.",
+  "Verdict: \"o\" = same message with all key facts and the past mistake is fixed. \"p\" = mostly right, but a key detail is missing, wrong or unclear, or the past mistake came back. \"x\" = a different message, or most of it is missing.",
+  "Reply with JSON only, no other text:",
+  "{\"v\":\"o|p|x\",\"note\":\"한국어 한 문장, 40자 이내\",\"miss\":\"빠지거나 틀린 핵심을 한국어로 짧게, 없으면 빈 문자열\",\"fix\":\"...\"}",
+  "fix: only when v is not \"o\". Correct the candidate's own sentence with as few changes as possible, keeping their words where they work.",
+  "Use simple English: each sentence 12 words or fewer, no relative clauses (which/that/who), no dashes, B1 vocabulary. Empty string when v is \"o\"."
+].join("\n");
+async function gradeLine(item, said){
+  const past = item.wrong.map(w => "- " + w.said + " (" + w.why + ")").join("\n");
+  const user = "Korean meaning: " + item.ko + "\nModel answer: " + clean(item.en) +
+    "\nPast wrong version(s):\n" + past + "\nCandidate said: " + said;
+  const ac = typeof AbortController === "function" ? new AbortController() : null;
+  const bell = ac ? setTimeout(() => ac.abort(), 45000) : null;
+  let res;
+  try{
+    res = await fetch("https://api.anthropic.com/v1/messages", {
+      method:"POST", signal: ac ? ac.signal : undefined,
+      headers:{ "content-type":"application/json", "x-api-key":AI.key, "anthropic-version":"2023-06-01",
+                "anthropic-dangerous-direct-browser-access":"true" },
+      body: JSON.stringify({ model:AI.model, max_tokens:300, system:GRADE_SYS, messages:[{ role:"user", content:user }] })
+    });
+  }catch(e){ throw new Error(e && e.name === "AbortError" ? "응답이 너무 늦습니다." : "네트워크에 닿지 못했습니다."); }
+  finally{ if(bell) clearTimeout(bell); }
+  if(!res.ok){
+    if(res.status === 401) throw new Error("Claude API 키가 거부됐습니다.");
+    if(res.status === 429) throw new Error("요청 한도에 걸렸습니다.");
+    if(res.status === 404) throw new Error("모델 이름이 잘못됐습니다: " + AI.model);
+    throw new Error("API 오류 " + res.status);
+  }
+  const data = await res.json();
+  const txt = (data.content || []).filter(b => b.type === "text").map(b => b.text).join("\n");
+  const m = txt.match(/\{[\s\S]*\}/);
+  if(!m) throw new Error("채점 결과를 읽지 못했습니다.");
+  const j = JSON.parse(m[0]);
+  j.v = ({ o:"o", p:"p", x:"x" })[String(j.v || "").trim().toLowerCase()] || "p";
+  return j;
+}
+const VD = { o:"○ 맞음", p:"△ 거의", x:"× 다시" };
+const SUGGEST = { o:3, p:2, x:1 };
+
+/* ── 카드 ── */
+const caseSel = $("caseSel");
 const allCases = [];
-CARDS.forEach(c => c.cases.forEach(k => { if (!allCases.includes(k)) allCases.push(k); }));
+CARDS.forEach(c => c.cases.forEach(k => { if(!allCases.includes(k)) allCases.push(k); }));
 allCases.forEach(k => { const o = document.createElement("option"); o.value = k; o.textContent = k + " (" + CARDS.filter(c => c.cases.includes(k)).length + ")"; caseSel.appendChild(o); });
 
-const $ = id => document.getElementById(id);
 let queue = [], cur = null, shownAnswer = false, total = 0, doneCount = 0;
-
-function filtered(){
-  return CARDS.filter(c => (!caseSel.value || c.cases.includes(caseSel.value)) && (!$("starOnly").checked || c.star));
-}
-function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const filtered = () => CARDS.filter(c => (!caseSel.value || c.cases.includes(caseSel.value)) && (!$("starOnly").checked || c.star));
 function build(){
   const list = filtered();
   queue = $("modeSel").value === "due" ? shuffle(list.filter(c => isDue(c.id))) : shuffle(list.slice());
@@ -110,139 +463,124 @@ function updateStats(){
   $("stats").textContent = "남은 " + queue.length + " · 오늘 복습 " + due + " · 익힌 카드 " + learned + "/" + list.length;
   $("progBar").style.width = total ? (100 * doneCount / total) + "%" : "0";
 }
-function clean(t){ return t.replace(/★/g, "").replace(/\s+/g, " ").trim(); }
-function esc(t){ return t.replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[ch])); }
-function starHtml(t){ return esc(t).replace(/★/g, '<span class="st">★</span>'); }
-
 function next(){
-  shownAnswer = false;
-  stopMic();
-  if (!queue.length){
-    cur = null;
+  stopSpeak(); resetAttempt(); shownAnswer = false;
+  cur = queue[0] || null;
+  draw();
+}
+function attemptHTML(){
+  if(A.phase === "listen")
+    return '<div class="heard"><div class="lb">' + (AI.stt === "scribe" ? "녹음 중 — 다 말하면 ‘다 말했어요’" : "듣는 중 — 다 말하면 ‘다 말했어요’") + '</div><div class="said" id="liveTxt">' + esc(A.live || "…") + '</div></div>';
+  if(A.phase === "busy")
+    return '<div class="heard"><div class="lb">' + esc(A.busyMsg || "처리 중…") + '</div><div class="said">' + esc(A.said || A.live || "") + '</div></div>';
+  if(A.phase === "done"){
+    let h = '<div class="heard"><div class="lb">내가 말한 것</div><div class="said">' + esc(A.said) + '</div>';
+    if(A.res){
+      h += '<span class="vd ' + A.res.v + '">' + VD[A.res.v] + '</span>' +
+           (A.res.note ? '<div class="fb">' + esc(A.res.note) + '</div>' : "") +
+           (A.res.miss ? '<div class="fb"><b>빠진 것:</b> ' + esc(A.res.miss) + '</div>' : "") +
+           (A.res.fix ? '<div class="fx">' + esc(A.res.fix) + '</div>' : "");
+    }else if(A.err){ h += '<div class="er" style="margin-top:6px">' + esc(A.err) + '</div>'; }
+    else if(!AI.key && AI.grade !== "off"){ h += '<div class="fb" style="color:var(--muted)">Claude 키가 없어 채점은 건너뛰었어요. 설정에서 키를 넣을 수 있어요.</div>'; }
+    return h + '</div>';
+  }
+  return A.err ? '<div class="heard"><div class="er">' + esc(A.err) + '</div></div>' : "";
+}
+function draw(){
+  if(!cur){
     const list = filtered();
     const soon = list.map(c => store[c.id] && store[c.id].due).filter(Boolean).sort((a,b) => a-b)[0];
     $("main").innerHTML = '<div class="card done"><div style="font-size:20px;color:#1f2328;margin-bottom:6px">다 했어요 👏</div>' +
       ($("modeSel").value === "due" ? "지금 복습할 카드가 없어요." + (soon && soon > Date.now() ? "<br>다음 복습: " + new Date(soon).toLocaleString("ko-KR") : "") : "") +
-      '<div style="margin-top:14px"><button class="primary" onclick="document.getElementById(\'modeSel\').value=\'all\';build()">전체 다시 연습</button></div></div>';
+      '<div style="margin-top:14px"><button class="primary" id="againAll">전체 다시 연습</button></div></div>';
+    $("againAll").onclick = () => { $("modeSel").value = "all"; build(); };
     updateStats(); return;
   }
-  cur = queue[0];
   const w = cur.wrong;
   const meta = cur.cases.map(k => '<span class="tag">' + esc(k) + '</span>').join("") +
     (cur.star ? '<span class="tag star">★ 꼭 말할 문장</span>' : "") +
     '<span class="tag">' + esc([...new Set(w.map(x => x.type))].join(" · ")) + '</span>';
+  let btns;
+  if(A.phase === "listen") btns = '<button id="cancelBtn">취소</button><button class="live" id="stopBtn">■ 다 말했어요</button>';
+  else if(A.phase === "busy") btns = '<button disabled>' + esc(A.busyMsg || "처리 중…") + '</button>';
+  else btns = '<button id="micBtn"' + (canMic() ? "" : " disabled") + '>🎤 ' + (A.phase === "done" ? "다시 말하기" : "말하기") + '</button>' +
+              (shownAnswer ? "" : '<button class="primary" id="showBtn">정답 보기</button>');
+  const sug = A.res ? SUGGEST[A.res.v] : 0;
   $("main").innerHTML =
     '<div class="card">' +
       '<div class="meta">' + meta + '</div>' +
       '<div class="ko">' + esc(cur.ko) + '</div>' +
-      '<div class="hint">영어로 소리 내어 말해 보세요.</div>' +
-      '<div class="row">' +
-        '<button class="mic" id="micBtn">🎤 말하기</button>' +
-        '<button class="primary" id="showBtn">정답 보기</button>' +
-      '</div>' +
-      '<div class="heard" id="heard"></div>' +
-      '<div class="answer" id="answer">' +
-        '<div class="en" id="enLine">' + starHtml(cur.en) + '</div>' +
-        '<div class="row" style="margin-top:8px"><button id="ttsBtn">🔊 듣기</button><button id="ttsSlow">🐢 천천히</button></div>' +
-        '<div class="wrongs">' + w.map(x =>
-          '<div class="wrong"><div>내가 했던 말 (' + esc(x.case) + ' · ' + esc(x.round) + '): <span class="said">' + esc(x.said) + '</span></div>' +
-          '<div class="why">' + esc(x.why) + '</div></div>').join("") + '</div>' +
-      '</div>' +
-      '<div class="rate" id="rate">' +
-        '<button class="again" data-r="1">다시<small>1 · 곧 다시</small></button>' +
-        '<button class="hard" data-r="2">어려움<small>2</small></button>' +
-        '<button class="good" data-r="3">좋음<small>3</small></button>' +
-        '<button class="easy" data-r="4">쉬움<small>4</small></button>' +
-      '</div>' +
-      '<div class="keys"><kbd>Space</kbd> 정답 보기 · <kbd>M</kbd> 말하기 · <kbd>L</kbd> 듣기 · <kbd>1</kbd>–<kbd>4</kbd> 평가</div>' +
+      (shownAnswer ? "" : '<div class="hint">영어로 소리 내어 말해 보세요.</div>') +
+      '<div class="row">' + btns + '</div>' +
+      attemptHTML() +
+      (shownAnswer ?
+        '<div class="answer">' +
+          '<div class="en">' + starHtml(cur.en) + '</div>' +
+          '<div class="row" style="margin-top:8px"><button id="ttsBtn">🔊 듣기</button><button id="ttsSlow">🐢 천천히</button></div>' +
+          w.map(x => '<div class="wrong"><div>내가 했던 말 (' + esc(x.case) + ' · ' + esc(x.round) + '): <span class="said">' + esc(x.said) + '</span></div>' +
+                     '<div class="why">' + esc(x.why) + '</div></div>').join("") +
+        '</div>' +
+        '<div class="rate">' +
+          '<button class="again' + (sug === 1 ? " pick" : "") + '" data-r="1">다시<small>1 · 곧 다시</small></button>' +
+          '<button class="hard' + (sug === 2 ? " pick" : "") + '" data-r="2">어려움<small>2</small></button>' +
+          '<button class="good' + (sug === 3 ? " pick" : "") + '" data-r="3">좋음<small>3</small></button>' +
+          '<button class="easy" data-r="4">쉬움<small>4</small></button>' +
+        '</div>' : "") +
+      '<div class="keys"><kbd>M</kbd> 말하기 · 다 말했어요 · <kbd>Space</kbd> 정답 보기 · <kbd>L</kbd> 듣기 · <kbd>1</kbd>–<kbd>4</kbd> 평가' + (sug ? " · 테두리 = 채점 결과로 추천한 평가" : "") + '</div>' +
     '</div>';
-  $("showBtn").onclick = show;
-  $("micBtn").onclick = toggleMic;
-  $("ttsBtn").onclick = () => speak(clean(cur.en), 0.95);
-  $("ttsSlow").onclick = () => speak(clean(cur.en), 0.7);
-  document.querySelectorAll("#rate button").forEach(b => b.onclick = () => rate(+b.dataset.r));
+  const on = (id, f) => { const e = $(id); if(e) e.onclick = f; };
+  on("micBtn", listenStart); on("stopBtn", listenStop); on("cancelBtn", () => { resetAttempt(); draw(); });
+  on("showBtn", show);
+  on("ttsBtn", () => sayAnswer(cur.en)); on("ttsSlow", () => sayAnswer(cur.en, true));
+  document.querySelectorAll(".rate button").forEach(b => b.onclick = () => rate(+b.dataset.r));
   updateStats();
 }
 function show(){
-  if (!cur || shownAnswer) return;
-  shownAnswer = true;
-  $("answer").style.display = "block";
-  $("rate").style.display = "flex";
-  $("showBtn").style.display = "none";
-  if ($("autoSpeak").checked) speak(clean(cur.en), 0.95);
+  if(!cur || shownAnswer || A.phase === "listen" || A.phase === "busy") return;
+  shownAnswer = true; draw(); sayAnswer(cur.en);
 }
-function fmtIvl(d){ return d < 1 ? "오늘" : Math.round(d) + "일"; }
 function rate(r){
-  if (!cur || !shownAnswer) return;
+  if(!cur || !shownAnswer || A.phase === "listen" || A.phase === "busy") return;
   const s = st(cur.id);
-  if (r === 1){ s.lapses++; s.ease = Math.max(1.3, s.ease - 0.2); s.ivl = 0; s.due = Date.now() + 60 * 1000;
+  if(r === 1){ s.lapses++; s.ease = Math.max(1.3, s.ease - 0.2); s.ivl = 0; s.due = Date.now() + 60 * 1000;
     queue.shift(); queue.splice(Math.min(3, queue.length), 0, cur); }
-  else {
-    if (r === 2){ s.ease = Math.max(1.3, s.ease - 0.15); s.ivl = s.ivl ? s.ivl * 1.2 : 1; }
-    if (r === 3){ s.ivl = s.ivl ? s.ivl * s.ease : 1; }
-    if (r === 4){ s.ease += 0.15; s.ivl = s.ivl ? s.ivl * s.ease * 1.3 : 4; }
+  else{
+    if(r === 2){ s.ease = Math.max(1.3, s.ease - 0.15); s.ivl = s.ivl ? s.ivl * 1.2 : 1; }
+    if(r === 3){ s.ivl = s.ivl ? s.ivl * s.ease : 1; }
+    if(r === 4){ s.ease += 0.15; s.ivl = s.ivl ? s.ivl * s.ease * 1.3 : 4; }
     s.reps++; s.due = Date.now() + s.ivl * DAY; queue.shift(); doneCount++;
   }
   save(); next();
 }
 
-function speak(text, rate){
-  try {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    const vs = speechSynthesis.getVoices();
-    u.voice = vs.find(v => v.lang === "en-AU") || vs.find(v => v.lang === "en-GB") || vs.find(v => /^en/.test(v.lang)) || null;
-    u.lang = u.voice ? u.voice.lang : "en-AU"; u.rate = rate || 0.95;
-    speechSynthesis.speak(u);
-  } catch (e) {}
+/* ── 설정 ── */
+function setDraw(){
+  $("engine").value = opt.eng; $("sttSel").value = AI.stt; $("gradeSel").value = AI.grade;
+  $("gradeSel").options[1].textContent = "켜기 — 롤플레이 페이지와 같은 모델 (" + AI.rpModel + ")";
+  const ok = (b, t) => '<span class="' + (b ? "ok" : "no") + '">' + (b ? "✓ " : "✕ ") + t + "</span>";
+  $("keyState").innerHTML = ok(!!AI.key, "Claude 키") + " · " + ok(!!opt.elk, "ElevenLabs 키") + " · " + ok(!!opt.elv, "ElevenLabs 목소리") +
+    (opt.elv ? "" : '<br>ElevenLabs 목소리는 공부 페이지(study.html)에서 고르세요.');
+  $("keyInputs").style.display = (!AI.key || !opt.elk) ? "grid" : "none";
 }
-
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-let rec = null, listening = false;
-function stopMic(){ if (rec && listening) { try { rec.stop(); } catch (e) {} } listening = false; }
-function norm(t){ return clean(t).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9' ]+/g, " ").split(" ").filter(Boolean); }
-function compare(said){
-  const target = norm(cur.en), got = norm(said);
-  const pool = got.slice(); let hit = 0;
-  const marks = target.map(w => { const i = pool.indexOf(w); if (i >= 0){ pool.splice(i, 1); hit++; return true; } return false; });
-  return { pct: target.length ? Math.round(100 * hit / target.length) : 0, marks };
-}
-function toggleMic(){
-  const h = $("heard");
-  if (!SR){ h.style.display = "block"; h.innerHTML = "이 브라우저는 말하기 인식을 지원하지 않아요. 소리 내어 말한 뒤 정답 보기를 누르세요."; return; }
-  if (listening){ stopMic(); return; }
-  rec = new SR(); rec.lang = "en-AU"; rec.interimResults = true; rec.maxAlternatives = 1;
-  let finalText = "";
-  rec.onresult = ev => {
-    let t = ""; for (let i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript + " ";
-    finalText = t.trim(); h.style.display = "block"; h.innerHTML = "<b>들린 말:</b> " + esc(finalText);
-  };
-  rec.onerror = ev => { h.style.display = "block"; h.innerHTML = "마이크 오류: " + esc(ev.error || "") + " — 마이크 권한을 확인하세요."; };
-  rec.onend = () => {
-    listening = false; const b = $("micBtn"); if (b){ b.classList.remove("on"); b.textContent = "🎤 다시 말하기"; }
-    if (finalText && cur){
-      const c = compare(finalText);
-      const color = c.pct >= 85 ? "var(--green)" : c.pct >= 60 ? "var(--amber)" : "var(--red)";
-      h.innerHTML = "<b>들린 말:</b> " + esc(finalText) + '<br><span class="score" style="color:' + color + '">정답 단어 ' + c.pct + "% 일치</span>";
-      show();
-      const words = clean(cur.en).split(" ");
-      let k = 0; const out = words.map(w => { const n = norm(w).length; const miss = n && !c.marks[k]; k += n; return '<span class="w' + (miss ? " miss" : "") + '">' + esc(w) + "</span>"; });
-      $("enLine").innerHTML = (cur.star ? '<span class="st">★</span> ' : "") + out.join(" ");
-    }
-  };
-  try { rec.start(); listening = true; const b = $("micBtn"); b.classList.add("on"); b.textContent = "⏹ 그만"; } catch (e) {}
-}
+$("engine").onchange = e => { opt.eng = e.target.value; setDraw(); };
+$("sttSel").onchange = e => { AI.stt = e.target.value; setDraw(); draw(); };
+$("gradeSel").onchange = e => { AI.grade = e.target.value; setDraw(); };
+$("kSave").onclick = () => {
+  const a = $("kClaude").value.trim(), b = $("kEl").value.trim();
+  if(a) LS.setRaw("osce.key", a); if(b) LS.setRaw("osce.elkey", b);
+  $("kClaude").value = $("kEl").value = ""; setDraw();
+};
+$("resetBtn").onclick = () => { if(confirm("이 페이지의 복습 기록을 모두 지울까요?")){ store = {}; save(); build(); } };
 
 document.addEventListener("keydown", e => {
-  if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
-  if (e.code === "Space"){ e.preventDefault(); show(); }
-  else if (e.key === "m" || e.key === "M"){ toggleMic(); }
-  else if ((e.key === "l" || e.key === "L") && cur){ speak(clean(cur.en), 0.95); }
-  else if (["1","2","3","4"].includes(e.key)){ rate(+e.key); }
+  if(["SELECT","INPUT","TEXTAREA"].includes(e.target.tagName)) return;
+  if(e.code === "Space"){ e.preventDefault(); show(); }
+  else if(e.key === "m" || e.key === "M"){ if(A.phase === "listen") listenStop(); else if(A.phase !== "busy") listenStart(); }
+  else if((e.key === "l" || e.key === "L") && cur && shownAnswer){ sayAnswer(cur.en); }
+  else if(["1","2","3","4"].includes(e.key)){ rate(+e.key); }
 });
 ["caseSel","modeSel","starOnly"].forEach(id => $(id).addEventListener("change", build));
-$("resetBtn").onclick = () => { if (confirm("기록을 모두 지울까요?")) { store = {}; save(); build(); } };
-try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch (e) {}
+setDraw();
 build();
 </script>
 </body>
