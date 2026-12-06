@@ -256,6 +256,7 @@
   <div id="haveData" class="hide">
     <div class="entry">
       <button class="ent wide" id="goCase"><div class="t">케이스 선택</div><div class="d">케이스를 먼저 고르고 → 블록 연습 · 한글 롤플레이 · 3분 노트 · 영어 롤플레이 · 스크립트 듣기</div></button>
+      <button class="ent rx wide" id="goLapse"><div class="t">놓친 문장 복습 (Anki)</div><div class="d" id="lapseD">블록 '한 문장씩 말하기'에서 놓침을 누른 문장만 모아 반복</div></button>
       <button class="ent wide" id="goClu"><div class="t">클러스터별 케이스</div><div class="d">클러스터 1 · 2 · 3으로 나눠서 케이스 고르기 (Nazia 시간분배표 기준)</div></button>
       <button class="ent cont wide hide" id="goLast"><div class="t" id="lastT"></div><div class="d" id="lastD"></div></button>
       <button class="ent typ" id="goType"><div class="t">블록 종류별</div><div class="d">57케이스의 같은 종류 블록을 모아서</div></button>
@@ -1287,6 +1288,7 @@ function home(){
   $("needData").classList.toggle("hide", has);
   $("haveData").classList.toggle("hide", !has);
   $("haveData2").classList.toggle("hide", !has);
+  if(has) lapseHomeNote();
   if(!has) $("homeMore").open = true;   // 케이스가 없으면 데이터 넣는 곳을 바로 보여 준다
   $("resetStats").classList.toggle("hide", !has);
   $("rate").value = String(opt.rate);
@@ -1488,6 +1490,7 @@ $("resetStats").onclick = () => {
 };
 $("goCase").onclick = () => { SELCASE = null; PICKSRC = "case"; drawPick("case"); };
 $("goClu").onclick = () => { SELCASE = null; drawCluster(); };
+$("goLapse").onclick = () => drawLapse();
 $("goType").onclick = () => drawPick("type");
 $("goRand").onclick = drawRand;
 $("goReact").onclick = () => drawReact();
@@ -1824,7 +1827,7 @@ function runDialog(onlyMissed){
     R.res[R.i] = v;
     if(A.said) R.heard[R.i] = { said:A.said, res:A.res };
     ST.seen[id] = (ST.seen[id]||0) + 1;
-    if(v === 0) ST.miss[id] = (ST.miss[id]||0) + 1;
+    if(v === 0){ ST.miss[id] = (ST.miss[id]||0) + 1; lapseAdd(id, itemAt(R.i)); }   // 놓친 문장 복습 덱에 넣는다
     else if(ST.miss[id]) ST.miss[id] = Math.max(0, ST.miss[id] - 1);
     noteAttempt(id);
     saveST(); advance();
@@ -2353,6 +2356,7 @@ function runDeck(items, title, onBack, o){
     if(v){ R.got++; if(ST.miss[it.id]) ST.miss[it.id] = Math.max(0, ST.miss[it.id]-1); }
     else{
       ST.miss[it.id] = (ST.miss[it.id]||0) + 1;
+      if(/:d\d+$/.test(it.id)) lapseAdd(it.id, it);          // Dentist 문장 카드도 놓친 문장 복습 덱에
       if(!R.missList.includes(it)) R.missList.push(it);
       // 놓친 카드는 4장 뒤에 한 번 더 나온다
       if(!it.again){ const c = Object.assign({}, it, { again:true, heard:null }); R.deck.splice(Math.min(R.deck.length, R.k + 5), 0, c); }
@@ -2377,6 +2381,150 @@ function runDeck(items, title, onBack, o){
     const miss = R.missList.map(it => Object.assign({}, it, { again:false, heard:null }));
     const btns = [{ label:"돌아가기", cls:"sec", go:onBack }];
     if(miss.length) btns.push({ label:"놓친 것만 다시", go:() => runDeck(shuffle(miss), title, onBack, o) });
+    dock(btns);
+  };
+  draw();
+}
+
+/* ── 놓친 문장 복습 (Anki 방식) ──
+   블록 '한 문장씩 말하기'(와 Dentist 문장 카드)에서 놓침을 누른 Dentist 대사를 모은다.
+   기록: ST.lapse[id] = { add, due, step, n, en, ko, ctx, code, i }  (id = 블록코드:d줄번호)
+   간격: 놓침 → 오늘 다시 · 말했음 → 1 → 3 → 7 → 14 → 30일 뒤. 30일 단계까지 말하면 덱에서 졸업 */
+const LAPSE_DAYS = [0, 1, 3, 7, 14, 30];
+const dayStart = (t) => { const d = new Date(t || Date.now()); d.setHours(0,0,0,0); return d.getTime(); };
+function lapseStore(){ ST.lapse = ST.lapse || {}; return ST.lapse; }
+function lapseAdd(id, line){       // 놓침을 누를 때마다: 덱에 넣거나, 이미 있으면 처음 단계로
+  const L = lapseStore(), c = L[id] || { add: Date.now(), n: 0 };
+  c.step = 0; c.due = Date.now(); c.n = (c.n || 0) + 1;
+  if(line){ c.en = line.en; c.ko = line.ko; c.ctx = line.ctx || ""; }
+  const m = String(id).match(/^(.*):d(\d+)$/); if(m){ c.code = m[1]; c.i = +m[2]; }
+  L[id] = c;
+}
+function lapseSeed(){              // 처음 한 번: 예전 '놓침' 기록(ST.miss ≥ 1)을 덱으로 옮긴다
+  const L = lapseStore();
+  if(ST.lapseSeeded || !SECS.length) return;
+  Object.keys(ST.miss || {}).forEach(id => {
+    if(L[id] || (ST.miss[id] || 0) < 1) return;
+    const m = id.match(/^(.*):d(\d+)$/); if(!m) return;
+    const s = byCode(m[1]), t = s && s.script[+m[2]];
+    if(!t || t.who !== "dr") return;
+    lapseAdd(id, { en:t.en, ko:t.ko, ctx: s.script[+m[2]-1] && s.script[+m[2]-1].who === "pt" ? s.script[+m[2]-1].en : "" });
+    L[id].n = Math.round(ST.miss[id]);
+  });
+  ST.lapseSeeded = Date.now(); saveST();
+}
+function lapseItem(id){            // 지금 대본에서 같은 문장을 찾아 보여 준다 (대본이 고쳐졌으면 고친 문장)
+  const c = lapseStore()[id]; if(!c) return null;
+  const s = byCode(c.code);
+  let line = null, k = -1;
+  if(s){
+    k = s.script.findIndex(t => t.who === "dr" && clean(t.en) === clean(c.en));
+    if(k < 0 && s.script[c.i] && s.script[c.i].who === "dr"){
+      const a = wordsOf(c.en || ""), b = wordsOf(s.script[c.i].en), inter = [...a].filter(w => b.has(w)).length;
+      if(!a.size || inter / Math.max(a.size, b.size, 1) >= 0.4) k = c.i;
+    }
+    if(k >= 0) line = s.script[k];
+  }
+  const ctx = line ? (s.script[k-1] && s.script[k-1].who === "pt" ? s.script[k-1].en : "") : (c.ctx || "");
+  return { id, code: s ? s.label : (c.code || ""), head: s ? s.title : "", ctx, ko: (line ? line.ko : c.ko) || "", en: line ? line.en : (c.en || "") };
+}
+const lapseIds = () => Object.keys(lapseStore()).filter(id => lapseItem(id) && lapseItem(id).en);
+const lapseDue = () => { const end = dayStart() + 864e5; return lapseIds().filter(id => (lapseStore()[id].due || 0) < end); };
+function lapseHomeNote(){
+  lapseSeed();
+  const all = lapseIds().length, due = lapseDue().length;
+  const el = $("lapseD"); if(el) el.textContent = all ? "모은 문장 " + all + "개 · 오늘 복습 " + due + "개" : "블록 '한 문장씩 말하기'에서 놓침을 누른 문장이 여기 모입니다";
+}
+function drawLapse(){
+  lapseSeed();
+  FROM = "lapse";
+  show("s-pick");
+  const L = lapseStore(), ids = lapseIds(), due = lapseDue();
+  $("pickTitle").textContent = "놓친 문장 복습";
+  $("pickLede").textContent = "블록 '한 문장씩 말하기'에서 놓침을 누른 Dentist 문장을 모았습니다. 놓침 → 오늘 다시 · 말했음 → 1일 → 3일 → 7일 → 14일 → 30일 뒤에 다시 나오고, 30일 단계까지 말하면 졸업합니다.";
+  const fmtDue = c => { const d = Math.round((dayStart(c.due) - dayStart()) / 864e5); return d <= 0 ? "오늘" : d === 1 ? "내일" : d + "일 뒤"; };
+  let h = '<div class="part open"><div class="list" style="border-top:0">' +
+    '<button class="row" id="lapseToday"'+(due.length ? "" : " disabled")+'><span class="cd">오늘</span><span class="tt">오늘 복습 시작 — '+due.length+'문장<div class="st">오늘까지 복습할 차례가 된 문장만</div></span></button>' +
+    '<button class="row" id="lapseAllGo"'+(ids.length ? "" : " disabled")+'><span class="cd">전부</span><span class="tt">전부 다시 — '+ids.length+'문장<div class="st">날짜와 상관없이 모은 문장 전부 (섞어서)</div></span></button>' +
+    '</div></div>';
+  if(!ids.length) h += '<p class="note">아직 모은 문장이 없습니다. 블록 연습의 ‘한 문장씩 말하기’에서 놓침을 누르면 여기 모입니다.</p>';
+  else{
+    h += '<h2 style="margin-top:22px">모은 문장 '+ids.length+'개</h2><p class="note">문장 오른쪽 ✕를 누르면 덱에서 뺍니다.</p>';
+    const byBlock = {};
+    ids.forEach(id => { const it = lapseItem(id); (byBlock[it.code + " · " + it.head] = byBlock[it.code + " · " + it.head] || []).push([id, it]); });
+    Object.keys(byBlock).forEach(k => {
+      h += '<div class="subj">'+esc(k)+'</div>';
+      byBlock[k].forEach(([id, it]) => { const c = L[id];
+        h += '<div class="turn dr miss" style="position:relative;padding-right:34px"><div class="who">놓침 '+(c.n || 1)+'회 · 다음 '+fmtDue(c)+' · 단계 '+(c.step || 0)+'/'+(LAPSE_DAYS.length - 1)+'</div>' +
+          '<div class="en">'+tagify(it.en)+'</div><div class="ko">'+esc(it.ko)+'</div>' +
+          '<button class="linkbtn lapseDel" data-k="'+esc(id)+'" title="덱에서 빼기" style="position:absolute;top:8px;right:8px;font-size:16px">✕</button></div>'; });
+    });
+  }
+  $("parts").innerHTML = h;
+  const go = list => runLapse(list);
+  if($("lapseToday")) $("lapseToday").onclick = () => go(shuffle(due.slice()));
+  if($("lapseAllGo")) $("lapseAllGo").onclick = () => go(shuffle(ids.slice()));
+  document.querySelectorAll("#parts .lapseDel").forEach(b => b.onclick = () => {
+    if(!confirm("이 문장을 덱에서 뺄까요?")) return;
+    delete lapseStore()[b.dataset.k]; saveST(); drawLapse();
+  });
+}
+function runLapse(ids){
+  if(!ids.length){ alert("복습할 문장이 없습니다."); return; }
+  const Q = ids.slice();
+  R.k = 0; R.veil = true; R.got = 0; R.missN = 0; R.done = 0; R.saidK = -1; R.lq = Q;
+  openRun("놓친 문장 복습", "환자 대사를 듣고, 한국어를 보고 🎤 말하기를 누른 뒤 영어로 말하세요. 놓침 → 몇 장 뒤 다시 · 말했음 → 다음 복습 날짜로.");
+  resetAttempt();
+  const nextGap = id => { const c = lapseStore()[id], st = Math.min((c.step || 0) + 1, LAPSE_DAYS.length - 1); return LAPSE_DAYS[st]; };
+  const draw = () => {
+    const id = Q[R.k], it = lapseItem(id); if(!it){ R.k++; return R.k >= Q.length ? end() : draw(); }
+    const veiled = R.veil && A.phase !== "done";
+    if(it.ctx && R.saidK !== R.k){ R.saidK = R.k; setTimeout(() => speak(it.ctx, "pt"), 150); }
+    $("runBody").innerHTML = '<div class="one">' +
+      '<div class="src">'+esc(it.code)+(it.head ? " · "+esc(it.head) : "")+'</div>' +
+      (it.ctx ? '<div class="ctx">Patient: '+tagify(it.ctx)+'</div>' : "") +
+      '<div class="ko">'+esc(it.ko)+'</div><div class="en'+(veiled?" veil":"")+'">'+tagify(it.en)+'</div></div>' +
+      attemptHTML() +
+      '<p class="counter">'+(R.k+1)+' / '+Q.length+'  ·  말함 '+R.got+' · 놓침 '+R.missN+'</p>' +
+      '<p class="note" style="text-align:center">말했음 → '+(nextGap(id) >= 30 && (lapseStore()[id].step || 0) >= LAPSE_DAYS.length - 2 ? '30일 뒤 (이번에 말하면 졸업)' : nextGap(id)+'일 뒤')+' · 놓침 → 몇 장 뒤 다시</p>';
+    bar(R.k / Q.length);
+    const btns = attemptDock(it, R.veil, end, () => { R.veil = false; draw(); sayAnswer(it.en); }, mark);
+    if(it.ctx && (A.phase === "idle" || A.phase === "done")) btns.splice(btns.length - 1, 0, { label:"환자 다시", cls:"sec", go:() => speak(it.ctx, "pt") });
+    dock(btns);
+  };
+  A.redraw = draw;
+  const mark = v => {
+    const id = Q[R.k], L = lapseStore(), c = L[id];
+    ST.seen[id] = (ST.seen[id]||0) + 1;
+    if(c){
+      if(v){
+        R.got++;
+        const st = (c.step || 0) + 1;
+        if(st >= LAPSE_DAYS.length){ delete L[id]; }                       // 30일 단계까지 말함 → 졸업
+        else{ c.step = st; c.due = dayStart() + LAPSE_DAYS[st] * 864e5; }
+        if(ST.miss[id]) ST.miss[id] = Math.max(0, ST.miss[id] - 1);
+      }else{
+        R.missN++; c.step = 0; c.due = Date.now(); c.n = (c.n || 0) + 1;
+        ST.miss[id] = (ST.miss[id]||0) + 1;
+        Q.splice(Math.min(Q.length, R.k + 4), 0, id);                          // 몇 장 뒤 다시
+      }
+    }
+    noteAttempt(id);
+    saveST();
+    stopSpeak(); resetAttempt(); A.redraw = draw;
+    R.k++; R.veil = true;
+    if(R.k >= Q.length) return end();
+    draw();
+  };
+  const end = () => {
+    stopSpeak(); resetAttempt();
+    openRun("놓친 문장 복습 · 결과", "");
+    const left = lapseDue().length;
+    $("runBody").innerHTML = '<div class="score">'+R.got+' / '+R.k+'</div><p class="note" style="margin-top:0">말한 문장 / 본 문장 (다시 나온 것 포함)</p>' +
+      '<p class="note">남은 오늘 복습: '+left+'문장 · 덱 전체: '+lapseIds().length+'문장</p>';
+    bar(1);
+    const btns = [{ label:"목록으로", cls:"sec", go:drawLapse }];
+    if(left) btns.push({ label:"오늘 복습 계속", go:() => runLapse(shuffle(lapseDue())) });
     dock(btns);
   };
   draw();
