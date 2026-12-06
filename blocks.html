@@ -2396,6 +2396,7 @@ function lapseStore(){ ST.lapse = ST.lapse || {}; return ST.lapse; }
 function lapseAdd(id, line){       // 놓침을 누를 때마다: 덱에 넣거나, 이미 있으면 처음 단계로
   const L = lapseStore(), c = L[id] || { add: Date.now(), n: 0 };
   c.step = 0; c.due = Date.now(); c.n = (c.n || 0) + 1;
+  c.miss = (c.miss || []).concat(Date.now()).slice(-30);           // 놓침을 누른 날짜 기록
   if(line){ c.en = line.en; c.ko = line.ko; c.ctx = line.ctx || ""; }
   const m = String(id).match(/^(.*):d(\d+)$/); if(m){ c.code = m[1]; c.i = +m[2]; }
   L[id] = c;
@@ -2409,7 +2410,7 @@ function lapseSeed(){              // 처음 한 번: 예전 '놓침' 기록(ST.
     const s = byCode(m[1]), t = s && s.script[+m[2]];
     if(!t || t.who !== "dr") return;
     lapseAdd(id, { en:t.en, ko:t.ko, ctx: s.script[+m[2]-1] && s.script[+m[2]-1].who === "pt" ? s.script[+m[2]-1].en : "" });
-    L[id].n = Math.round(ST.miss[id]);
+    L[id].n = Math.round(ST.miss[id]); L[id].miss = []; L[id].old = true;   // 예전 기록은 날짜를 모른다
   });
   ST.lapseSeeded = Date.now(); saveST();
 }
@@ -2427,6 +2428,11 @@ function lapseItem(id){            // 지금 대본에서 같은 문장을 찾�
   }
   const ctx = line ? (s.script[k-1] && s.script[k-1].who === "pt" ? s.script[k-1].en : "") : (c.ctx || "");
   return { id, code: s ? s.label : (c.code || ""), head: s ? s.title : "", ctx, ko: (line ? line.ko : c.ko) || "", en: line ? line.en : (c.en || "") };
+}
+function lapseDays(c){             // 놓친 날짜: 최근 날부터, 같은 날은 한 번만
+  const days = [...new Set((c.miss || []).slice().reverse().map(t => fmtDate(t)))];
+  if(!days.length) return c.old ? "예전 기록 (날짜 없음)" : "";
+  return days.slice(0, 6).join(" · ") + (days.length > 6 ? " 외 " + (days.length - 6) + "일" : "") + (c.old ? " · 그 전 예전 기록" : "");
 }
 const lapseIds = () => Object.keys(lapseStore()).filter(id => lapseItem(id) && lapseItem(id).en);
 const lapseDue = () => { const end = dayStart() + 864e5; return lapseIds().filter(id => (lapseStore()[id].due || 0) < end); };
@@ -2456,6 +2462,7 @@ function drawLapse(){
       h += '<div class="subj">'+esc(k)+'</div>';
       byBlock[k].forEach(([id, it]) => { const c = L[id];
         h += '<div class="turn dr miss" style="position:relative;padding-right:34px"><div class="who">놓침 '+(c.n || 1)+'회 · 다음 '+fmtDue(c)+' · 단계 '+(c.step || 0)+'/'+(LAPSE_DAYS.length - 1)+'</div>' +
+          (lapseDays(c) ? '<div class="ko" style="font-size:12.5px;margin-bottom:4px">놓친 날: '+esc(lapseDays(c))+'</div>' : "") +
           '<div class="en">'+tagify(it.en)+'</div><div class="ko">'+esc(it.ko)+'</div>' +
           '<button class="linkbtn lapseDel" data-k="'+esc(id)+'" title="덱에서 빼기" style="position:absolute;top:8px;right:8px;font-size:16px">✕</button></div>'; });
     });
@@ -2472,7 +2479,7 @@ function drawLapse(){
 function runLapse(ids){
   if(!ids.length){ alert("복습할 문장이 없습니다."); return; }
   const Q = ids.slice();
-  R.k = 0; R.veil = true; R.got = 0; R.missN = 0; R.done = 0; R.saidK = -1; R.lq = Q;
+  R.k = 0; R.veil = true; R.got = 0; R.missN = 0; R.done = 0; R.saidK = -1; R.lq = Q; R.removed = 0;
   openRun("놓친 문장 복습", "환자 대사를 듣고, 한국어를 보고 🎤 말하기를 누른 뒤 영어로 말하세요. 놓침 → 몇 장 뒤 다시 · 말했음 → 다음 복습 날짜로.");
   resetAttempt();
   const nextGap = id => { const c = lapseStore()[id], st = Math.min((c.step || 0) + 1, LAPSE_DAYS.length - 1); return LAPSE_DAYS[st]; };
@@ -2485,14 +2492,27 @@ function runLapse(ids){
       (it.ctx ? '<div class="ctx">Patient: '+tagify(it.ctx)+'</div>' : "") +
       '<div class="ko">'+esc(it.ko)+'</div><div class="en'+(veiled?" veil":"")+'">'+tagify(it.en)+'</div></div>' +
       attemptHTML() +
+      (lapseStore()[id] ? '<p class="note" style="text-align:center;margin:8px 0 0">놓친 날: '+esc(lapseDays(lapseStore()[id]) || "오늘")+' · 놓침 '+(lapseStore()[id].n || 1)+'회 · '+
+        '<button class="linkbtn" id="lapseRm" style="color:var(--red)">✕ 목록에서 빼기</button></p>' : "") +
       '<p class="counter">'+(R.k+1)+' / '+Q.length+'  ·  말함 '+R.got+' · 놓침 '+R.missN+'</p>' +
       '<p class="note" style="text-align:center">말했음 → '+(nextGap(id) >= 30 && (lapseStore()[id].step || 0) >= LAPSE_DAYS.length - 2 ? '30일 뒤 (이번에 말하면 졸업)' : nextGap(id)+'일 뒤')+' · 놓침 → 몇 장 뒤 다시</p>';
     bar(R.k / Q.length);
     const btns = attemptDock(it, R.veil, end, () => { R.veil = false; draw(); sayAnswer(it.en); }, mark);
     if(it.ctx && (A.phase === "idle" || A.phase === "done")) btns.splice(btns.length - 1, 0, { label:"환자 다시", cls:"sec", go:() => speak(it.ctx, "pt") });
     dock(btns);
+    const rm = $("lapseRm"); if(rm) rm.onclick = remove;
   };
   A.redraw = draw;
+  const remove = () => {                     // 복습 중에 이 문장을 덱에서 뺀다 (뒤에 다시 나올 차례도 지운다)
+    const id = Q[R.k];
+    if(!confirm("이 문장을 놓친 문장 목록에서 뺄까요?")) return;
+    delete lapseStore()[id]; R.removed = (R.removed || 0) + 1; saveST();
+    for(let j = Q.length - 1; j > R.k; j--) if(Q[j] === id) Q.splice(j, 1);
+    stopSpeak(); resetAttempt(); A.redraw = draw;
+    R.k++; R.veil = true;
+    if(R.k >= Q.length) return end();
+    draw();
+  };
   const mark = v => {
     const id = Q[R.k], L = lapseStore(), c = L[id];
     ST.seen[id] = (ST.seen[id]||0) + 1;
@@ -2505,6 +2525,7 @@ function runLapse(ids){
         if(ST.miss[id]) ST.miss[id] = Math.max(0, ST.miss[id] - 1);
       }else{
         R.missN++; c.step = 0; c.due = Date.now(); c.n = (c.n || 0) + 1;
+        c.miss = (c.miss || []).concat(Date.now()).slice(-30);
         ST.miss[id] = (ST.miss[id]||0) + 1;
         Q.splice(Math.min(Q.length, R.k + 4), 0, id);                          // 몇 장 뒤 다시
       }
@@ -2521,7 +2542,7 @@ function runLapse(ids){
     openRun("놓친 문장 복습 · 결과", "");
     const left = lapseDue().length;
     $("runBody").innerHTML = '<div class="score">'+R.got+' / '+R.k+'</div><p class="note" style="margin-top:0">말한 문장 / 본 문장 (다시 나온 것 포함)</p>' +
-      '<p class="note">남은 오늘 복습: '+left+'문장 · 덱 전체: '+lapseIds().length+'문장</p>';
+      '<p class="note">남은 오늘 복습: '+left+'문장 · 덱 전체: '+lapseIds().length+'문장'+(R.removed ? ' · 이번에 뺀 문장: '+R.removed+'개' : "")+'</p>';
     bar(1);
     const btns = [{ label:"목록으로", cls:"sec", go:drawLapse }];
     if(left) btns.push({ label:"오늘 복습 계속", go:() => runLapse(shuffle(lapseDue())) });
