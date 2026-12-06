@@ -551,13 +551,14 @@ function deckFor(c){
 let CASES = [], SECS = [], NOKO = 0, HASDUP = false;
 /* 출제 안 되는 케이스 — 예전에 JSON · 원본으로 넣은 것이 이 기기 저장 공간에 남아 있어도 보이지 않게 하고 지운다.
    2026-12-06: 6-4 Amalgam replacement (원본 문서 1·2·3에는 없음).
-   · 제목 · id · 모듈 이름에 amalgam + replac 이 들어 있으면 어디서 왔든(원본 문서 표시 gdoc 포함) 지운다
+   · 제목 · id · 모듈 이름에 "Amalgam replacement"(붙은 한 구절)가 있을 때만 어디서 왔든(원본 문서 표시 gdoc 포함) 지운다.
+     replacement만 있는 케이스(D2-1 Replacement Options · D10-4 Temporary Replacement · 관절 replacement 등)는 절대 건드리지 않는다
    · 번호 6-4는 원본 문서에서 새로 온 케이스(src "gdoc")가 아닐 때만 지운다 (나중에 진짜 6-4가 생길 수 있으므로) */
 const CASE_GONE = new Set(["6-4"]);
 const caseGone = c => {
   if(!c || typeof c !== "object") return false;
   const hay = [c.title, c.id, c.moduleName, c.code, c.name].map(x => String(x || "")).join(" ");
-  if(/amalgam|아말감/i.test(hay) && /replac|교체/i.test(hay)) return true;
+  if(/amalgam[\s_\-·:]*replacement|아말감\s*교체/i.test(hay)) return true;
   return c.src !== "gdoc" && (CASE_GONE.has(String(c.cat || "")) || CASE_GONE.has(String(c.code || "")));
 };
 function loadData(){
