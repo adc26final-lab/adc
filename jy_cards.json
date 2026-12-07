@@ -2,6 +2,644 @@
 "updated": "2026-12-07",
 "cards": [
 {
+"id": "h575a6be465",
+"en": "Let me sum up. Do you have any questions?",
+"ko": "정리해 드릴게요. 궁금한 점 있으세요?",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "And does that make sense so far?",
+"why": "마지막에는 요약 + 질문 확인",
+"type": "구성",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "9:28.7",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h5b1ea92fa8",
+"en": "★ Is cost a concern for you? If you are on a healthcare card, Mehmet may be eligible.",
+"ko": "비용이 걱정되세요? 헬스케어 카드가 있으면 Mehmet이 대상일 수 있어요.",
+"star": true,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "And because of the CDBS, the cost could be lower.",
+"why": "약어만 · 비용 걱정을 먼저 묻기",
+"type": "★ 문장",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "9:28.7",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h45524591ae",
+"en": "I will paint a strong fluoride varnish on his teeth.",
+"ko": "치아에 강한 불소 바니시를 발라 줄게요.",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "I will paint him a ba- fluoride varnish to protect the tooth",
+"why": "paint him a ✕ → paint … on his teeth",
+"type": "문법",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "9:28.7",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h7af4172329",
+"en": "★ So we start by diluting his juice with water.",
+"ko": "주스를 물로 희석하는 것부터 시작해요.",
+"star": true,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "And today I will, uh, please dilute juice with water.",
+"why": "주어가 섞임 (I will … please)",
+"type": "문법",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "9:28.7",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "ha3a15585be",
+"en": "★ Do you think Mehmet could fill it in himself?",
+"ko": "Mehmet이 직접 쓸 수 있을까요?",
+"star": true,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "How about Mohammed, Mehmet to ride it? He's, uh, eight, so he can ride it",
+"why": "How about + to ✕ (ride → write는 받아쓰기라 세지 않음)",
+"type": "문법",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "9:13.4",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "ha0198fb516",
+"en": "★ Who could fill it in for us?",
+"ko": "누가 써 주실 수 있을까요?",
+"star": true,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "Can you tell me who can write the diet chart?",
+"why": "★ 문장 그대로",
+"type": "★ 문장",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "8:33.4",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h4e277dcc5f",
+"en": "★ We need the amount, the type, the texture and the frequency.",
+"ko": "양, 종류, 질감, 빈도가 필요해요.",
+"star": true,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "to find out the timeline of the texture, frequency, and what to-- what did he eat",
+"why": "★ 문장 그대로 · what did he eat 어순 ✕",
+"type": "★ 문장",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "8:33.4",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "hbc53bc5ac5",
+"en": "Has he told you about any pain?",
+"ko": "아이가 아프다고 한 적 있나요?",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "He does not have pain. Right? He does not have pain, right?",
+"why": "통증을 7:43에야 유도 질문으로 · 첫 2분 안에 열린 질문으로",
+"type": "질문 방식",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "7:43.5",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "hfbe76f05e0",
+"en": "This big X-ray shows all his teeth and his jaw.",
+"ko": "이 큰 엑스레이는 치아 전체와 턱을 보여 줘요.",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "to check the general survey",
+"why": "general survey ✕ (환자에게 뜻 불분명)",
+"type": "뜻 불분명",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "7:43.5",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h4226594224",
+"en": "I would like to take two small X-rays, one on each side.",
+"ko": "양쪽에 하나씩 작은 엑스레이 두 장을 찍을게요.",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "I will take an X-ray, two shot of small X-ray, which is called a bitewing",
+"why": "two shot of ✕ · 용어보다 쉬운 말 먼저",
+"type": "문법",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "7:43.5",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "hebe0e9e1ea",
+"en": "After his syrup, please ask him to rinse with water.",
+"ko": "시럽 먹은 뒤에는 물로 헹구게 해 주세요.",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "after take the medicine, pl- maybe it is a syrup, then please rinse his mouth with water",
+"why": "after + 동사원형 ✕ · 시럽인 줄 이미 들음",
+"type": "문법",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "7:18.5",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h1fb0f579dc",
+"en": "That is why he has more decay than other kids.",
+"ko": "그래서 다른 아이들보다 충치가 많은 거예요.",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "So it is his cavity is more than other child",
+"why": "it is … is ✕ · 비교 문장",
+"type": "문법",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "6:27.6",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h8bad54641b",
+"en": "These acids take the minerals away from the tooth.",
+"ko": "이 산들이 치아의 미네랄을 빼 가요.",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "there are two kind of acid makes your, uh, my math tooth weaker because it, uh, gives away mineral from the tooth",
+"why": "주어 둘 + 동사 연결 ✕ · gives away ✕ → take away",
+"type": "문법",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "6:27.6",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "ha01e9c0241",
+"en": "We will do everything we can to help him.",
+"ko": "도울 수 있는 건 다 할게요.",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "so we should do anything to help this",
+"why": "anything ✕ → everything (뜻이 달라짐)",
+"type": "단어",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "5:35.8",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h9a15d06311",
+"en": "He has three or more holes. So he is at high risk.",
+"ko": "구멍이 세 개 이상이에요. 그래서 고위험이에요.",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "he is in a high risk because he has three or more, like, cavities here",
+"why": "in a high risk ✕ → at high risk · 근거 먼저 결론 다음",
+"type": "문법",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "4:54.2",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h6438373d81",
+"en": "★ If we remove them, they will not grow back.",
+"ko": "빼면 다시 안 나요.",
+"star": true,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "(빠짐)",
+"why": "★ 문장 빠짐 — 영구치를 보여 준 뒤 바로",
+"type": "★ 문장",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "4:54.2",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h4ac174b5ce",
+"en": "★ These are adult teeth. They are already here.",
+"ko": "이건 어른 이예요. 이미 나와 있어요.",
+"star": true,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "The back teeth is, uh, adult tooth, and it has already a black line here. It is, uh, get decay.",
+"why": "teeth is ✕ · It is get decay ✕",
+"type": "문법",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "4:54.2",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h2a336df721",
+"en": "The adult teeth are forming under the baby teeth.",
+"ko": "유치 아래에서 영구치가 자라고 있어요.",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "under the baby teeth, there is, uh, other tooth.",
+"why": "뜻 불분명 (other tooth)",
+"type": "뜻 불분명",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "4:06.9",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h8b36def2e0",
+"en": "He still needs these baby teeth for three or four years.",
+"ko": "이 유치들은 아직 3~4년 더 써야 해요.",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "if we take them out, the other tooth can drift into his space, but he need three or four more years to have it.",
+"why": "유치를 지키는 이유는 감염 먼저, 공간 나중(Divya) · 한 문장에 두 가지",
+"type": "순서",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "4:06.9",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h8b6d9bd27e",
+"en": "These black spots are holes. We call them cavities, or decay.",
+"ko": "이 까만 점은 구멍이에요. 충치라고 해요.",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "Then there is a black line, as we said, and it is a cavity, dental cavity, tooth cavity.",
+"why": "같은 말 세 번 · 결론 한 번에",
+"type": "뜻 불분명",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "3:41.0",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h2cc091c57d",
+"en": "Four children must be really hard.",
+"ko": "아이가 넷이면 정말 힘드시겠어요.",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "Four was be really hard.",
+"why": "was be ✕ (6-3 \"will be take\"와 같은 실수)",
+"type": "문법",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "3:26.4",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "hc5a5a296cd",
+"en": "Do his brothers or sisters have black spots too?",
+"ko": "형제들도 까만 점이 있나요?",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "And does his siblings have, uh, this black things on this too?",
+"why": "does + 복수 주어 ✕ · this black things ✕",
+"type": "문법",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "3:04.6",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "hce1b9df4cb",
+"en": "★ When Mehmet brushes his teeth, does any adult supervise him?",
+"ko": "Mehmet이 양치할 때 어른이 봐주시나요?",
+"star": true,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "does anyone, uh, see Muhammad when he brushes his teeth?",
+"why": "see ✕ → supervise (감독) · 이름은 또렷하게 Mehmet",
+"type": "단어",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "2:23.4",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h1a94e6febd",
+"en": "★ That is part of the love they have for him.",
+"ko": "그게 아이를 사랑하시는 방식이죠.",
+"star": true,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "Yeah, that's the way they love him. But cookie is not that good for his tooth.",
+"why": "★ 문장 그대로 · 쿠키는 '안 좋다'보다 식사 때로",
+"type": "★ 문장",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "2:23.4",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h7796e72fe1",
+"en": "Thank you for making the time. Who looks after him after school?",
+"ko": "시간 내 주셔서 감사해요. 방과 후에는 누가 돌봐 주세요?",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "I'm sorry to hear that you are very busy. And who take care of him?",
+"why": "who take ✕ (who looks after) · 바쁜 걸 안타까워하기보다 고마움",
+"type": "문법",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "2:04.0",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h13b9562987",
+"en": "So, snacks and juice all day. Is that right?",
+"ko": "그러니까 간식이랑 주스를 하루 종일이네요. 맞나요?",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "And how frequently does he have snacks?",
+"why": "환자가 이미 답함 → \"I told you\" · 다시 묻지 말고 요약으로 확인",
+"type": "질문 방식",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "1:49.5",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "hec04b03eae",
+"en": "★ Why doesn't he drink water?",
+"ko": "왜 물을 안 마시나요?",
+"star": true,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "Fruit juice has sugar. Mm. And does he drink water?",
+"why": "주스를 당 얘기로만 닫음(never-say) · 물은 예/아니오 질문 → 이유를 묻기",
+"type": "질문 방식",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "1:30.6",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h4b7bdb6705",
+"en": "★ But what does he like to drink?",
+"ko": "그럼 뭘 마시는 걸 좋아하나요?",
+"star": true,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "does Mohammed drink or eat sugary food frequently?",
+"why": "닫힌 질문 → 열린 질문으로 (Nazia: 물부터 묻지 말고 마시는 것부터)",
+"type": "질문 방식",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "1:02.8",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "ha6db7a6f99",
+"en": "May I ask why you want them taken out?",
+"ko": "왜 빼고 싶으신지 여쭤봐도 될까요?",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "Can I ask why you think, uh, pull out solve the problem?",
+"why": "think + 동사원형 문장 ✕ (pull out solve) · 짧게 되묻기",
+"type": "문법",
+"round": "영 1회",
+"case": "7-1 Mehmet",
+"time": "0:43.7",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
 "id": "h822cc1f73d",
 "en": "Let me sum up. I will see you in two weeks. Do you have any questions?",
 "ko": "정리해 드릴게요. 2주 뒤에 뵐게요. 궁금한 점 있으세요?",
