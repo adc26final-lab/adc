@@ -282,10 +282,13 @@
     <p class="note" id="sumLine"></p>
     <p class="note hide" id="koWarn" style="color:var(--red)"></p>
 
-    <label for="wpmDr">Dentist 읽는 속도 (분당 단어 수)</label>
-    <select id="wpmDr"><option value="80">80 wpm</option><option value="90">90 wpm</option><option value="100">100 wpm</option><option value="110">110 wpm</option><option value="120">120 wpm</option><option value="130">130 wpm</option><option value="140">140 wpm</option><option value="150">150 wpm</option><option value="160">160 wpm</option><option value="170">170 wpm</option><option value="180">180 wpm</option><option value="190">190 wpm</option><option value="200">200 wpm</option></select>
-    <label for="wpmPt">환자 읽는 속도 (분당 단어 수)</label>
-    <select id="wpmPt"><option value="80">80 wpm</option><option value="90">90 wpm</option><option value="100">100 wpm</option><option value="110">110 wpm</option><option value="120">120 wpm</option><option value="130">130 wpm</option><option value="140">140 wpm</option><option value="150">150 wpm</option><option value="160">160 wpm</option><option value="170">170 wpm</option><option value="180">180 wpm</option><option value="190">190 wpm</option><option value="200">200 wpm</option></select>
+    <label for="rate">읽는 속도</label>
+    <select id="rate">
+      <option value="0.85">느리게</option>
+      <option value="1">보통</option>
+      <option value="1.15">빠르게</option>
+      <option value="1.3">아주 빠르게</option>
+    </select>
     <p class="note" id="wpmNote"></p>
     <label for="vPtSel">환자 목소리</label>
     <div style="display:flex;gap:8px"><select id="vPtSel" style="flex:1"></select><button class="chip" id="vPtTry" style="flex:none">▶ 듣기</button></div>
@@ -416,15 +419,14 @@ const opt = {
   get rWeight(){ return LS.get("blk.rweight", "all"); }, set rWeight(v){ LS.set("blk.rweight", v); }
 };
 
-/* ── 읽는 속도: Dentist · 환자 따로, 분당 단어 수(wpm)로 ──
-   브라우저 음성은 '배속'만 받는다. 그래서 목소리마다 1배속일 때 실제로 몇 wpm인지
-   대사를 읽을 때마다 재서(onstart → onend) 기억해 두고, 고른 wpm ÷ 그 값 = 배속으로 읽는다.
-   기본값은 대본 시간 계산 기준과 같은 Dentist 110 · 환자 150 wpm. 섹션 · 블록 페이지가 같은 설정을 쓴다 */
+/* ── 읽는 속도: 느리게 · 보통 · 빠르게 · 아주 빠르게 (Dentist · 환자 같은 배속) ──
+   괄호의 wpm은 목소리마다 1배속일 때 실제로 몇 wpm인지 대사를 읽을 때마다 재서(onstart → onend)
+   기억해 둔 값 × 배속. 아직 못 잰 목소리는 165 wpm으로 추정한다 */
 const SPD = {
   BASE0: 165,                                     // 아직 못 잰 목소리의 1배속 추정치
-  LIST: [80,90,100,110,120,130,140,150,160,170,180,190,200],
-  get dr(){ return +LS.get("sec.wpm.dr", 0) || 110; }, set dr(v){ LS.set("sec.wpm.dr", v); },
-  get pt(){ return +LS.get("sec.wpm.pt", 0) || 150; }, set pt(v){ LS.set("sec.wpm.pt", v); },
+  OPTS: [["0.85","느리게"],["1","보통"],["1.15","빠르게"],["1.3","아주 빠르게"]],
+  get mul(){ const v = parseFloat(LS.get("blk.rate", 1)); return (v >= 0.5 && v <= 2) ? v : 1; },
+  set mul(v){ LS.set("blk.rate", v); },
   key(v){ return v ? (v.name || String(v)) : ""; },
   base(v){ const m = LS.get("sec.vwpm", {}) || {}, b = m[SPD.key(v)]; return (b > 60 && b < 400) ? b : SPD.BASE0; },
   known(v){ const m = LS.get("sec.vwpm", {}) || {}; return !!m[SPD.key(v)]; },
@@ -438,18 +440,16 @@ const SPD = {
     m[k] = Math.round(old ? old * 0.7 + b * 0.3 : b);
     LS.set("sec.vwpm", m);
   },
-  rate(who, v){
-    if(who !== "dr" && who !== "pt") return 1;     // 한국어 목소리는 보통 속도
-    const r = (who === "pt" ? SPD.pt : SPD.dr) / SPD.base(v);
-    return Math.min(2, Math.max(0.5, Math.round(r * 100) / 100));
-  }
+  rate(who, v){ return (who === "dr" || who === "pt") ? SPD.mul : 1; },   // 한국어 목소리는 보통 속도
+  wpm(v, mul){ return Math.round(SPD.base(v) * (mul == null ? SPD.mul : mul)); }
 };
-function wpmNoteDraw(){
+function wpmNoteDraw(){                           // 메뉴 글자에 Dentist 목소리 기준 wpm을 괄호로
+  const sel = $("rate"); if(!sel) return;
+  [...sel.options].forEach(o => { const lb = (SPD.OPTS.find(x => x[0] === o.value) || [, o.value])[1];
+    o.textContent = lb + " (" + (SPD.known(vDr) ? "" : "약 ") + SPD.wpm(vDr, +o.value) + " wpm)"; });
   const n = $("wpmNote"); if(!n) return;
-  const one = (lb, w, v) => lb + " " + w + " wpm = " + SPD.rate(lb === "환자" ? "pt" : "dr", v).toFixed(2) + "배"
-    + " (이 목소리 1배속 " + (SPD.known(v) ? "실측 " + SPD.base(v) : "추정 " + SPD.BASE0) + " wpm)";
-  n.textContent = one("Dentist", SPD.dr, vDr) + " · " + one("환자", SPD.pt, vPt)
-    + ((SPD.known(vDr) && SPD.known(vPt)) ? "" : " — 아직 안 잰 목소리는 대사를 몇 줄 들으면 자동으로 맞춰집니다. ▶ 듣기를 누르면 바로 잽니다.");
+  n.textContent = "지금 Dentist " + SPD.wpm(vDr) + " wpm · 환자 " + SPD.wpm(vPt) + " wpm"
+    + ((SPD.known(vDr) && SPD.known(vPt)) ? "" : " (아직 안 잰 목소리는 추정치 · ▶ 듣기를 누르면 재서 맞춰집니다)");
 }
 /* 기록: st.sec[key] = {n, last, got, tot}, st.miss[id] = 놓친 횟수, st.seen[id] = 본 횟수, st.chk[key] = [true…], st.time[key] = [...] */
 let ST = LS.get("blk.stats", null) || { sec:{}, miss:{}, seen:{}, chk:{}, time:{} };
@@ -867,7 +867,7 @@ async function elevenPlay(text){
   if(!res.ok) throw await elErr(res, "ElevenLabs 음성");
   const url = URL.createObjectURL(await res.blob());
   if(elAudio){ try{ elAudio.pause(); }catch(e){} }
-  const ek = "11:" + vid, eRate = () => Math.min(2, Math.max(0.5, Math.round(SPD.dr / SPD.base(ek) * 100) / 100));
+  const ek = "11:" + vid, eRate = () => SPD.mul;
   elAudio = await playUrl(url, eRate());
   const a = elAudio, fit = () => { const d = a.duration; if(d && isFinite(d)){ SPD.learn(ek, text, d * 1000, 1); a.playbackRate = eRate(); } };
   if(a.readyState >= 1) fit(); else a.addEventListener("loadedmetadata", fit, { once:true });
@@ -1348,7 +1348,8 @@ function home(){
   { const n = rpLogAll().length; if(n) $("rpLogD").textContent = "저장된 롤플레이 " + n + "개 · 날짜 · 케이스 · 한국어/영어별로 보고 복사"; }
   if(!has) $("homeMore").open = true;   // 케이스가 없으면 데이터 넣는 곳을 바로 보여 준다
   $("resetStats").classList.toggle("hide", !has);
-  $("wpmDr").value = String(SPD.dr); $("wpmPt").value = String(SPD.pt);
+  $("rate").value = String(SPD.mul);
+  if(![...$("rate").options].some(o => o.value === $("rate").value)) $("rate").value = "1";
   wpmNoteDraw();
   $("engine").value = opt.eng;
   $("elNote").classList.toggle("hide", !(opt.eng === "11" && !(opt.elk && opt.elv)));
@@ -1380,8 +1381,7 @@ function home(){
 function secStatText(k){ const d = document.createElement("div"); d.innerHTML = secStat(k); return d.textContent; }
 const SAMPLE_DR = "Hello. Let me explain what is happening with your gums. There is some bleeding when you brush. We can fix this together with a few small changes.";
 const SAMPLE_PT = "Really? I thought everyone's gums bleed a bit. I brush twice a day, so I did not think it was a problem. Should I be worried about it?";
-$("wpmDr").onchange = e => { SPD.dr = +e.target.value; wpmNoteDraw(); speak(SAMPLE_DR, "dr", wpmNoteDraw); };
-$("wpmPt").onchange = e => { SPD.pt = +e.target.value; wpmNoteDraw(); speak(SAMPLE_PT, "pt", wpmNoteDraw); };
+$("rate").onchange = e => { SPD.mul = parseFloat(e.target.value); wpmNoteDraw(); speak(SAMPLE_DR, "dr", wpmNoteDraw); };
 $("vDrSel").onchange = e => { const v = VOICES.find(x => x.name === e.target.value); if(v){ vDr = v; LS.set("sec.vdr", v.name); wpmNoteDraw(); speak(SAMPLE_DR, "dr", wpmNoteDraw); } };
 $("vPtSel").onchange = e => { const v = VOICES.find(x => x.name === e.target.value); if(v){ vPt = v; LS.set("sec.vpt", v.name); wpmNoteDraw(); speak(SAMPLE_PT, "pt", wpmNoteDraw); } };
 $("vKoSel").onchange = e => { const v = KO_VOICES.find(x => x.name === e.target.value); if(v){ vKo = v; LS.set("blk.vko", v.name); speak("선생님, 이 치아가 너무 아파요.", "ko"); } };
