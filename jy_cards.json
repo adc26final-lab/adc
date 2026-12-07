@@ -1,6 +1,644 @@
 {
-"updated": "2026-12-06",
+"updated": "2026-12-07",
 "cards": [
+{
+"id": "h822cc1f73d",
+"en": "Let me sum up. I will see you in two weeks. Do you have any questions?",
+"ko": "정리해 드릴게요. 2주 뒤에 뵐게요. 궁금한 점 있으세요?",
+"star": false,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "Okay, to summarize, I will start your [root canal] treatment and I will give you a painkiller",
+"why": "요약 짧음 · 리뷰 · 질문 빠짐",
+"type": "빠진 내용",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "9:51.6",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "hd53185f6f0",
+"en": "The tooth next to it also has a shadow. It has no cap. So germs can leak in.",
+"ko": "옆 치아에도 그림자가 있어요. 캡이 없어서 세균이 스며들 수 있어요.",
+"star": false,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "In the X-ray, there is a darker shadow in the neighboring tooth at the end of the root. The, uh, the material can leak.",
+"why": "문장 길이",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "8:36.5",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h3e7d287e59",
+"en": "Your bite felt odd. The filling may have been a little high.",
+"ko": "물리는 게 이상하셨군요. 충전이 조금 높았을 수 있어요.",
+"star": false,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "(\"My bite felt a bit odd\"에 답 없음)",
+"why": "빠진 내용 · high spot",
+"type": "빠진 내용",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "8:36.5",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h1dedb01b2c",
+"en": "Please take paracetamol and ibuprofen regularly for two to three days.",
+"ko": "파라세타몰과 이부프로펜을 2~3일 동안 시간 맞춰 꾸준히 드세요.",
+"star": false,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "and I will give you a painkiller, paracetamol and ibuprofen.",
+"why": "정기 복용 빠짐",
+"type": "빠진 내용",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "8:36.5",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h85b5c5f255",
+"en": "If you're still not happy, you can contact the Health Complaints Commissioner.",
+"ko": "그래도 만족스럽지 않으시면 Health Complaints Commissioner에 연락하실 수 있어요.",
+"star": false,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "(외부 기관 없음)",
+"why": "빠진 내용",
+"type": "빠진 내용",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "7:37.8",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h42fbf959e5",
+"en": "Please fill in a complaint form. You'll hear back in two to three working days.",
+"ko": "불만 접수서를 작성해 주세요. 2~3 영업일 안에 답을 받으실 거예요.",
+"star": false,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "you can write a complaint form, then I can give it to our practice manager, and you can get our answer after two or three business days.",
+"why": "문장 길이",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "7:37.8",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h91074949d9",
+"en": "I will take care of this for you.",
+"ko": "이 일은 제가 맡아서 챙길게요.",
+"star": false,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "then I will be take care of you",
+"why": "be + 동사원형 ✕",
+"type": "문법",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "7:37.8",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h17c562238d",
+"en": "★ I'm not going to charge you for today's visit.",
+"ko": "오늘 진료비는 받지 않을게요.",
+"star": true,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "and I will give you this today's treatment for free.",
+"why": "this today's ✕",
+"type": "문법",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "6:41.2",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h9d07d3b4f6",
+"en": "★ We will take your filling cost off the next treatment.",
+"ko": "충전 비용은 다음 치료비에서 빼 드릴게요.",
+"star": true,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "So I will, uh, we will take the previous treatment. You are paid money to cut off the future treatment",
+"why": "뜻 불분명",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "6:41.2",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h4c87747dc1",
+"en": "If we do nothing, it will get worse. I recommend a root canal.",
+"ko": "아무것도 안 하면 더 나빠져요. 신경치료를 권해 드려요.",
+"star": false,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "(권고 · do nothing 없음)",
+"why": "빠진 내용",
+"type": "빠진 내용",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "5:14.3",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "ha1083e4757",
+"en": "★ Whichever we choose, I want to take one more X-ray.",
+"ko": "어느 쪽을 고르시든, 엑스레이를 한 장 더 찍고 싶어요.",
+"star": true,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "(옵션 끝에 사진 한 장 더 없음)",
+"why": "★ 문장 빠짐",
+"type": "빠진 내용",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "5:14.3",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "hd20e2384fa",
+"en": "It relieves the pain quickly. But it leaves a gap.",
+"ko": "통증은 빨리 없어져요. 하지만 빈자리가 생겨요.",
+"star": false,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "It is quick way to release a pain, but it gives you a vacant space.",
+"why": "release ≠ relieve",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "5:14.3",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "ha2f264136f",
+"en": "I'll explain all the options. Then you can decide.",
+"ko": "모든 방법을 설명해 드릴게요. 그다음에 결정하시면 돼요.",
+"star": false,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "And if you, uh, you don't want to lose it, but I will give you the options to help you decide well.",
+"why": "문장 구조",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "5:14.3",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "hfb87400e74",
+"en": "You have trusted us for years. I'm so sorry we let you down.",
+"ko": "오랫동안 저희를 믿어 주셨는데, 실망시켜 드려서 정말 죄송해요.",
+"star": false,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "I'm so sorry that you trusted our clinic, but we give you the bad experience.",
+"why": "뜻이 반대로 들림",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "5:14.3",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "hb45c61209c",
+"en": "He never meant for this to happen.",
+"ko": "그 선생님도 이런 일이 생기길 바란 건 절대 아니었을 거예요.",
+"star": false,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "(\"I've trusted this place for years\"에 답 없음)",
+"why": "★ 문장 빠짐",
+"type": "빠진 내용",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "5:04.2",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h926be12171",
+"en": "★ I'm not here to defend my colleague. I'll check everything myself, carefully.",
+"ko": "동료를 변호하려는 게 아니에요. 제가 직접 꼼꼼히 확인할게요.",
+"star": true,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "I'm not sure because I don't have any record and I didn't have a chat with him. And let me check and then I will explain you later",
+"why": "explain you ✕ · ★ 문장",
+"type": "판단·답하기",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "4:51.0",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h5145422d41",
+"en": "It may be some decay, or a small gap. I will check carefully.",
+"ko": "충치일 수도 있고, 작은 빈틈일 수도 있어요. 제가 꼼꼼히 확인할게요.",
+"star": false,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "And I'm not sure if it is caries or the, uh, vacant space.",
+"why": "용어 · 불확실하게 들림",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "4:21.7",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h7ba6234996",
+"en": "You have no swelling. So it is not an abscess.",
+"ko": "부기가 없어요. 그래서 고름집은 아니에요.",
+"star": false,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "If, uh, you don't have swelling, so it is not a abscess.",
+"why": "If + so 구조",
+"type": "문법",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "3:18.5",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h46f9acdc2e",
+"en": "★ I'm afraid pain is not always a good guide.",
+"ko": "통증이 항상 좋은 기준은 아니에요.",
+"star": true,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "Sometimes pain is not a good guide to see the infection. So it is not related, so it was already there.",
+"why": "문장 구조",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "3:18.5",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h466d046ff0",
+"en": "★ Why was this filling done in the first place? / Did he take an X-ray that day?",
+"ko": "처음에 왜 이 충전을 하셨어요? / 그날 엑스레이를 찍었나요?",
+"star": true,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "And can I ask why did you take the filling, and did you take X-ray on that day?",
+"why": "간접의문문 어순 · 두 질문 묶음",
+"type": "문법",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "2:12.4",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h399bb98835",
+"en": "★ A shadow like this takes over three weeks to show up.",
+"ko": "이런 그림자는 생기는 데 3주 넘게 걸려요.",
+"star": true,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "But it takes three more weeks to be seen in the X-ray",
+"why": "three more ≠ more than three",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "2:12.4",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "hefc0d58915",
+"en": "One last question. How is this affecting your daily life?",
+"ko": "마지막 질문이에요. 이것 때문에 생활에 어떤 지장이 있으세요?",
+"star": false,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "The last question, how this affects your daily life?",
+"why": "어순",
+"type": "문법",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "1:43.9",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h42219edba2",
+"en": "★ Today, my main goal is to get you out of pain.",
+"ko": "오늘 제 가장 큰 목표는 통증에서 벗어나게 해 드리는 거예요.",
+"star": true,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "And today's-- today my main goal is get you out of pain.",
+"why": "to 빠짐",
+"type": "문법",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "1:43.9",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "hef3b947d45",
+"en": "How bad is the pain? Mild, moderate or severe?",
+"ko": "얼마나 아프세요? 약하게, 중간, 아니면 심하게요?",
+"star": false,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "Uh, how does the pain? Mild, moderate, severe",
+"why": "문장 구조",
+"type": "문법",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "1:05.2",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "hee37e956dc",
+"en": "What were you eating when the filling broke?",
+"ko": "충전이 깨졌을 때 뭘 드시고 계셨어요?",
+"star": false,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "Uh, what will you eat when the filling was broken?",
+"why": "시제",
+"type": "문법",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "0:52.6",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h6519bd709e",
+"en": "May I ask a few questions first? Then I'll explain.",
+"ko": "먼저 몇 가지 여쭤봐도 될까요? 그다음에 설명드릴게요.",
+"star": false,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "Can I ask some question to help you and tell you what happened?",
+"why": "문장 구조",
+"type": "뜻·표현",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "0:34.7",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h1f486acf98",
+"en": "If I were you, I would feel very frustrated too.",
+"ko": "제가 환자분이라도 정말 답답했을 거예요.",
+"star": false,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "If I were you, I feel very frustrated.",
+"why": "가정법 would",
+"type": "문법",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "0:34.7",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "h8c99f65f70",
+"en": "★ You had this filling two weeks ago. And you have been in severe pain since yesterday. And your filling chipped off two days ago. Is that right?",
+"ko": "2주 전에 충전을 하셨고, 어제부터 심하게 아프시고, 이틀 전에 충전이 깨졌죠. 맞나요?",
+"star": true,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "Uh, can you tell me your problem?",
+"why": "되받기 빠짐 · 환자가 이미 말함",
+"type": "빠진 내용",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "0:06.5",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
+{
+"id": "heaa3d1278f",
+"en": "I'm so sorry. This must have been really hard for you.",
+"ko": "정말 죄송해요. 많이 힘드셨겠어요.",
+"star": false,
+"cases": [
+"6-3 Harry"
+],
+"wrong": [
+{
+"said": "I'm sorry, so sorry to you. H-Have been, uh, have-- You have experienced bad experience.",
+"why": "문장 구조 · experienced experience",
+"type": "문법",
+"round": "영 1회",
+"case": "6-3 Harry",
+"time": "0:06.5",
+"date": "2026-12-07"
+}
+],
+"added": "2026-12-07",
+"seen": "2026-12-07"
+},
 {
 "id": "h58a08045c2",
 "en": "Do your gums ever bleed?",
