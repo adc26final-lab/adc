@@ -282,15 +282,6 @@
     <p class="note" id="sumLine"></p>
     <p class="note hide" id="koWarn" style="color:var(--red)"></p>
 
-    <label for="rate">읽는 속도</label>
-    <select id="rate">
-      <option value="0.85">느리게</option>
-      <option value="1">보통</option>
-      <option value="1.15">빠르게</option>
-      <option value="1.3">아주 빠르게</option>
-    </select>
-    <p class="note" id="wpmNote"></p>
-    <button class="chip" id="wpmMeasure" style="margin-top:4px">⏱ 이 기기 목소리 속도 재기 (약 30초)</button>
     <label for="vPtSel">환자 목소리</label>
     <div style="display:flex;gap:8px"><select id="vPtSel" style="flex:1"></select><button class="chip" id="vPtTry" style="flex:none">▶ 듣기</button></div>
     <label for="vDrSel">Dentist 목소리 (모범 대본 · 정답)</label>
@@ -379,6 +370,7 @@
   <p class="lede" id="secSub"></p>
   <div id="secCue"></div>
   <div class="meta" id="secMeta"></div>
+  <div id="secSpd"></div>
   <div class="modes" id="secModes"></div>
   <div class="nav2"><button id="secPrev">‹ 이전 블록</button><button id="secNext">다음 블록 ›</button></div>
 </section>
@@ -387,6 +379,7 @@
 <section id="s-run" class="stage">
   <h1 id="runTitle"></h1>
   <p class="lede" id="runHow"></p>
+  <div id="runSpd"></div>
   <div id="runCue"></div>
   <div id="runBody"></div>
 </section>
@@ -441,7 +434,7 @@ const SPD = {
     m[k] = Math.round(old ? old * 0.7 + b * 0.3 : b);
     LS.set("sec.vwpm", m);
   },
-  rate(who, v){ return (who === "dr" || who === "pt") ? SPD.mul : 1; },   // 한국어 목소리는 보통 속도
+  rate(who, v){ return SPD.mul; },                // Dentist · 환자 · 한국어 환자 모두 같은 배속
   wpm(v, mul){ return Math.round(SPD.base(v) * (mul == null ? SPD.mul : mul)); }
 };
 /* ⏱ 속도 재기: 쉼표만 있는 40단어 문단을 1배속으로 읽혀 onstart→onend 시간으로 실제 wpm을 잰다.
@@ -459,25 +452,44 @@ function measureOne(v){
   });
 }
 async function measureVoices(){
-  const b = $("wpmMeasure"), n = $("wpmNote"); b.disabled = true;
+  document.querySelectorAll(".spdMeasure").forEach(b => b.disabled = true);
+  const note = t => document.querySelectorAll(".spdNote").forEach(n => n.textContent = t);
   const out = [];
   for(const [lb, v] of [["Dentist", vDr], ["환자", vPt]]){
     if(lb === "환자" && vPt === vDr){ out.push(lb + " 같은 목소리"); continue; }
-    n.textContent = lb + " 목소리 재는 중… (" + (v ? v.name : "없음") + ")";
+    note(lb + " 목소리 재는 중… (" + (v ? v.name : "없음") + ")");
     const w = await measureOne(v);
     if(w > 60 && w < 400){ const m = LS.get("sec.vwpm", {}) || {}; m[SPD.key(v)] = w; LS.set("sec.vwpm", m); out.push(lb + " 1배속 = " + w + " wpm"); }
     else out.push(lb + " 재기 실패");
   }
-  b.disabled = false; wpmNoteDraw();
-  n.textContent = "실측: " + out.join(" · ") + "  →  " + n.textContent;
+  document.querySelectorAll(".spdMeasure").forEach(b => b.disabled = false);
+  wpmNoteDraw("실측: " + out.join(" · ") + " → ");
 }
-function wpmNoteDraw(){                           // 메뉴 글자에 Dentist 목소리 기준 wpm을 괄호로
-  const sel = $("rate"); if(!sel) return;
-  [...sel.options].forEach(o => { const lb = (SPD.OPTS.find(x => x[0] === o.value) || [, o.value])[1];
-    o.textContent = lb + " (" + (SPD.known(vDr) ? "" : "약 ") + SPD.wpm(vDr, +o.value) + " wpm)"; });
-  const n = $("wpmNote"); if(!n) return;
-  n.textContent = "지금 Dentist " + SPD.wpm(vDr) + " wpm · 환자 " + SPD.wpm(vPt) + " wpm"
-    + ((SPD.known(vDr) && SPD.known(vPt)) ? "" : " (아직 안 잰 목소리는 추정치 · ▶ 듣기를 누르면 재서 맞춰집니다)");
+/* 읽는 속도 막대: 스크립트 전체 듣기 · 블록 연습 · 롤플레이 시작 화면에 같은 것을 넣는다 */
+function spdBarHTML(){
+  return '<div class="spdbar" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px;padding:8px 10px;border:1px solid var(--rule);border-radius:3px;background:var(--card)">' +
+    '<b style="font-size:13px">읽는 속도</b><select class="spdSel" style="width:auto;flex:none;margin:0;padding:6px 8px">' +
+    SPD.OPTS.map(o => '<option value="'+o[0]+'">'+o[1]+'</option>').join("") + '</select>' +
+    '<span class="spdNote note" style="margin:0;font-size:12.5px"></span>' +
+    '<button class="linkbtn spdMeasure" style="font-size:12.5px">⏱ 이 기기 목소리 속도 재기</button></div>';
+}
+function spdBind(){
+  document.querySelectorAll(".spdSel").forEach(sel => sel.onchange = e => {
+    SPD.mul = parseFloat(e.target.value); wpmNoteDraw(); stopSpeak(); speak(SAMPLE_DR, "dr");
+  });
+  document.querySelectorAll(".spdMeasure").forEach(b => b.onclick = () => measureVoices());
+  wpmNoteDraw();
+}
+function showSpd(el){ const box = $(el || "runSpd"); if(!box) return; box.innerHTML = spdBarHTML(); spdBind(); }
+function wpmNoteDraw(pre){                         // 메뉴 글자에 Dentist 목소리 기준 wpm을 괄호로
+  const est = !(SPD.known(vDr) && SPD.known(vPt));
+  document.querySelectorAll(".spdSel").forEach(sel => {
+    sel.value = String(SPD.mul);
+    if(![...sel.options].some(o => o.value === sel.value)) sel.value = "1";
+    [...sel.options].forEach(o => { const lb = (SPD.OPTS.find(x => x[0] === o.value) || [, o.value])[1];
+      o.textContent = lb + " (" + (SPD.known(vDr) ? "" : "약 ") + SPD.wpm(vDr, +o.value) + " wpm)"; });
+  });
+  document.querySelectorAll(".spdNote").forEach(n => n.textContent = (pre || "") + "Dentist " + SPD.wpm(vDr) + " · 환자 " + SPD.wpm(vPt) + " wpm" + (est ? " (추정)" : ""));
 }
 /* 기록: st.sec[key] = {n, last, got, tot}, st.miss[id] = 놓친 횟수, st.seen[id] = 본 횟수, st.chk[key] = [true…], st.time[key] = [...] */
 let ST = LS.get("blk.stats", null) || { sec:{}, miss:{}, seen:{}, chk:{}, time:{} };
@@ -1376,9 +1388,6 @@ function home(){
   { const n = rpLogAll().length; if(n) $("rpLogD").textContent = "저장된 롤플레이 " + n + "개 · 날짜 · 케이스 · 한국어/영어별로 보고 복사"; }
   if(!has) $("homeMore").open = true;   // 케이스가 없으면 데이터 넣는 곳을 바로 보여 준다
   $("resetStats").classList.toggle("hide", !has);
-  $("rate").value = String(SPD.mul);
-  if(![...$("rate").options].some(o => o.value === $("rate").value)) $("rate").value = "1";
-  wpmNoteDraw();
   $("engine").value = opt.eng;
   $("elNote").classList.toggle("hide", !(opt.eng === "11" && !(opt.elk && opt.elv)));
   $("sttSel").value = AI.stt; $("gradeSel").value = AI.grade;
@@ -1409,14 +1418,12 @@ function home(){
 function secStatText(k){ const d = document.createElement("div"); d.innerHTML = secStat(k); return d.textContent; }
 const SAMPLE_DR = "Hello. Let me explain what is happening with your gums. There is some bleeding when you brush. We can fix this together with a few small changes.";
 const SAMPLE_PT = "Really? I thought everyone's gums bleed a bit. I brush twice a day, so I did not think it was a problem. Should I be worried about it?";
-$("wpmMeasure").onclick = () => measureVoices();
-$("rate").onchange = e => { SPD.mul = parseFloat(e.target.value); wpmNoteDraw(); speak(SAMPLE_DR, "dr", wpmNoteDraw); };
-$("vDrSel").onchange = e => { const v = VOICES.find(x => x.name === e.target.value); if(v){ vDr = v; LS.set("sec.vdr", v.name); wpmNoteDraw(); speak(SAMPLE_DR, "dr", wpmNoteDraw); } };
-$("vPtSel").onchange = e => { const v = VOICES.find(x => x.name === e.target.value); if(v){ vPt = v; LS.set("sec.vpt", v.name); wpmNoteDraw(); speak(SAMPLE_PT, "pt", wpmNoteDraw); } };
+$("vDrSel").onchange = e => { const v = VOICES.find(x => x.name === e.target.value); if(v){ vDr = v; LS.set("sec.vdr", v.name); wpmNoteDraw(); speak(SAMPLE_DR, "dr", () => wpmNoteDraw()); } };
+$("vPtSel").onchange = e => { const v = VOICES.find(x => x.name === e.target.value); if(v){ vPt = v; LS.set("sec.vpt", v.name); wpmNoteDraw(); speak(SAMPLE_PT, "pt", () => wpmNoteDraw()); } };
 $("vKoSel").onchange = e => { const v = KO_VOICES.find(x => x.name === e.target.value); if(v){ vKo = v; LS.set("blk.vko", v.name); speak("선생님, 이 치아가 너무 아파요.", "ko"); } };
 $("vKoTry").onclick = () => speak("선생님, 이 치아가 너무 아파요.", "ko");
-$("vDrTry").onclick = () => speak(SAMPLE_DR, "dr", wpmNoteDraw);
-$("vPtTry").onclick = () => speak(SAMPLE_PT, "pt", wpmNoteDraw);
+$("vDrTry").onclick = () => speak(SAMPLE_DR, "dr", () => wpmNoteDraw());
+$("vPtTry").onclick = () => speak(SAMPLE_PT, "pt", () => wpmNoteDraw());
 if(canSpeak && "onvoiceschanged" in speechSynthesis) speechSynthesis.addEventListener("voiceschanged", () => pickVoices(speechSynthesis.getVoices()));
 $("sttSel").onchange = e => { AI.stt = e.target.value; home(); };
 $("gradeSel").onchange = e => { AI.grade = e.target.value; home(); };
@@ -1793,6 +1800,7 @@ function openSec(code){
   $("secPrev").textContent = prev ? "‹ " + (CIRC[prev.idx]||"") + " " + prev.title : "‹ 이전 블록";
   $("secNext").textContent = next ? (CIRC[next.idx]||"") + " " + next.title + " ›" : "다음 블록 ›";
   $("secPrev").onclick = () => prev && openSec(prev.code);
+  showSpd("secSpd");
   $("secNext").onclick = () => next && openSec(next.code);
 }
 $("secBack").onclick = () => FROM === "rand" ? drawRand() : drawPick(FROM);
@@ -1800,6 +1808,7 @@ function backToSec(){ dropRec(); if(R.sec) openSec(R.sec.code); else home(); }
 function runMode(id){
   R.random = false; CUEC = caseOfSec(R.sec);
   ({ whole:runWhole, dialog:runDialog, listen:runListen, shadow:runShadow, vars:() => runDeck(varItems(R.sec), R.sec.label + " · 카드", backToSec), checks:runChecks })[id]();
+  if(id !== "checks" && id !== "vars") showSpd();
 }
 /* 큐카드는 어느 화면에서든 펼친 채로 위에 보여 준다 (상황 · Task · 큐카드 사진) */
 let CUEC = null;   // 지금 화면의 케이스 — 연습을 시작하는 곳에서 정하고, 결과 화면까지 그대로 쓴다
@@ -1817,6 +1826,7 @@ function openRun(title, how){
   $("runTitle").textContent = title;
   $("runHow").textContent = how || "";
   $("runCue").innerHTML = cueBoxHTML(CUEC);
+  $("runSpd").innerHTML = "";
 }
 const mustTag = t => t.must ? '<span class="must">필수</span>' : "";
 const koOf = t => t.ko ? esc(t.ko) : '<span style="color:var(--red)">(한국어 뜻 없음 — 새 JSON을 넣으세요)</span>';
@@ -3056,7 +3066,7 @@ function runAll(caseId, from){
   const T = [];                                   // 전체 대사를 한 줄로: {b, t}
   c.blocks.forEach((b, bi) => (b.turns || []).forEach(t => T.push({ b: bi, t: t })));
   const firstOf = bi => T.findIndex(x => x.b === bi);
-  CUEC = c; openRun(cpre(c) + "스크립트 전체 듣기", shortTitle(c));
+  CUEC = c; openRun(cpre(c) + "스크립트 전체 듣기", shortTitle(c)); showSpd();
   const A = { i: 0, j: 1, playing: false, gen: 0, t0: 0, acc: 0, timer: null };
   R.A = A;
   const bname = (b, i) => (CIRC_A[i] || (i + 1) + ".") + " " + (b.name || "블록 " + (i + 1));
@@ -3066,7 +3076,7 @@ function runAll(caseId, from){
     return '<div class="aclock">' + (A.playing && b
       ? '▶ <b>' + esc(bname(b, cur)) + '</b> · 계획 ' + esc(b.start || "") + ' → ' + esc(b.end || "") + ' · 들은 시간 <b id="aEl">' + mmss(elapsed()) + '</b>'
       : (A.i > 0 ? '⏸ 멈춤 · 들은 시간 ' + mmss(elapsed()) + ' / 계획 ' + mmss(tgt) : '전체 ' + c.blocks.length + '블록 · 계획 ' + mmss(tgt) + ' · 대사 ' + T.length + '줄')) +
-      '<div style="margin-top:2px">' + wordsLine(c) + ' <span style="font-size:12px">(의사 '+WPM_DR+' · 환자 '+WPM_PT+' wpm)</span></div></div>';
+      '<div style="margin-top:2px">' + wordsLine(c) + ' <span style="font-size:12px">(시간 계산 기준: 의사 '+WPM_DR+' · 환자 '+WPM_PT+' wpm)</span></div></div>';
   };
   const NZ = n3OfCase(c), NM = NZ ? planMap(c, NZ) : null;      // 과목별 PDF 시간분배표 (단계 → 블록)
   const plan = () => {
@@ -3271,6 +3281,7 @@ function runKr(caseId, from){
       h = readTimerHTML() + '<div class="topic"><div class="cd">'+esc(cpre(c))+'10분 롤플레이 전체 · '+mmss(tgt)+'</div><div class="en">'+esc(shortTitle(c))+'</div>' +
         '</div>' +
         planPeek(n3OfCase(c)) +
+        '<label>환자 목소리 속도</label>' + spdBarHTML() +
         '<label>방식</label><div class="seg" id="kMode">' +
         '<button data-v="1" class="'+(KOPT.ai?"on":"")+'">AI 환자와 대화<br><small>음성 인식 · Claude 채점</small></button>' +
         '<button data-v="0" class="'+(!KOPT.ai?"on":"")+'">혼자 하기<br><small>모범 대사 보면서</small></button></div>';
@@ -3313,6 +3324,7 @@ function runKr(caseId, from){
     document.querySelectorAll("#kTts button").forEach(x => x.onclick = () => { KOPT.tts = x.dataset.v === "1"; draw(); });
     document.querySelectorAll("#kMode button").forEach(x => x.onclick = () => { KOPT.ai = x.dataset.v === "1"; draw(); });
     document.querySelectorAll("#kFree button").forEach(x => x.onclick = () => { KOPT.free = x.dataset.v === "1"; draw(); });
+    if(K.state === "ready") spdBind();
     const cur = $("cur"); if(cur) cur.scrollIntoView({ block:"center", behavior:"smooth" });
     if(K.state === "ready"){ dock([{ label:"목록으로", cls:"sec", go:quit }, { label:"▶ 시작", go:start }]); return; }
     const s = segs[K.i];
@@ -4001,6 +4013,7 @@ function runFull(caseId, from){
     h += '<label>10분이 되면</label><div class="seg" id="fStop">' +
       '<button data-v="1" class="'+(FOPT.stop?"on":"")+'">자동으로 끝내기<br><small>실제 시험처럼</small></button>' +
       '<button data-v="0" class="'+(!FOPT.stop?"on":"")+'">계속하기<br><small>■ 끝내기를 누를 때까지</small></button></div>' +
+      '<label>환자 목소리 속도</label>' + spdBarHTML() +
       '<p class="note">' +
       '한 차례 영어로 말하고 <b>🎤 다 말했어요</b>를 누르면 환자가 대답합니다(대답을 만드는 동안 시계 멈춤). 9분에 알림이 뜹니다. 마무리 인사를 하면 저절로 끝나고, <b>■ 끝내기</b>로 언제든 끝낼 수 있습니다.</p>' +
       '<p class="note">앱 안 채점은 꺼 두었어요. 끝나면 <b>채점 요청 복사</b>로 대화를 복사해 채점하는 곳에 붙여넣으세요.</p>' +
@@ -4008,6 +4021,7 @@ function runFull(caseId, from){
     $("runBody").innerHTML = h;
     document.querySelectorAll("#fStop button").forEach(x => x.onclick = () => { FOPT.stop = x.dataset.v === "1"; drawReady(); });
     document.querySelectorAll("#fFree button").forEach(x => x.onclick = () => { FOPT.free = x.dataset.v === "1"; W.free = FOPT.free; drawReady(); });
+    spdBind();
     dock([{ label:"목록으로", cls:"sec", go:back }, { label:"▶ 시작", off:!fullAIok(), go:start }]);
   };
   const draw = () => {
