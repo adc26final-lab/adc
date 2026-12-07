@@ -290,6 +290,7 @@
       <option value="1.3">아주 빠르게</option>
     </select>
     <p class="note" id="wpmNote"></p>
+    <button class="chip" id="wpmMeasure" style="margin-top:4px">⏱ 이 기기 목소리 속도 재기 (약 30초)</button>
     <label for="vPtSel">환자 목소리</label>
     <div style="display:flex;gap:8px"><select id="vPtSel" style="flex:1"></select><button class="chip" id="vPtTry" style="flex:none">▶ 듣기</button></div>
     <label for="vDrSel">Dentist 목소리 (모범 대본 · 정답)</label>
@@ -443,6 +444,33 @@ const SPD = {
   rate(who, v){ return (who === "dr" || who === "pt") ? SPD.mul : 1; },   // 한국어 목소리는 보통 속도
   wpm(v, mul){ return Math.round(SPD.base(v) * (mul == null ? SPD.mul : mul)); }
 };
+/* ⏱ 속도 재기: 쉼표만 있는 40단어 문단을 1배속으로 읽혀 onstart→onend 시간으로 실제 wpm을 잰다.
+   Dentist 목소리 → 환자 목소리 순서. 잰 값은 추정치를 바로 덮어쓴다 */
+const MEASURE_TXT = "Today I would like to explain your treatment options clearly, so please stop me at any time, and if anything is not clear to you, just ask me, because I want you to feel comfortable with every step we take together";
+function measureOne(v){
+  return new Promise(res => {
+    if(!canSpeak || !v) return res(0);
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(MEASURE_TXT); u.voice = v; u.lang = v.lang; u.rate = 1;
+    let t0 = 0; u.onstart = () => { t0 = performance.now(); };
+    u.onend = () => { const ms = performance.now() - t0; res(t0 && ms > 3000 ? Math.round(SPD.words(MEASURE_TXT) / (ms / 60000)) : 0); };
+    u.onerror = () => res(0);
+    speechSynthesis.speak(u);
+  });
+}
+async function measureVoices(){
+  const b = $("wpmMeasure"), n = $("wpmNote"); b.disabled = true;
+  const out = [];
+  for(const [lb, v] of [["Dentist", vDr], ["환자", vPt]]){
+    if(lb === "환자" && vPt === vDr){ out.push(lb + " 같은 목소리"); continue; }
+    n.textContent = lb + " 목소리 재는 중… (" + (v ? v.name : "없음") + ")";
+    const w = await measureOne(v);
+    if(w > 60 && w < 400){ const m = LS.get("sec.vwpm", {}) || {}; m[SPD.key(v)] = w; LS.set("sec.vwpm", m); out.push(lb + " 1배속 = " + w + " wpm"); }
+    else out.push(lb + " 재기 실패");
+  }
+  b.disabled = false; wpmNoteDraw();
+  n.textContent = "실측: " + out.join(" · ") + "  →  " + n.textContent;
+}
 function wpmNoteDraw(){                           // 메뉴 글자에 Dentist 목소리 기준 wpm을 괄호로
   const sel = $("rate"); if(!sel) return;
   [...sel.options].forEach(o => { const lb = (SPD.OPTS.find(x => x[0] === o.value) || [, o.value])[1];
@@ -1381,6 +1409,7 @@ function home(){
 function secStatText(k){ const d = document.createElement("div"); d.innerHTML = secStat(k); return d.textContent; }
 const SAMPLE_DR = "Hello. Let me explain what is happening with your gums. There is some bleeding when you brush. We can fix this together with a few small changes.";
 const SAMPLE_PT = "Really? I thought everyone's gums bleed a bit. I brush twice a day, so I did not think it was a problem. Should I be worried about it?";
+$("wpmMeasure").onclick = () => measureVoices();
 $("rate").onchange = e => { SPD.mul = parseFloat(e.target.value); wpmNoteDraw(); speak(SAMPLE_DR, "dr", wpmNoteDraw); };
 $("vDrSel").onchange = e => { const v = VOICES.find(x => x.name === e.target.value); if(v){ vDr = v; LS.set("sec.vdr", v.name); wpmNoteDraw(); speak(SAMPLE_DR, "dr", wpmNoteDraw); } };
 $("vPtSel").onchange = e => { const v = VOICES.find(x => x.name === e.target.value); if(v){ vPt = v; LS.set("sec.vpt", v.name); wpmNoteDraw(); speak(SAMPLE_PT, "pt", wpmNoteDraw); } };
