@@ -120,7 +120,11 @@
       ],
       [
         "What were you doing when it broke",
-        "Cleaning it at the sink. It slipped. I have arthritis in my hands, you see."
+        "Cleaning it at the sink. It slipped."
+      ],
+      [
+        "Hands",
+        "I have arthritis in my hands."
       ],
       [
         "Water or a towel in the sink",
@@ -144,11 +148,15 @@
       ],
       [
         "Medical history",
-        "I have diabetes. I'm on metformin, but I don't always take it. And arthritis."
+        "I have diabetes. I'm on metformin. And arthritis."
       ],
       [
         "Arthritis medicine",
-        "Panadol Osteo. Sometimes I take extra Panadol when it hurts."
+        "Panadol Osteo."
+      ],
+      [
+        "Other painkillers",
+        "Sometimes I take extra Panadol when it hurts."
       ],
       [
         "Why not take metformin regularly",
@@ -339,7 +347,7 @@
       ],
       [
         "Ever considered replacing it",
-        "Not really. It hasn't bothered me. Money isn't the issue. Should I replace it?"
+        "Not really. It hasn't bothered me. Should I replace it?"
       ],
       [
         "Looks or chewing problem",
@@ -441,7 +449,11 @@
       ],
       [
         "How were the back teeth lost",
-        "I've always had a sweet tooth. Lots of holes. The fillings kept chipping, so the teeth came out."
+        "Lots of holes. The fillings kept chipping, so the teeth came out."
+      ],
+      [
+        "Sweet food",
+        "I've always had a sweet tooth."
       ],
       [
         "Front teeth",
@@ -538,7 +550,11 @@
       ],
       [
         "Background",
-        "My old plastic dentures kept breaking, so your colleague said metal is stronger. And I've got an important meeting tonight."
+        "My old plastic dentures kept breaking, so your colleague said metal is stronger."
+      ],
+      [
+        "Plans today",
+        "I've got an important meeting tonight."
       ],
       [
         "Who made it",
@@ -657,7 +673,11 @@
       ],
       [
         "GP and denture checks",
-        "Not really. I'm fit and healthy. I just take multivitamins."
+        "Not really."
+      ],
+      [
+        "Medical history and medicines",
+        "I'm fit and healthy. I just take multivitamins."
       ],
       [
         "Smoking",
@@ -723,7 +743,11 @@
       ],
       [
         "How do you drink them",
-        "I sip it all the way. Sometimes I swish it. My mouth gets so dry."
+        "I sip it all the way. Sometimes I swish it."
+      ],
+      [
+        "Dry mouth",
+        "My mouth gets so dry."
       ],
       [
         "Water",
@@ -808,8 +832,12 @@
         "Maybe a year. I use a toothpick."
       ],
       [
-        "Cleaning and bleeding",
-        "I brush once a day. I don't floss. They bleed sometimes."
+        "Cleaning",
+        "I brush once a day. I don't floss."
+      ],
+      [
+        "Bleeding gums",
+        "They bleed sometimes."
       ],
       [
         "Last regular dental visits",
@@ -985,8 +1013,12 @@
         "He takes an antihistamine for hay fever. A syrup. No allergies."
       ],
       [
-        "Breakfast and snacks",
-        "He loves Coco Pops and sultanas. He snacks a lot."
+        "What he eats",
+        "He loves Coco Pops and sultanas."
+      ],
+      [
+        "How often he snacks",
+        "He snacks a lot, on and off all day."
       ],
       [
         "Drinks",
@@ -998,15 +1030,23 @@
       ],
       [
         "Brushing",
-        "Once a day, with the door closed. No flossing."
+        "Once a day. No flossing."
       ],
       [
-        "Who supervises",
-        "Nobody really. I'm a single dad and I work nine to five."
+        "Who supervises brushing",
+        "Nobody really. He brushes with the bathroom door closed."
+      ],
+      [
+        "Work and family",
+        "I'm a single dad. I work nine to five."
       ],
       [
         "Who looks after him after school",
-        "His grandparents. My mother makes cookies. He loves them."
+        "His grandparents."
+      ],
+      [
+        "Food at the grandparents'",
+        "My mother makes cookies. He loves them."
       ],
       [
         "Grandparents' language",
@@ -1014,7 +1054,11 @@
       ],
       [
         "Siblings",
-        "Four kids. They have a similar diet. His brother has black spots too."
+        "Four kids."
+      ],
+      [
+        "Siblings' diet and teeth",
+        "They have a similar diet. His brother has black spots too."
       ],
       [
         "Siblings seen a dentist",
@@ -1066,11 +1110,19 @@
       ],
       [
         "Follow-up since",
-        "No. We've been so busy. We run an orange farm, and it's a long drive into town."
+        "No. We've been so busy."
+      ],
+      [
+        "Where you live",
+        "We run an orange farm. It's a long drive into town."
       ],
       [
         "Diet",
-        "Everything is organic. I use honey instead of sugar. She loves sultanas. Fresh orange juice, twice a day."
+        "Everything is organic. I use honey instead of sugar. She loves sultanas."
+      ],
+      [
+        "Drinks",
+        "Fresh orange juice, twice a day."
       ],
       [
         "Water",
@@ -1176,7 +1228,11 @@
       ],
       [
         "Diet",
-        "Sultanas, ice cream, cereal. And juice. I thought fruit and juice were healthy."
+        "Sultanas, ice cream, cereal."
+      ],
+      [
+        "Drinks",
+        "Juice. I thought fruit and juice were healthy."
       ],
       [
         "What does Sean like",
@@ -1239,11 +1295,19 @@
       ],
       [
         "Brushing",
-        "Mostly herself. Her older siblings help sometimes. Once a day. Nobody flosses for her."
+        "Once a day. Nobody flosses for her."
       ],
       [
-        "Toothpaste and water",
-        "Kids' fluoride toothpaste. We drink tap water. She rinses with water after brushing."
+        "Who helps with brushing",
+        "Mostly herself. Her older siblings help sometimes."
+      ],
+      [
+        "Toothpaste",
+        "Kids' fluoride toothpaste. She rinses with water after brushing."
+      ],
+      [
+        "Drinking water",
+        "We drink tap water."
       ],
       [
         "Bottle",
@@ -1251,7 +1315,11 @@
       ],
       [
         "Parents' work",
-        "We're both very busy. Her siblings never had a hole."
+        "We're both very busy."
+      ],
+      [
+        "Siblings' teeth",
+        "Her siblings never had a hole."
       ],
       [
         "Family history",
@@ -1259,7 +1327,15 @@
       ],
       [
         "Diet",
-        "She loves chocolate cereal. And juices. She's having a growth spurt, so she's always hungry. Snacks throughout the day."
+        "She loves chocolate cereal. She's having a growth spurt, so she's always hungry."
+      ],
+      [
+        "Drinks",
+        "Juices."
+      ],
+      [
+        "Snacking",
+        "Snacks throughout the day."
       ]
     ],
     "variants": [
@@ -1399,8 +1475,12 @@
         "He loves sultanas as a snack."
       ],
       [
-        "Toothpaste and visits",
-        "A kids' toothpaste. And we only go when something hurts."
+        "Toothpaste",
+        "A kids' toothpaste."
+      ],
+      [
+        "Dental visits",
+        "We only go when something hurts."
       ],
       [
         "Allergies",
@@ -1594,8 +1674,12 @@
         "Not that I know. I've only had her four weeks."
       ],
       [
-        "Bleeding gums or mouth breathing",
-        "I haven't really looked for bleeding. But she sleeps with her mouth open."
+        "Bleeding gums",
+        "I haven't really looked for bleeding."
+      ],
+      [
+        "Mouth breathing",
+        "She sleeps with her mouth open."
       ],
       [
         "Other difficulties",
@@ -1606,8 +1690,12 @@
         "She can't hold the brush properly. Some nights I do it for her. A manual one. Nothing in between."
       ],
       [
-        "Diet and water",
-        "She eats what we eat. Probably not much water."
+        "Diet",
+        "She eats what we eat."
+      ],
+      [
+        "Water",
+        "Probably not much water."
       ]
     ],
     "variants": [
@@ -1843,8 +1931,12 @@
         "No, just the medication. Five milligrams, twice a day. It's Valium, for my anxiety."
       ],
       [
-        "Grinding and alcohol",
-        "I don't think I grind. But I have red wine after work, a few times a week."
+        "Grinding",
+        "I don't think I grind."
+      ],
+      [
+        "Alcohol",
+        "Red wine after work, a few times a week."
       ],
       [
         "Coffee or tea",
@@ -1978,8 +2070,12 @@
         "They got wobbly two or three years ago. Two came out together."
       ],
       [
-        "Injuries and dental visits",
-        "No injuries. And she hasn't seen a dentist for years."
+        "Injuries",
+        "No injuries."
+      ],
+      [
+        "Last dental visit",
+        "She hasn't seen a dentist for years."
       ],
       [
         "Habits",
@@ -2227,7 +2323,11 @@
       ],
       [
         "What do you think caused it",
-        "Maybe that sharp tooth? My mum had cancer, so sometimes I do wonder."
+        "Maybe that sharp tooth?"
+      ],
+      [
+        "Family history",
+        "My mum had cancer. So sometimes I do wonder."
       ],
       [
         "Work",
@@ -2255,7 +2355,11 @@
       ],
       [
         "Tried to quit",
-        "Once. It didn't work. My partner smokes too. Just willpower, no help."
+        "Once. It didn't work. Just willpower, no help."
+      ],
+      [
+        "Smokers at home",
+        "My partner smokes too."
       ]
     ],
     "variants": [
@@ -2393,7 +2497,11 @@
       ],
       [
         "Dry mouth",
-        "Yes, it feels dry a lot. So I use a chlorhexidine mouthwash."
+        "Yes, it feels dry a lot."
+      ],
+      [
+        "Mouthwash use",
+        "I use a chlorhexidine mouthwash."
       ],
       [
         "Mouthwash history",
@@ -2633,8 +2741,12 @@
         "Maybe the last few years. It's all come on fairly suddenly."
       ],
       [
-        "Loose teeth or bite",
-        "A couple of back teeth feel a bit loose. And my bite feels different."
+        "Loose teeth",
+        "A couple of back teeth feel a bit loose."
+      ],
+      [
+        "Bite",
+        "My bite feels different."
       ],
       [
         "Bad breath",
@@ -2817,7 +2929,11 @@
       ],
       [
         "Tried to quit",
-        "I tried once. It didn't work. The temptation was too high. And the move was stressful."
+        "I tried once. It didn't work. The temptation was too high."
+      ],
+      [
+        "Recent stress",
+        "The move was stressful."
       ],
       [
         "Blood tests",
@@ -3019,7 +3135,11 @@
     "facts": [
       [
         "Other problems",
-        "One implant at the front feels slightly loose. And my wife says my breath is bad."
+        "One implant at the front feels slightly loose."
+      ],
+      [
+        "Bad breath",
+        "My wife says my breath is bad."
       ],
       [
         "Bleeding",
@@ -3055,7 +3175,11 @@
       ],
       [
         "Tried to quit",
-        "Once. My wife smokes too."
+        "Once."
+      ],
+      [
+        "Smokers at home",
+        "My wife smokes too."
       ],
       [
         "Gout",
@@ -3340,7 +3464,11 @@
       ],
       [
         "Ice habit",
-        "Yes, almost every day. I snack on nuts too."
+        "Yes, almost every day."
+      ],
+      [
+        "Nuts",
+        "I snack on nuts too."
       ],
       [
         "Grinding",
@@ -3348,7 +3476,11 @@
       ],
       [
         "Painkillers",
-        "The filling is years old. I take paracetamol on and off. It helps a little."
+        "I take paracetamol on and off. It helps a little."
+      ],
+      [
+        "Age of the filling",
+        "The filling is years old."
       ],
       [
         "Expectation",
@@ -3456,7 +3588,11 @@
       ],
       [
         "Smoking or alcohol",
-        "No, neither. Just a lot of coffee."
+        "No, neither."
+      ],
+      [
+        "Coffee",
+        "A lot of coffee."
       ]
     ],
     "variants": [
@@ -3520,7 +3656,11 @@
       ],
       [
         "Recent illness",
-        "A bad chest infection six months ago. That's when I quit smoking. (Depends on the version.)"
+        "A bad chest infection six months ago. (Depends on the version.)"
+      ],
+      [
+        "Smoking",
+        "I quit after that chest infection."
       ],
       [
         "Bad breath",
@@ -3757,7 +3897,11 @@
       ],
       [
         "When the swelling started",
-        "After a filling, about four years ago. My old dentist said it wasn't cancer, just a look."
+        "After a filling, about four years ago."
+      ],
+      [
+        "What the old dentist said",
+        "He said it wasn't cancer. Just to keep an eye on it."
       ],
       [
         "Does the swelling go away",
@@ -3772,8 +3916,12 @@
         "Not that I can remember."
       ],
       [
-        "Brushing and gums",
-        "I brush twice a day. My gums bleed sometimes. I don't floss."
+        "Brushing",
+        "I brush twice a day. I don't floss."
+      ],
+      [
+        "Bleeding gums",
+        "My gums bleed sometimes."
       ],
       [
         "Last dental visit",
@@ -4519,7 +4667,7 @@
       ],
       [
         "Last blood test",
-        "About five years ago. Nobody has checked me for diabetes."
+        "About five years ago."
       ]
     ],
     "variants": [
