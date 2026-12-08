@@ -3631,5 +3631,1045 @@
       "Get more anxious if the dentist talks about needles or bleeding without reassurance.",
       "Say you feel much calmer once the dentist offers ways to help."
     ]
+  },
+  "D5-2": {
+    "title": "3-1 Mr Hayes (47) — diabetic patient with cellulitis · GP Augmentin not working",
+    "persona": "47-year-old man with type 2 diabetes. In a lot of pain and tired. Admits he is lazy with his tablets and rarely sees his GP. He mainly wants a stronger antibiotic and to avoid more appointments, but accepts a clear plan.",
+    "opening": "My tooth is killing me, and this swelling won't go down. My GP's antibiotics aren't doing anything.",
+    "facts": [
+      [
+        "Where is the swelling",
+        "Under my eye and along my cheek. It's spreading up towards my eye a bit. Not down my neck."
+      ],
+      [
+        "Eye",
+        "I can still open my eye."
+      ],
+      [
+        "Change over the last hours",
+        "About the same since this morning."
+      ],
+      [
+        "How long the pain",
+        "Three or four days now."
+      ],
+      [
+        "Swallowing, breathing, opening",
+        "I can swallow and breathe. My mouth opens, but it's sore."
+      ],
+      [
+        "Feeling unwell or fever",
+        "A bit run down. Not my usual self."
+      ],
+      [
+        "Diabetes control",
+        "Not very well, honestly. I forget my tablets a lot."
+      ],
+      [
+        "Tablets today",
+        "Yes, I took them this morning."
+      ],
+      [
+        "Eaten today",
+        "Yes, some breakfast. Soft stuff, because of the tooth."
+      ],
+      [
+        "GP check-ups and blood tests",
+        "Not really. I only went this time because of the swelling."
+      ],
+      [
+        "Which antibiotic and how long",
+        "Augmentin, for three days. No difference."
+      ],
+      [
+        "Eating and sleeping",
+        "Both are hard. I've been living on Panadol and soup."
+      ],
+      [
+        "Glucometer",
+        "I've got a glucometer at home."
+      ],
+      [
+        "Smoking and alcohol",
+        "Now and then, socially."
+      ],
+      [
+        "Allergies",
+        "None that I know of."
+      ],
+      [
+        "What he wants today",
+        "I just want the pain gone."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Took his diabetes tablets this morning and has eaten. Diabetes is poorly controlled but he takes the tablets most days."
+      },
+      {
+        "id": "B",
+        "facts": "Skipped his tablets today and has not eaten much. Was told two years ago that his sugar was borderline and never went back to the GP."
+      }
+    ],
+    "curveballs": [
+      "Can't you just give me a stronger antibiotic? I'll have the tooth out in a week or two.",
+      "I've got a glucometer at home. Can't you just use that? I only just saw my GP.",
+      "I really don't have time to keep going back to the GP.",
+      "The Augmentin hasn't worked so far. Why keep taking it?",
+      "So what's best for me, doctor?"
+    ],
+    "notes": [
+      "If the dentist only offers antibiotics or sends you home without treating the tooth, ask: So you're not doing anything today?",
+      "If the dentist explains that antibiotics do only half the job and the source must be removed, accept treatment today.",
+      "If the dentist mentions a sinus risk, sound worried: A hole into my sinus? That doesn't sound good.",
+      "If asked why you forget the tablets, admit it honestly. Sound interested if the dentist mentions NDSS or other support."
+    ]
+  },
+  "D5-1": {
+    "title": "3-2 Mr Smith (55) — tooth pain with a 4-year palatal swelling (Bible station)",
+    "persona": "55-year-old man, new patient, has not seen a dentist for four years. Came about a tooth, not the swelling. Blunt and a bit careless about his health. Busy with work. Has blood pressure tablets.",
+    "opening": "One tooth hurts when I chew. It feels a bit loose.",
+    "facts": [
+      [
+        "Which tooth",
+        "This one, behind the filling. (Later in the talk, change it: actually it's the tooth with the filling.)"
+      ],
+      [
+        "Pain pattern",
+        "It comes and goes. It's happened a few times. It always settles on its own."
+      ],
+      [
+        "What makes it worse",
+        "Chewing. Hot and cold don't bother it."
+      ],
+      [
+        "Bad taste",
+        "Only when the swelling comes up."
+      ],
+      [
+        "Fever or lumps under the jaw",
+        "No. I feel fine."
+      ],
+      [
+        "The swelling on the roof of the mouth",
+        "Oh, that. About four years. It doesn't bother me."
+      ],
+      [
+        "When the swelling started",
+        "After a filling, about four years ago. My old dentist said it wasn't cancer, just a look."
+      ],
+      [
+        "Does the swelling go away",
+        "It comes and goes. Sometimes it goes away completely, then it comes back."
+      ],
+      [
+        "Pain or change with eating",
+        "No, it's not painful. And it doesn't change when I eat."
+      ],
+      [
+        "Other lumps or ulcers anywhere",
+        "Not that I can remember."
+      ],
+      [
+        "Brushing and gums",
+        "I brush twice a day. My gums bleed sometimes. I don't floss."
+      ],
+      [
+        "Last dental visit",
+        "About four years ago, for that filling. I never went back."
+      ],
+      [
+        "Medical history",
+        "Blood pressure tablets for about three years. It's well controlled. I don't remember the name."
+      ],
+      [
+        "Smoking and alcohol",
+        "No to both."
+      ],
+      [
+        "Allergies",
+        "None."
+      ],
+      [
+        "What he wants",
+        "Just sort out the tooth, really."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "The swelling comes and goes (shrinks and comes back)."
+      },
+      {
+        "id": "B",
+        "facts": "The swelling never really goes away. It only gets smaller sometimes. An old root canal was started on that side and never finished."
+      }
+    ],
+    "curveballs": [
+      "So, doctor, what's causing it? Just tell me what it is.",
+      "Good thing my old dentist died, actually. He caused all this.",
+      "Funny thing, my tooth mostly hurts on Tuesdays. Steak night with my mates.",
+      "Can't you just poke it and drain the fluid out? That would be quicker.",
+      "I'm pretty busy, though. Could I do the tests in a month?"
+    ],
+    "notes": [
+      "Around minute 3, ask what is causing it. If the dentist keeps asking questions, ask again more firmly.",
+      "If the dentist names a cyst or cancer, sound alarmed: Is that dangerous? You're scaring me now.",
+      "Change which tooth hurts once, to test whether the dentist stays calm and checks all the teeth on that side.",
+      "If the dentist says a painless swelling for four years still needs checking, say: But it's caused no problems for four years."
+    ]
+  },
+  "D5-3": {
+    "title": "3-3 Thomas (21) — asthma · penicillin allergy · wisdom tooth infection (hospital or specialist)",
+    "persona": "21-year-old student. Uses asthma inhalers. Stressed and not sleeping much. Worried about whether he needs hospital. Polite and asks practical questions.",
+    "opening": "My back tooth has been sore and swollen for three or four days. My face looks swollen too.",
+    "facts": [
+      [
+        "Where is the tooth",
+        "Right at the back, the wisdom tooth area."
+      ],
+      [
+        "Swallowing",
+        "Swallowing is fine."
+      ],
+      [
+        "Breathing",
+        "I was a bit wheezy last night. I used my blue puffer and it settled. Probably my asthma. My breathing's fine now."
+      ],
+      [
+        "Mouth opening",
+        "A bit less than normal. It's stiff."
+      ],
+      [
+        "Is it getting bigger fast",
+        "Not really. It's been slowly getting bigger."
+      ],
+      [
+        "Fever",
+        "A bit hot and tired."
+      ],
+      [
+        "Bad taste or cleaning",
+        "Bad taste. It's hard to clean back there."
+      ],
+      [
+        "Inhalers",
+        "A brown one every morning and night. The blue one only when I need it."
+      ],
+      [
+        "Penicillin allergy",
+        "I got a rash when I was little. No hospital, and I've never been tested."
+      ],
+      [
+        "Painkillers",
+        "My GP said to be careful with ibuprofen, because of my asthma."
+      ],
+      [
+        "Stress and sleep",
+        "Pretty stressful, actually. I've not been sleeping much."
+      ],
+      [
+        "Smoking and alcohol",
+        "No to both."
+      ],
+      [
+        "Who noticed the face swelling",
+        "My housemate pointed it out this morning."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Lower wisdom tooth with a gum flap over it. Swelling is stable and slowly increasing."
+      },
+      {
+        "id": "B",
+        "facts": "Upper wisdom tooth, badly decayed. The swelling has grown quickly since this morning and opening is now quite limited."
+      }
+    ],
+    "curveballs": [
+      "Does a temperature mean I need hospital?",
+      "Can't you just take the tooth out today and be done with it?",
+      "Then can't you just give me antibiotics instead?",
+      "Is that antibiotic safe with my penicillin allergy?",
+      "So what's the best plan for me, doctor? Should I go to hospital or not?"
+    ],
+    "notes": [
+      "If the dentist sends you to hospital only because of the temperature, ask: So you're not going to do anything for me?",
+      "If the dentist asks why you were wheezy, explain it was your asthma and the puffer fixed it.",
+      "If the dentist explains warning signs for going to hospital, say it helps to know what to watch for.",
+      "If told the asthma inhaler can affect the gums and teeth, sound surprised and ask: Is that from the inhalers I use?"
+    ]
+  },
+  "D12-2": {
+    "title": "3-4 Mrs Joshi (55–60) — angry patient · infection after extraction · penicillin allergy · lives alone",
+    "persona": "Woman in her late 50s. Angry and blames the dentist for the extraction four days ago. Lives alone, two hours from the nearest hospital. Does not want to go to hospital. Calms down if she feels heard and not blamed.",
+    "opening": "You did this to me. It was a simple extraction, and look at my face.",
+    "facts": [
+      [
+        "What she wants to know",
+        "I want to know what went wrong."
+      ],
+      [
+        "Breathing and swallowing",
+        "I can breathe and swallow fine. It's just big and sore."
+      ],
+      [
+        "Getting worse",
+        "It's been slowly getting worse."
+      ],
+      [
+        "Fever",
+        "No fever that I know of. But I feel run down."
+      ],
+      [
+        "Bad taste",
+        "Yes, a horrible taste."
+      ],
+      [
+        "Chewing",
+        "I can't chew on that side."
+      ],
+      [
+        "Painkillers",
+        "Just Panadol. It's not helping."
+      ],
+      [
+        "Aftercare",
+        "I did exactly what you said. I didn't rinse for 24 hours."
+      ],
+      [
+        "Food in the socket",
+        "Some rice got stuck in it on the second day."
+      ],
+      [
+        "Penicillin allergy",
+        "I came out in a rash, years ago. I just avoided it after that. No hospital."
+      ],
+      [
+        "Medical history changes",
+        "Nothing's changed, apart from the penicillin."
+      ],
+      [
+        "Blood tests",
+        "Not for ages. (or version: a few months ago, all normal)"
+      ],
+      [
+        "Medicines",
+        "Just my vitamins, I think."
+      ],
+      [
+        "Who is at home",
+        "I live alone. The nearest hospital is about two hours away."
+      ],
+      [
+        "Day",
+        "It's Friday afternoon."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "The extracted tooth was badly broken and decayed. Had a blood test a few months ago and it was all normal."
+      },
+      {
+        "id": "B",
+        "facts": "The extracted tooth had a vertical root fracture. No blood test for years. Has a little difficulty swallowing today."
+      }
+    ],
+    "curveballs": [
+      "Either you pulled the wrong tooth out, or you've left something in there.",
+      "Are you blaming me now? For the rice?",
+      "How many tablets should I take? And for how many days?",
+      "Do I need to go to the hospital now? Is it that urgent?",
+      "I live alone, but I can call my friends if something happens."
+    ],
+    "notes": [
+      "Repeat your accusation two or three times. If the dentist argues or apologises without explaining, stay angry.",
+      "If the dentist asks you why you think that, explain calmly and start to cooperate.",
+      "If the dentist sends you to hospital straight away without looking for the cause, say: So you're not going to do anything?",
+      "If the dentist asks about blood tests, ask: Why, do you think I have diabetes?"
+    ]
+  },
+  "D3-1": {
+    "title": "4-1 Mrs Xiao (67) — broken tooth · Actonel + prednisolone · MRONJ risk · hidden gum disease",
+    "persona": "67-year-old woman with rheumatoid arthritis. Takes many medicines. Smoker. Has not seen a dentist for three or four years. Keeps asking the dentist to just take the tooth out. Feels her GP only adds more tablets.",
+    "opening": "This tooth broke at the gum. I couldn't sleep all night. Please just take it out.",
+    "facts": [
+      [
+        "Painkillers",
+        "I take Panadeine Forte. It only helps a little."
+      ],
+      [
+        "Type of pain",
+        "More of a constant ache. It hurts when I bite on it."
+      ],
+      [
+        "Which tooth",
+        "This one, on the lower left at the back."
+      ],
+      [
+        "How long",
+        "About four days now."
+      ],
+      [
+        "Pain now",
+        "Mild now. But last night was bad."
+      ],
+      [
+        "Swelling",
+        "No, I haven't noticed any."
+      ],
+      [
+        "Last dental visit",
+        "Three or four years ago. Nothing was bothering me."
+      ],
+      [
+        "What the last dentist said",
+        "They said I had some gum disease."
+      ],
+      [
+        "Bleeding gums",
+        "Sometimes, when I brush. Not a lot."
+      ],
+      [
+        "Flossing",
+        "No. My fingers are stiff from arthritis."
+      ],
+      [
+        "Chewing side",
+        "I chew on the other side all the time."
+      ],
+      [
+        "Actonel",
+        "About three years, for my bones."
+      ],
+      [
+        "Prednisolone",
+        "Seven years, for arthritis."
+      ],
+      [
+        "Other medicines",
+        "I also just started a blood pressure tablet."
+      ],
+      [
+        "Has GP talked about smoking",
+        "No, never. My GP just keeps adding more medicines."
+      ],
+      [
+        "Smoking",
+        "About twenty years. Eight to ten a day."
+      ],
+      [
+        "Allergies",
+        "No allergies that I know of."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Pain is a constant ache from the broken tooth. No swelling."
+      },
+      {
+        "id": "B",
+        "facts": "Some swelling of the face on that side since yesterday. Also took extra Panadol Osteo for arthritis yesterday."
+      }
+    ],
+    "curveballs": [
+      "So will you take it out or not?",
+      "How do you know I already have it? You're scaring me.",
+      "If I do have it, will the bone stay exposed forever?",
+      "Why didn't my doctor tell me?",
+      "Why do I need an x-ray? You can see the broken tooth from outside."
+    ],
+    "notes": [
+      "Interrupt three or four times with: Will you take it out today? If the dentist explains why they are asking questions, let them continue.",
+      "If the dentist says the tooth will not come out today, complain: Not today? But it hurts. Accept if they explain it is for safety and you will see a specialist.",
+      "If the dentist links smoking to your gums and bone, show interest: I'd love fewer tablets. I could try to cut down.",
+      "If the dentist suggests an electric toothbrush, say it would be easier for your hands."
+    ]
+  },
+  "D2-4": {
+    "title": "4-2 Mr Parker (50s) — crown broke during extraction · Friday afternoon · 2 hours away · diabetes",
+    "persona": "Man in his 50s with stable diabetes. Drove two hours on a Friday afternoon with a swollen face. Shocked and angry when the crown breaks. His real fear is the weekend. Calms down when the dentist has a clear plan for today.",
+    "opening": "What was that crack? Is something wrong?",
+    "facts": [
+      [
+        "What he was told before",
+        "Yes, you said it couldn't be saved, and that it could break."
+      ],
+      [
+        "Biggest worry",
+        "The weekend. What if the swelling spreads to my eye? Or the pain gets worse?"
+      ],
+      [
+        "Numb",
+        "I'm still numb, right?"
+      ],
+      [
+        "Diabetes",
+        "I've got diabetes. It's stable. I take my tablets every day."
+      ],
+      [
+        "Eating and sugar",
+        "If I skip meals, my sugar goes up and down."
+      ],
+      [
+        "Alcohol",
+        "Just a beer on weekends."
+      ],
+      [
+        "Smoking",
+        "No."
+      ],
+      [
+        "Allergies",
+        "No allergies. Penicillin was fine before."
+      ],
+      [
+        "Last dental visit",
+        "Years ago. It never hurt, so I left it."
+      ],
+      [
+        "Hospital nearby",
+        "There's no hospital nearby. It's just you and me."
+      ],
+      [
+        "Distance",
+        "I drove two hours to get here."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "The oral surgeon is away at a conference. Swelling is stable, no eye symptoms."
+      },
+      {
+        "id": "B",
+        "facts": "Mention halfway through that since this morning your eye feels puffy and droopy on that side."
+      }
+    ],
+    "curveballs": [
+      "Why did you do that to me? You promised! It's Friday afternoon. I drove two hours.",
+      "Hang on, I've got diabetes. You're still going to keep going?",
+      "The sinus? Why are you bringing that up?",
+      "Am I going to pay more for this?",
+      "Are you sure you can remove it? Today?"
+    ],
+    "notes": [
+      "Show strong anger at first. If the dentist acknowledges it and asks about your biggest worry, tell them about the weekend.",
+      "If the dentist offers to send you to hospital or a specialist next week, push back: There's no hospital nearby. Please just do it.",
+      "If the dentist explains the cutting technique and the sinus risk clearly, agree to go ahead today.",
+      "Ask about stitches and what to avoid tonight if the dentist does not mention it."
+    ]
+  },
+  "D14-2": {
+    "title": "4-3 Mrs McKenzie — consent for extraction · first extraction · anxious · heavy smoker · sinus risk",
+    "persona": "Woman who has smoked 15–20 a day for over 30 years and recently started blood pressure tablets. In pain for three nights and fed up. Anxious about her first extraction and asks many questions. Cannot afford a specialist.",
+    "opening": "I haven't slept for three nights. Hot or cold sends me through the roof.",
+    "facts": [
+      [
+        "Painkillers",
+        "Just paracetamol. It only takes the edge off."
+      ],
+      [
+        "Expectation",
+        "Honestly, I thought you would save it. A filling, or a root canal."
+      ],
+      [
+        "Specialist",
+        "I can't afford a specialist. Just take it out."
+      ],
+      [
+        "Previous extraction",
+        "No, never. This is my first."
+      ],
+      [
+        "How she feels now",
+        "A bit shaky. I keep thinking about the needle."
+      ],
+      [
+        "Medicines",
+        "Just my new blood pressure tablets. I can't remember the name. It's on my form."
+      ],
+      [
+        "Preference",
+        "I'd rather know what's coming. Maybe explain it slowly first."
+      ],
+      [
+        "Work",
+        "I work on Monday."
+      ],
+      [
+        "Smoking",
+        "Fifteen to twenty a day, for thirty years. It's how I cope."
+      ],
+      [
+        "Tried to quit",
+        "No, not really."
+      ],
+      [
+        "Allergies",
+        "None."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "No previous extractions. Has never had sedation."
+      },
+      {
+        "id": "B",
+        "facts": "Had all four wisdom teeth out under general anaesthetic years ago and it was a bad experience. Asks for happy gas."
+      }
+    ],
+    "curveballs": [
+      "Why does it hurt so much? It was only a small hole.",
+      "Is it going to hurt? Will I be awake? Will you put me to sleep?",
+      "An opening into my sinus? How often does that happen?",
+      "Two days without smoking? I can only do one day, if I'm honest.",
+      "Do I need to replace it afterwards?"
+    ],
+    "notes": [
+      "If the dentist starts with 'we have decided to take it out', sound surprised and disappointed.",
+      "Ask many questions quickly when you feel anxious. If the dentist slows down and asks how you feel, calm down.",
+      "If the dentist links smoking to slow healing and more pain, say: I hadn't thought about it like that.",
+      "At the end, if you feel listened to, say: Thank you for not rushing me. Let's go ahead."
+    ]
+  },
+  "D7-2": {
+    "title": "4-4 Amara (70) — Eliquis · extraction of 23 · bleeding · bruising · gum disease and stroke",
+    "persona": "70-year-old woman who lives alone. Takes Eliquis to prevent a stroke. Very worried about bleeding. Polite but anxious and needs clear, simple steps.",
+    "opening": "I'm really worried about bleeding. Am I going to bleed a lot?",
+    "facts": [
+      [
+        "Blood thinner",
+        "I'm on Eliquis. I'm scared the bleeding won't stop."
+      ],
+      [
+        "Why Eliquis",
+        "To prevent a stroke. My GP started it three months ago. I've never had a stroke."
+      ],
+      [
+        "Last dose",
+        "This morning, with breakfast."
+      ],
+      [
+        "Small cuts",
+        "A small cut takes longer to stop. But it does stop if I press on it."
+      ],
+      [
+        "Previous extraction",
+        "Three years ago. It was fine. But I wasn't on a blood thinner then."
+      ],
+      [
+        "Bruising",
+        "I bruise easily. I'm seventy."
+      ],
+      [
+        "Pain",
+        "I'm worried about pain."
+      ],
+      [
+        "Smoking and alcohol",
+        "I don't smoke. Sometimes a glass of wine."
+      ],
+      [
+        "Who is at home",
+        "I live on my own. My granddaughter is around, but not very reliable."
+      ],
+      [
+        "Gum disease",
+        "I thought teeth just got loose with age."
+      ],
+      [
+        "Allergies",
+        "None."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Consent before taking out the loose 23."
+      },
+      {
+        "id": "B",
+        "facts": "The tooth has just been taken out. A sponge and dissolving stitches are in place. She needs aftercare instructions."
+      }
+    ],
+    "curveballs": [
+      "My GP told me I'm going to bleed a lot. So I planned to skip my next tablet.",
+      "What does a large amount of bleeding look like? I don't want to panic over nothing.",
+      "Do I go to hospital, or come to you?",
+      "Why can't I have that special mouthwash at home?",
+      "What if the Panadol isn't enough?"
+    ],
+    "notes": [
+      "If the dentist agrees that you can skip the tablet, accept it. If they say not to skip and to talk to the GP, agree.",
+      "Near the end, say you are a bit lost: Do I go to hospital or come to you? Settle if they give clear steps.",
+      "If the dentist offers written instructions, say you will keep the plan on the fridge and guide your granddaughter.",
+      "If the dentist links gum disease to stroke, sound surprised: Goodness, I had no idea."
+    ]
+  },
+  "D15-3": {
+    "title": "4-5 Mark (70) — wants antibiotic cover for a knee replacement · penicillin allergy · steroid inhaler · anxiety",
+    "persona": "70-year-old man with a very loose upper tooth. Firmly asks for antibiotics because his old dentist always gave them. Quietly anxious; it is his first extraction. Lives two hours away. His wife comes with him.",
+    "opening": "It's been wobbling for weeks. Can you take it out today? And I'll need antibiotics.",
+    "facts": [
+      [
+        "Why antibiotics",
+        "I had a knee replacement six years ago. I thought I needed them. My old dentist just gave them every time."
+      ],
+      [
+        "Knee surgery",
+        "It went well. I stayed in hospital a bit longer, but the knee's fine."
+      ],
+      [
+        "Why longer in hospital",
+        "I was just very nervous."
+      ],
+      [
+        "Did a specialist ask for antibiotics",
+        "No. My old dentist started it."
+      ],
+      [
+        "Penicillin allergy",
+        "I had a rash as a child. That's all I remember."
+      ],
+      [
+        "Pain",
+        "No. It's just loose."
+      ],
+      [
+        "Inhaler",
+        "About twenty years. Every morning."
+      ],
+      [
+        "Asthma triggers",
+        "Stress, mainly. And the cold air in winter."
+      ],
+      [
+        "Blood pressure",
+        "Yes, Micardis."
+      ],
+      [
+        "Previous extractions",
+        "No, never. This will be my first."
+      ],
+      [
+        "How he feels about dental work",
+        "Not comfortable, if I'm honest."
+      ],
+      [
+        "Smoking and alcohol",
+        "I've never smoked. I hardly drink."
+      ],
+      [
+        "Who lives with him",
+        "My wife. The grandkids visit most weekends."
+      ],
+      [
+        "Distance",
+        "I live two hours away."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "The tooth is only loose. No pain or swelling."
+      },
+      {
+        "id": "B",
+        "facts": "The tooth is painful with a bad taste and some swelling on the gum."
+      }
+    ],
+    "curveballs": [
+      "I hear you, but I won't do it without antibiotics.",
+      "Why do you make it sound like a poison? They're just antibiotics. I've had them a dozen times.",
+      "I live two hours away. Please, can't you just do it today and be done with it?",
+      "I'm already seventy, doctor. Does any of this really matter at my age?",
+      "What if my asthma starts in the chair?"
+    ],
+    "notes": [
+      "Hold firm on the antibiotics at first. Accept when the dentist explains the guidelines and that daily gum bacteria matter more.",
+      "Do not mention your nerves unless the dentist asks how you feel about the extraction.",
+      "If the dentist explains a steroid emergency and asks for a GP check, ask: An emergency? What can we do?",
+      "If the dentist mentions antibiotic resistance and your grandkids, say you would not want that."
+    ]
+  },
+  "D3-2": {
+    "title": "4-6 Mrs James — haematoma and limited opening after a nerve block · aspirin · angry",
+    "persona": "Regular patient. Very disappointed and angry: she came for a simple filling a week ago and now her face is swollen and she can hardly open. Started aspirin on a friend's advice. Wants honesty and someone to own the mistake.",
+    "opening": "I came for a simple filling. Now my face is swollen, and I can hardly open my mouth. I'm very disappointed.",
+    "facts": [
+      [
+        "When it started",
+        "The day after. It's been the same size since."
+      ],
+      [
+        "Change",
+        "It's not worse, but it's not going away."
+      ],
+      [
+        "Aspirin",
+        "A friend said it's good for the heart. About two months ago. I just started it myself."
+      ],
+      [
+        "Eating",
+        "I'm only eating soup."
+      ],
+      [
+        "Painkillers",
+        "Whatever I have at home, when it gets bad."
+      ],
+      [
+        "Previous injections",
+        "Yes, on the other side, years ago. It was fine."
+      ],
+      [
+        "Jaw problems before",
+        "No, never."
+      ],
+      [
+        "Worry",
+        "That it won't get better."
+      ],
+      [
+        "Allergies",
+        "None."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Swelling has been stable since day one. Started aspirin about two months ago."
+      },
+      {
+        "id": "B",
+        "facts": "Swelling is slowly getting bigger. Started aspirin only two or three weeks ago."
+      }
+    ],
+    "curveballs": [
+      "What did you do to me? Why can't I open my mouth?",
+      "Did my aspirin make the bleeding worse?",
+      "You never warned me about this. Why should I pay for a specialist?",
+      "And next time I need a filling, this will happen again!",
+      "If you weren't confident, why did you treat me in the first place?"
+    ],
+    "notes": [
+      "Stay upset for the first two minutes. If the dentist apologises and acknowledges your feelings, let them explain.",
+      "If the dentist blames the aspirin for causing the swelling, challenge them.",
+      "If the dentist suggests warm packs, ask: Why not warm? I thought heat was good for swelling. (when on aspirin)",
+      "At the end, if they were honest, say: I'm still upset. But you're being honest."
+    ]
+  },
+  "D15-2": {
+    "title": "4-7 Mrs Crockett (55) — pain 4 days after an extraction elsewhere · infection or dry socket · smoker · complaint",
+    "persona": "55-year-old woman. Had a premolar out four days ago at another clinic. In severe pain and feels rotten. Wants to know if she got the right care and wants to complain. Long-time smoker who stopped three days ago.",
+    "opening": "My tooth came out four days ago at another clinic. It's getting worse. Did I get the right care?",
+    "facts": [
+      [
+        "Complaint",
+        "Can't I just report them?"
+      ],
+      [
+        "Pain course",
+        "Panadol helped at first. But on day three it came back worse."
+      ],
+      [
+        "Severity",
+        "Severe. I can't eat or sleep."
+      ],
+      [
+        "Type of pain",
+        "Before, only cold hurt. Now it's a constant ache in the gap."
+      ],
+      [
+        "Numbness",
+        "No, my lip and chin feel normal."
+      ],
+      [
+        "Taste and swelling",
+        "A horrible taste and bad breath. My gum feels a bit swollen."
+      ],
+      [
+        "Fever or unwell",
+        "I don't have a thermometer. But I feel achy and run down."
+      ],
+      [
+        "The extraction",
+        "It took ages. He said it was very difficult. Some drilling."
+      ],
+      [
+        "Aftercare",
+        "Warm salt rinses, from the next morning."
+      ],
+      [
+        "Food stuck",
+        "Food got stuck, so I used a toothpick. Once, my finger."
+      ],
+      [
+        "Smoking",
+        "For years. But I stopped three days ago. It helps with stress."
+      ],
+      [
+        "Medical history",
+        "I'm healthy. No medicines, no allergies."
+      ],
+      [
+        "Last blood test",
+        "About five years ago. Nobody has checked me for diabetes."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Feels unwell and run down, gum swelling (infection version)."
+      },
+      {
+        "id": "B",
+        "facts": "Feels well apart from the pain. No swelling. (dry socket version)."
+      }
+    ],
+    "curveballs": [
+      "Did he leave something in there? Or take the wrong tooth?",
+      "Do I look well to you?",
+      "So which one is it?",
+      "Panadol isn't enough. Can I have something stronger?",
+      "Can I help it heal faster?"
+    ],
+    "notes": [
+      "If the dentist criticises the other dentist, agree eagerly. If they stay neutral and explain the complaint process, accept it.",
+      "Only say you feel unwell if the dentist asks how you feel in general (not only about fever).",
+      "If the dentist links smoking to healing, say: I've gone three days. Maybe I can keep going."
+    ]
+  },
+  "D4-3": {
+    "title": "4-8 Terry — Torres Strait Islander nursing student · wants extraction · sinus opening · infection control",
+    "persona": "Young nursing student from a remote island community, now at a public dental clinic. Wants the tooth out because that is what her family does. Scared of infection after a local clinic was shut down. Curious and asks many questions.",
+    "opening": "This one at the back, on the top. It hurts when I bite.",
+    "facts": [
+      [
+        "Pain",
+        "Biting down is the worst. It aches for a while. It started a week ago."
+      ],
+      [
+        "Painkillers",
+        "A deep ache. I take ibuprofen and paracetamol. They don't really help."
+      ],
+      [
+        "Why extraction",
+        "I just want it out. That's what we do back home. My family always has teeth pulled."
+      ],
+      [
+        "Dental care at home",
+        "There's no dentist on the island most of the time."
+      ],
+      [
+        "Cost",
+        "I'm a student. I thought saving it would cost too much."
+      ],
+      [
+        "Previous extraction",
+        "No. But my sister got a hole after an extraction. It was a nightmare."
+      ],
+      [
+        "Main fear",
+        "Infection. A clinic was shut down near me. I'm scared of Hep C or HIV."
+      ],
+      [
+        "Plans",
+        "I have placements next week."
+      ],
+      [
+        "Medical history",
+        "Clear. No allergies."
+      ],
+      [
+        "Smoking",
+        "I used to smoke. I stopped because I realised it was bad for me."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "Diagnosis on the screen: irreversible pulpitis."
+      },
+      {
+        "id": "B",
+        "facts": "Diagnosis on the screen: acute apical periodontitis."
+      }
+    ],
+    "curveballs": [
+      "Could the same thing happen to me? What size is a problem?",
+      "So no antibiotics just because there's a hole?",
+      "Are you immune to HIV and Hep C, though?",
+      "And if I did have Hep C or HIV, would you refuse to treat me?",
+      "If I'm back on the island, how do I keep coming in?"
+    ],
+    "notes": [
+      "Ask to take it out today early on. If the dentist explains saving it is free or cheap in the public system, sound surprised: Free? I didn't know that.",
+      "Ask about the sinus hole in detail, one question at a time.",
+      "If the dentist ends the talk early with only a referral, say: So what happens today?",
+      "If you are convinced, say at the end: I think I'd like to try saving it."
+    ]
+  },
+  "D18-2": {
+    "title": "4-9 Mr Singh (43) — palatal root broke during extraction · close to sinus · Friday afternoon",
+    "persona": "43-year-old man, new patient, fit and healthy. Still numb in the chair. Shocked and loses trust when told the root broke. Wants honesty and a clear plan before the weekend.",
+    "opening": "I'm fine. Is something wrong with the tooth?",
+    "facts": [
+      [
+        "Was the risk mentioned before",
+        "You did mention it. But I never thought it would happen."
+      ],
+      [
+        "Painkillers before",
+        "Panadol, but it didn't help."
+      ],
+      [
+        "Medical history",
+        "No, nothing new. I'm healthy."
+      ],
+      [
+        "Allergies",
+        "None."
+      ],
+      [
+        "Day",
+        "It's Friday afternoon."
+      ],
+      [
+        "What matters most",
+        "I don't want pain all weekend."
+      ],
+      [
+        "Long-term replacement",
+        "I'm not worried about that now. Just today."
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "facts": "A small piece of the palatal root is left. The oral surgeon is not available today."
+      },
+      {
+        "id": "B",
+        "facts": "About half the root is left. Drinks alcohol every day."
+      }
+    ],
+    "curveballs": [
+      "You broke my tooth? Why did you break it?",
+      "Can I even trust you now? I'm still in shock.",
+      "Can't you just leave the broken bit in there?",
+      "How often does that hole happen? Give me a number.",
+      "Why are you giving me so many options? Is it because you're not confident?"
+    ],
+    "notes": [
+      "Show shock first. If the dentist reminds you calmly that it was discussed, accept it.",
+      "Ask about antibiotics: Will you give me antibiotics? You said it was infected.",
+      "If the dentist sounds confident and explains the risks, say: If you're confident, let's do it today. Before the weekend."
+    ]
   }
 }
