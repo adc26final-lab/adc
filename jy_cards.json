@@ -2,6 +2,952 @@
 "updated": "2026-12-09",
 "cards": [
 {
+"id": "h8778f5dfed",
+"en": "Implants need care, like your teeth. Please come for regular cleans.",
+"ko": "임플란트도 자연치처럼 관리가 필요해요. 정기 스케일링 오세요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "(없음 · 건강 증진)",
+"why": "빠진 내용(튜터)",
+"type": "빠진 내용",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h63fd6fe221",
+"en": "You smoked for years. So I need to check your bone.",
+"ko": "오래 담배를 피우셨으니 뼈를 확인해야 해요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "(없음 · 흡연 연결)",
+"why": "빠진 내용(튜터)",
+"type": "빠진 내용",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h5b615c856a",
+"en": "If you take warfarin, you need an INR test. It is done within 24 hours of surgery.",
+"ko": "와파린을 드시면 INR 검사가 필요해요. 수술 24시간 안에 해요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "(없음 · INR)",
+"why": "빠진 내용",
+"type": "빠진 내용",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "ha2619ea395",
+"en": "★ Right now, I don't think you're 100 percent ready.",
+"ko": "지금은 100% 준비되신 건 아니에요.",
+"star": true,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "(없음 · 결론)",
+"why": "빠진 ★",
+"type": "빠진 내용",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h15ef254a07",
+"en": "The whole process usually takes six to twelve months. Do you have any questions?",
+"ko": "전체 과정은 보통 6~12개월 걸려요. 궁금한 점 있으세요?",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "so to summarize, I will check your mouth and face and I will take an X-ray OPG and I will refer you to some specialist. Including cardiologists",
+"why": "Task 기간 · 질문 확인",
+"type": "빠진 내용",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "차례 30",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h468c38784f",
+"en": "Your gums bleed sometimes. That can be a sign of gum disease.",
+"ko": "잇몸에서 가끔 피가 나죠. 잇몸병 신호일 수 있어요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "you didn't have professional clean before regularly so I'm not sure yet",
+"why": "묻지 않은 정보 단정",
+"type": "뜻·표현",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "차례 29",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "hade6e7c074",
+"en": "If the bone is close to your sinus, he may involve an oral surgeon.",
+"ko": "뼈가 상악동에 가까우면 구강외과의가 함께할 수 있어요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "because your case is complex so I also refer you to oral surgeon.",
+"why": "이유 구체",
+"type": "뜻·표현",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "차례 26",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "hd7512b3de7",
+"en": "I'd like to refer you to a gum specialist. He will place the implants.",
+"ko": "잇몸 전문의에게 의뢰할게요. 그분이 임플란트를 심어요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "also I want you to refer to a [prosthodontist]. To make a plan",
+"why": "refer you · 튜터 흐름",
+"type": "문법",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "차례 26",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h32477196d7",
+"en": "I'll arrange this with your GP.",
+"ko": "GP와 함께 준비할게요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "but the specialist will decide",
+"why": "결정을 남에게 넘김",
+"type": "판단·답하기",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "차례 25",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "he0b96c10f0",
+"en": "You need 2 grams of amoxicillin, one hour before surgery.",
+"ko": "수술 한 시간 전에 아목시실린 2그램을 드셔야 해요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "normally we give 1 gram of amoxicillin one [hour] before the surgery.",
+"why": "사실 오류(용량)",
+"type": "뜻·표현",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "차례 24",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h3ae0aa991f",
+"en": "I'll talk to your GP about this.",
+"ko": "이 부분은 GP와 이야기할게요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "so I will contact your cardiologist, heart doctor",
+"why": "튜터: 관리는 GP",
+"type": "판단·답하기",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "차례 23",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h47b7203340",
+"en": "Germs from your gums get into your blood every day. That is a bigger risk.",
+"ko": "잇몸 세균은 매일 피로 들어가요. 그게 더 큰 위험이에요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "the bacteria can get into our blood, then the May cause infection in the heart",
+"why": "Nazia 핵심(매일 균혈증)",
+"type": "뜻·표현",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "차례 23",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "hf65978bf43",
+"en": "The specialist will take a 3D scan. It shows how much bone you have.",
+"ko": "전문의가 3D 촬영을 해요. 뼈가 얼마나 있는지 보여 줘요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "they will take CBCT to check your bone quality and quantity",
+"why": "용어",
+"type": "뜻·표현",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "차례 21",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h5a39f6b9bb",
+"en": "Sorry, I wasn't clear. You don't have high blood pressure.",
+"ko": "죄송해요, 제가 헷갈리게 말했어요. 고혈압은 없으세요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "oh yeah, you don't have it, but it can increase your in may increase your blood pressure",
+"why": "혼란에 사과",
+"type": "판단·답하기",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "차례 21",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "hbce78c9598",
+"en": "Gum disease can make implants fail.",
+"ko": "잇몸병은 임플란트를 실패하게 할 수 있어요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "it may make implant fare and it can also increase your blood pressure",
+"why": "사실(이 버전엔 고혈압 없음)",
+"type": "뜻·표현",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "차례 20",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "he3953536d9",
+"en": "Let me explain the risks. First, your pills may thin your blood.",
+"ko": "위험을 설명할게요. 먼저, 약 때문에 피가 묽어질 수 있어요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "let me tell you some risk of yours. There are some risk here first, the bleeding because of your medication",
+"why": "뜻 연결",
+"type": "뜻·표현",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "차례 20",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h27015ed297",
+"en": "You had heart surgery two years ago. You brush well. Is that right?",
+"ko": "2년 전에 심장 수술을 하셨고 양치를 잘하시죠. 맞나요?",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "you had her surgery two years ago and you brushed well, is that right",
+"why": "시제",
+"type": "문법",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "차례 18",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "hf9aa566365",
+"en": "★ How often do you see your dentist?",
+"ko": "치과는 얼마나 자주 가세요?",
+"star": true,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "Is there any reason you didn't visit there regularly",
+"why": "visit there · 빠진 질문(전문 세정)",
+"type": "판단·답하기",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "차례 13",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "hb1dfdcca76",
+"en": "When was your last dental visit?",
+"ko": "마지막 치과 방문이 언제였어요?",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "when does your last dental visit?",
+"why": "does → was",
+"type": "문법",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "차례 11",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "hb9a3ae0d5e",
+"en": "So it may be a blood thinner. I'll check with your GP.",
+"ko": "혈액 묽게 하는 약일 수 있어요. GP에게 확인할게요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "Okay, (혈액검사 듣고 넘어감)",
+"why": "단서 놓침",
+"type": "판단·답하기",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "차례 11",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "hc5c000affc",
+"en": "I can see you had a heart valve replaced. How is that going?",
+"ko": "심장 판막을 바꾸셨군요. 지금은 어떠세요?",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "do you have any medical condition?",
+"why": "화면 정보 다시 묻기(튜터)",
+"type": "판단·답하기",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "차례 8",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "hd0680435f7",
+"en": "What do you know about implants? Implants are screws in the bone.",
+"ko": "임플란트에 대해 아시는 게 있나요? 뼈에 심는 나사예요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "(없음 · implant 지식)",
+"why": "빠진 내용(튜터)",
+"type": "빠진 내용",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h071d694dd3",
+"en": "I can see you'd like to replace your back teeth. Please tell me more.",
+"ko": "어금니를 바꾸고 싶으시군요. 좀 더 말씀해 주세요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "Can I ask can you tell me more about your problem",
+"why": "어순 · 문제 없는 환자",
+"type": "문법",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "차례 1",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h133524530f",
+"en": "Did he use a baby bottle? Did he sleep with it at night?",
+"ko": "젖병을 썼나요? 밤에 물고 잤나요?",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "(없음 · 젖병)",
+"why": "빠진 내용(ECC 버전)",
+"type": "빠진 내용",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "he48bfe07dd",
+"en": "What toothpaste does he use? Please switch to adult toothpaste.",
+"ko": "어떤 치약을 쓰나요? 어른 치약으로 바꿔 주세요.",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "(없음 · 치약)",
+"why": "빠진 내용(튜터)",
+"type": "빠진 내용",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h0d0c3ab070",
+"en": "I'll paint fluoride varnish on his teeth.",
+"ko": "아이 이에 불소 바니시를 발라 줄게요.",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "And then I will paint him a high [fluoride] varnish",
+"why": "paint him",
+"type": "문법",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "차례 33",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h08d3904e91",
+"en": "★ Is cost a concern for you?",
+"ko": "비용이 걱정되세요?",
+"star": true,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "Maybe the cause to be the problem if you have a healthcare card",
+"why": "뜻 불분명",
+"type": "뜻·표현",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "차례 32",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h6cf6e84a88",
+"en": "Is this his first dental visit?",
+"ko": "치과는 이번이 처음인가요?",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "and when he [first] dental visit.",
+"why": "뜻 바뀜(when)",
+"type": "뜻·표현",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "차례 30",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h86b3597cab",
+"en": "He needs to brush twice a day.",
+"ko": "하루 두 번 양치해야 해요.",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "because he need and is twice day brushing himself and he need a supervision from adult",
+"why": "문법",
+"type": "문법",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "차례 30",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h6ea09c1202",
+"en": "★ Saliva puts those minerals back. It is a repair kit.",
+"ko": "침이 미네랄을 다시 넣어 줘요. 수리 키트예요.",
+"star": true,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "so it worked as a repair kit",
+"why": "시제",
+"type": "문법",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "차례 29",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h82b8561eb8",
+"en": "His hay fever syrup can make his mouth dry.",
+"ko": "꽃가루 알레르기 시럽이 입을 마르게 할 수 있어요.",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "he has high fever syrup so it can cause his mouth dry",
+"why": "cause … dry",
+"type": "문법",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "차례 29",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "hcb7e64e2ee",
+"en": "I'll take two small X-rays. They show how deep the decay is.",
+"ko": "작은 엑스레이 두 장을 찍어요. 충치 깊이를 보여 줘요.",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "I will take a bytewing X-ray on each side to check how they disease.",
+"why": "용어",
+"type": "뜻·표현",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "차례 25",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h0572510ba3",
+"en": "I'd like to paint fluoride on his teeth today. Is that okay?",
+"ko": "오늘 이에 불소를 바르고 싶은데 괜찮으세요?",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "I will paint fluoride varnish high fluoride varnish to protect is this?",
+"why": "동의 없음",
+"type": "빠진 내용",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "차례 24",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h555ebe11c8",
+"en": "These two acids take minerals out of his teeth.",
+"ko": "이 두 가지 산이 이에서 미네랄을 빼내요.",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "these two type of aces makes take the mineral out from our teeth",
+"why": "make take",
+"type": "문법",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "차례 22",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "hd4780fd609",
+"en": "Germs in his mouth eat sugar. Then they make acid.",
+"ko": "입안 세균이 당을 먹고 산을 만들어요.",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "the bacteria in our mouth it should eat food and make aces",
+"why": "주어 중복 · should",
+"type": "문법",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "차례 22",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h86c5a19503",
+"en": "Does that make sense so far?",
+"ko": "여기까지 이해되세요?",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "Is that makes and so far",
+"why": "문법",
+"type": "문법",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "차례 21",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h145ac08d51",
+"en": "He has decay in three or more teeth. So he is at high risk.",
+"ko": "충치가 세 개 이상이라 고위험이에요.",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "There is a decay on three or more tooth, so we call it he's in a high risk",
+"why": "문법",
+"type": "문법",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "차례 21",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h41e9ec870e",
+"en": "I can see his grandparents look after him.",
+"ko": "조부모님이 돌봐 주시는군요.",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "who usually cares the care him in a day",
+"why": "화면 정보 다시 묻기 · care him",
+"type": "판단·답하기",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "차례 20",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "hcf97f4b163",
+"en": "Does anyone else in the family have holes in their teeth?",
+"ko": "가족 중에 이에 구멍이 있는 분이 또 있나요?",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "then anyone in your family have similar problems like him.",
+"why": "의문문",
+"type": "문법",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "차례 19",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h49bd615f56",
+"en": "Is he playing and sleeping well?",
+"ko": "잘 놀고 잘 자나요?",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "the healthy bean playing and sleep well",
+"why": "의문문",
+"type": "문법",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "차례 6",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h395ea64740",
+"en": "Good question. I'll answer that in a minute.",
+"ko": "좋은 질문이에요. 잠시 뒤에 답해 드릴게요.",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "I will come back to that let me ask some question first",
+"why": "미루면 꼭 돌아와 답하기(이번에도 답 없음)",
+"type": "판단·답하기",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "차례 5",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h9b4f2332fb",
+"en": "What worries you about his teeth?",
+"ko": "아이 이에 대해 무엇이 걱정되세요?",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "then what worries about keeping them?",
+"why": "주어 빠짐",
+"type": "문법",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "차례 4",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h9362f9a58d",
+"en": "Mr Han, I can see you're worried about Mehmet's teeth. Please tell me more.",
+"ko": "한 씨, 메멧 이 때문에 걱정되시는군요. 좀 더 말씀해 주세요.",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "did you bring the mom map in today?",
+"why": "화면 요약으로 시작(튜터)",
+"type": "판단·답하기",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "차례 2",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
 "id": "hf6ab09ce78",
 "en": "That's okay. I'll show you how today.",
 "ko": "괜찮아요. 오늘 방법을 알려 드릴게요.",
@@ -209,6 +1155,15 @@
 ],
 "wrong": [
 {
+"said": "the maintenance is in my scope so I will review every three months",
+"why": "용어",
+"type": "뜻·표현",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "차례 27",
+"date": "2026-12-09"
+},
+{
 "said": "I recommend you uh, to visit here every three months.",
 "why": "recommend you to",
 "type": "문법(동사 패턴)",
@@ -340,6 +1295,15 @@
 "5-2 Heart valve"
 ],
 "wrong": [
+{
+"said": "specialists yeah, because your case is Your case may be complex",
+"why": "curveball 답",
+"type": "판단·답하기",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "차례 22",
+"date": "2026-12-09"
+},
 {
 "said": "actually, I recommend uh, your case is complex, so I recommend oral surgeon to place an implant.",
 "why": "★ 문장 · 반복",
@@ -583,6 +1547,15 @@
 ],
 "wrong": [
 {
+"said": "as you know I think you know that implant is expensive in it takes time and can I ask why do you want implant?",
+"why": "간접의문문 어순",
+"type": "문법",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "차례 3",
+"date": "2026-12-09"
+},
+{
 "said": "Why do you want implant?",
 "why": "★ 문장",
 "type": "판단·답하기",
@@ -649,6 +1622,15 @@
 ],
 "wrong": [
 {
+"said": "he needs three months checkup, regular checkup can you bring him in every three months?",
+"why": "정중한 부탁",
+"type": "판단·답하기",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "차례 31",
+"date": "2026-12-09"
+},
+{
 "said": "Then I will review him every three months.",
 "why": "★ 빠짐 · 아빠가 'time off work'를 두 번 말함",
 "type": "★ 문장",
@@ -659,7 +1641,7 @@
 }
 ],
 "added": "2026-12-08",
-"seen": "2026-12-08"
+"seen": "2026-12-09"
 },
 {
 "id": "h6a094c7a35",
@@ -1617,6 +2599,15 @@
 ],
 "wrong": [
 {
+"said": "then how about [Mehmet] to write himself?",
+"why": "how about + 사람 to (튜터: 조부모가 터키어로)",
+"type": "문법",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "차례 27",
+"date": "2026-12-09"
+},
+{
 "said": "Then how about, uh, Mohammad to write this? He's eight, so he can write it",
 "why": "How about + 사람 to ✕ (3회 연속) · 단정",
 "type": "문법",
@@ -1645,7 +2636,7 @@
 }
 ],
 "added": "2026-12-07",
-"seen": "2026-12-08"
+"seen": "2026-12-09"
 },
 {
 "id": "ha0198fb516",
@@ -1679,6 +2670,15 @@
 ],
 "wrong": [
 {
+"said": "I also give you a dire chart to check that it includes two week days and one weekend who can write the dire chart.",
+"why": "빠진 내용(식단표 4가지)",
+"type": "빠진 내용",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "차례 25",
+"date": "2026-12-09"
+},
+{
 "said": "We need a timeline to check, um, how, uh, which food he has, how frequent-frequently, and, uh, texture and time",
 "why": "★ 문장 그대로 (3회 연속)",
 "type": "★ 문장",
@@ -1707,7 +2707,7 @@
 }
 ],
 "added": "2026-12-07",
-"seen": "2026-12-08"
+"seen": "2026-12-09"
 },
 {
 "id": "hbc53bc5ac5",
@@ -1926,6 +2926,15 @@
 ],
 "wrong": [
 {
+"said": "you can see in this photo the [back] is [adult] tooth, [adult] tooth and has already tooth cavity",
+"why": "뜻 불분명",
+"type": "뜻·표현",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "차례 23",
+"date": "2026-12-09"
+},
+{
 "said": "as you can see in this photo, the back teeth is the other tooth",
 "why": "teeth is ✕ · adult 발음이 other로 받아써짐 → 'a-DULT' 또렷하게",
 "type": "★ 문장",
@@ -1945,7 +2954,7 @@
 }
 ],
 "added": "2026-12-07",
-"seen": "2026-12-07"
+"seen": "2026-12-09"
 },
 {
 "id": "h2a336df721",
@@ -2085,6 +3094,15 @@
 ],
 "wrong": [
 {
+"said": "does anyone in your family supervising when he brushes?",
+"why": "문법(does + -ing)",
+"type": "문법",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "차례 17",
+"date": "2026-12-09"
+},
+{
 "said": "Okay, so anybody cannot see how he brush, right?",
 "why": "anybody cannot ✕ → nobody · 유도 질문 (3회 연속)",
 "type": "단어",
@@ -2113,7 +3131,7 @@
 }
 ],
 "added": "2026-12-07",
-"seen": "2026-12-08"
+"seen": "2026-12-09"
 },
 {
 "id": "h1a94e6febd",
@@ -2209,6 +3227,15 @@
 ],
 "wrong": [
 {
+"said": "why didn't he have enough water",
+"why": "시제 · 어순",
+"type": "문법",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "차례 10",
+"date": "2026-12-09"
+},
+{
 "said": "And does he drink water?",
 "why": "예/아니오 질문 → 이유를 묻기 (2회 연속)",
 "type": "질문 방식",
@@ -2228,7 +3255,7 @@
 }
 ],
 "added": "2026-12-07",
-"seen": "2026-12-07"
+"seen": "2026-12-09"
 },
 {
 "id": "h4b7bdb6705",
@@ -2239,6 +3266,15 @@
 "7-1 Mehmet"
 ],
 "wrong": [
+{
+"said": "does he have favorite sugary food and drink",
+"why": "단 것 유도 닫힌 질문 ✕",
+"type": "판단·답하기",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "차례 7",
+"date": "2026-12-09"
+},
 {
 "said": "Does he drink or eat sugary food?",
 "why": "마시는 것은 따로 열린 질문 (3회 연속)",
@@ -2268,7 +3304,7 @@
 }
 ],
 "added": "2026-12-07",
-"seen": "2026-12-08"
+"seen": "2026-12-09"
 },
 {
 "id": "ha6db7a6f99",
@@ -6521,6 +7557,15 @@
 ],
 "wrong": [
 {
+"said": "let me check if Implant is fit for you",
+"why": "★ 문장",
+"type": "판단·답하기",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "차례 2",
+"date": "2026-12-09"
+},
+{
 "said": "check if you are right person to have an implant",
 "why": "환자를 심사하는 말 → never-say",
 "type": "판단·답하기",
@@ -6531,7 +7576,7 @@
 }
 ],
 "added": "2026-12-03",
-"seen": "2026-12-03"
+"seen": "2026-12-09"
 },
 {
 "id": "ha6c6064928",
@@ -6608,6 +7653,15 @@
 "5-2 Heart valve"
 ],
 "wrong": [
+{
+"said": "does your heart doctor mention it could affect the dental treatment?",
+"why": "시제",
+"type": "문법",
+"round": "영 5회 · 튜터",
+"case": "5-2 Heart valve",
+"time": "차례 10",
+"date": "2026-12-09"
+},
 {
 "said": "did your doctor or cardiologist told you uh, it may affect the dental treatment?",
 "why": "문법(did + told)",
