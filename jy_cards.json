@@ -2,6 +2,28 @@
 "updated": "2026-12-09",
 "cards": [
 {
+"id": "h71165d7505",
+"en": "Your parents can fill it in, in Turkish. That's fine.",
+"ko": "부모님이 터키어로 쓰셔도 괜찮아요.",
+"star": false,
+"cases": [
+"7-1 Mehmet"
+],
+"wrong": [
+{
+"said": "then how about [Mehmet] to write himself?",
+"why": "how about + 사람 to · 튜터: 조부모가 모국어로(조부모가 못 쓰는 버전만 ★ Do you think Mehmet could fill it in himself?)",
+"type": "판단·답하기",
+"round": "영 5회 · 튜터",
+"case": "7-1 Mehmet",
+"time": "차례 27",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
 "id": "h8778f5dfed",
 "en": "Implants need care, like your teeth. Please come for regular cleans.",
 "ko": "임플란트도 자연치처럼 관리가 필요해요. 정기 스케일링 오세요.",
@@ -122,8 +144,8 @@
 "wrong": [
 {
 "said": "you didn't have professional clean before regularly so I'm not sure yet",
-"why": "묻지 않은 정보 단정",
-"type": "뜻·표현",
+"why": "문법(didn't have … before regularly) · 근거(출혈 · 세정 없음)는 환자 단서를 잘 받음",
+"type": "문법",
 "round": "영 5회 · 튜터",
 "case": "5-2 Heart valve",
 "time": "차례 29",
@@ -2598,15 +2620,6 @@
 "7-1 Mehmet"
 ],
 "wrong": [
-{
-"said": "then how about [Mehmet] to write himself?",
-"why": "how about + 사람 to (튜터: 조부모가 터키어로)",
-"type": "문법",
-"round": "영 5회 · 튜터",
-"case": "7-1 Mehmet",
-"time": "차례 27",
-"date": "2026-12-09"
-},
 {
 "said": "Then how about, uh, Mohammad to write this? He's eight, so he can write it",
 "why": "How about + 사람 to ✕ (3회 연속) · 단정",
