@@ -430,15 +430,22 @@ function spdBarHTML(){
   const sel = k => '<select class="spdSel" data-k="'+k+'" style="width:auto;flex:none;margin:0;padding:6px 8px">' +
     SPD.OPTS.map(o => '<option value="'+o[0]+'"'+(String(SPD.get(k)) === o[0] ? " selected" : "")+'>'+o[1]+'</option>').join("") + '</select>';
   return '<div class="spdbar" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 12px;padding:8px 10px;border:1px solid var(--rule);border-radius:3px;background:var(--card)">' +
+    '<b style="font-size:13px;color:var(--teal,#0f766e);flex:0 0 100%">🔊 말하는 속도</b>' +
     '<span style="display:flex;align-items:center;gap:6px"><b style="font-size:13px">Dentist</b>' + sel("dr") + '</span>' +
     '<span style="display:flex;align-items:center;gap:6px"><b style="font-size:13px">환자</b>' + sel("pt") + '</span></div>';
 }
 function spdBind(){
   document.querySelectorAll(".spdSel").forEach(sel => sel.onchange = e => {
     const k = e.target.dataset.k; SPD.set(k, parseFloat(e.target.value)); wpmNoteDraw();
+    if(rpBusy()) return;                          // 롤플레이 도중: 저장만 하고 다음 대사부터 적용 (환자 목소리를 끊지 않는다)
     stopSpeak(); speak(k === "dr" ? SAMPLE_DR : SAMPLE_PT, k);
   });
   wpmNoteDraw();
+}
+/* 롤플레이가 시작돼 진행 중인가 (시작 전 설정 화면 · 끝난 뒤는 아님) */
+function rpBusy(){
+  const on = x => x && x.state && x.state !== "ready" && x.state !== "done" && x.state !== "grading" && x.state !== "quit";
+  return !!($("s-run") && $("s-run").classList.contains("on") && (on(R.W) || on(R.K)));
 }
 function showSpd(el){ const box = $(el || "runSpd"); if(!box) return; box.innerHTML = spdBarHTML(); spdBind(); }
 function wpmNoteDraw(){ document.querySelectorAll(".spdSel").forEach(sel => { sel.value = String(SPD.get(sel.dataset.k)); if(!sel.value) sel.value = "1"; }); }
@@ -3215,7 +3222,7 @@ function runKr(caseId, from){
   R.krFrom = from || "kr";
   LS.set("chk.case", c.id);
   const segs = krSegs(c), tgt = caseSec(c);
-  CUEC = c; openRun(cpre(c) + "한글 롤플레이", shortTitle(c));
+  CUEC = c; openRun(cpre(c) + "한글 롤플레이", shortTitle(c)); showSpd();
   const K = { state:"ready", i:0, t0:0, sec:0, timer:null, veil:true };
   R.K = K;
   readTimerStart();
@@ -3232,7 +3239,6 @@ function runKr(caseId, from){
       h = readTimerHTML() + '<div class="topic"><div class="cd">'+esc(cpre(c))+'10분 롤플레이 전체 · '+mmss(tgt)+'</div><div class="en">'+esc(shortTitle(c))+'</div>' +
         '</div>' +
         planPeek(n3OfCase(c)) +
-        '<label>환자 목소리 속도</label>' + spdBarHTML() +
         '<label>방식</label><div class="seg" id="kMode">' +
         '<button data-v="1" class="'+(KOPT.ai?"on":"")+'">AI 환자와 대화<br><small>음성 인식 · Claude 채점</small></button>' +
         '<button data-v="0" class="'+(!KOPT.ai?"on":"")+'">혼자 하기<br><small>모범 대사 보면서</small></button></div>';
@@ -3540,7 +3546,7 @@ function runKrAI(caseId){
   const tgt = caseSec(c), T = krTurns(c), checks = krChecks(c);
   const PT_N = T.filter(t => t.who === "pt").length;
   const NZ = n3OfCase(c);
-  CUEC = c; openRun(cpre(c) + "한글 롤플레이 (AI 환자)", shortTitle(c));
+  CUEC = c; openRun(cpre(c) + "한글 롤플레이 (AI 환자)", shortTitle(c)); showSpd();
   resetAttempt();
   const W = { state:"pt", acc:0, seg:0, sec:0, timer:null, log:[], tok:0, ending:false, userStop:false, note:"", thinkMsg:"", ptEnd:false,
               used:new Set(), free:KOPT.free };
@@ -3936,7 +3942,7 @@ function runFull(caseId, from){
   const T = krTurns(c), checks = fullChecks(c);
   const PT_N = T.filter(t => t.who === "pt").length;
   const NZ = n3OfCase(c);                           // 과목별 PDF 시간분배표 (단계 → 블록)
-  CUEC = c; openRun(cpre(c) + "전체 롤플레이", shortTitle(c));
+  CUEC = c; openRun(cpre(c) + "전체 롤플레이", shortTitle(c)); showSpd();
   resetAttempt();
   const W = { state:"ready", acc:0, seg:0, sec:0, timer:null, log:[], tok:0, ending:false, userStop:false, note:"", thinkMsg:"", ptEnd:false, warned:false, used:new Set(), free:FOPT.free };
   R.W = W;
@@ -3965,7 +3971,6 @@ function runFull(caseId, from){
     h += '<label>10분이 되면</label><div class="seg" id="fStop">' +
       '<button data-v="1" class="'+(FOPT.stop?"on":"")+'">자동으로 끝내기<br><small>실제 시험처럼</small></button>' +
       '<button data-v="0" class="'+(!FOPT.stop?"on":"")+'">계속하기<br><small>■ 끝내기를 누를 때까지</small></button></div>' +
-      '<label>환자 목소리 속도</label>' + spdBarHTML() +
       '<p class="note">' +
       '한 차례 영어로 말하고 <b>🎤 다 말했어요</b>를 누르면 환자가 대답합니다(대답을 만드는 동안 시계 멈춤). 9분에 알림이 뜹니다. 마무리 인사를 하면 저절로 끝나고, <b>■ 끝내기</b>로 언제든 끝낼 수 있습니다.</p>' +
       '<p class="note">앱 안 채점은 꺼 두었어요. 끝나면 <b>채점 요청 복사</b>로 대화를 복사해 채점하는 곳에 붙여넣으세요.</p>' +
