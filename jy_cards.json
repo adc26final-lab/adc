@@ -1,6 +1,644 @@
 {
-"updated": "2026-12-08",
+"updated": "2026-12-09",
 "cards": [
+{
+"id": "hf6ab09ce78",
+"en": "That's okay. I'll show you how today.",
+"ko": "괜찮아요. 오늘 방법을 알려 드릴게요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "Okay. (환자: I've never really cleaned in between)",
+"why": "판단 · 지원 없음",
+"type": "판단·답하기",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 75",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h49635b883d",
+"en": "Healthy gums matter even more now. Please brush twice a day. Please clean between your teeth too.",
+"ko": "이제 잇몸 건강이 더 중요해요. 하루 두 번 닦으시고 치아 사이도 청소해 주세요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "So then improving your gum health is more, also important. So please brush twice a day, including your between your teeth.",
+"why": "문법",
+"type": "문법",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 73",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h5849bdde58",
+"en": "You take antibiotics one hour before surgery.",
+"ko": "수술 한 시간 전에 항생제를 드세요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "Antibiotics cover before the surgery.",
+"why": "뜻 불분명",
+"type": "뜻·표현",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 71",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "he78f4af4e4",
+"en": "Some treatments need antibiotics before surgery. This protects your heart.",
+"ko": "어떤 치료는 수술 전에 항생제가 필요해요. 심장을 보호하려는 거예요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "some therapy like in some treatment like tooth removal or implant need a antibiotics, before the surgery.",
+"why": "문법 · 반복",
+"type": "문법",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 69",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h7600cb1222",
+"en": "★ The tests will help us confirm it. ★ But right now, I don't think you're 100 percent ready. ★ Your health is much more important than replacing your teeth.",
+"ko": "검사로 확인할 거예요. 하지만 지금은 100% 준비되신 건 아니에요. 치아를 바꾸는 것보다 건강이 훨씬 중요해요.",
+"star": true,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "I confirmed that after the investigation but I think you are not 100% ready …",
+"why": "시제 · ★ 문장",
+"type": "판단·답하기",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 67",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h6eb794a2f9",
+"en": "Gum disease can make your blood pressure worse. It works both ways.",
+"ko": "잇몸병은 혈압을 더 나쁘게 할 수 있어요. 반대도 마찬가지예요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "the inflammation uh, gum inflammation make blood pressure worse … They can work each other.",
+"why": "문법 · 뜻 불분명",
+"type": "뜻·표현",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 65",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h0e5bbcb37b",
+"en": "★ She needs to look after them too. ★ But for you, it's about keeping your heart safe. Germs from sore gums can reach your heart valve.",
+"ko": "친구분도 관리가 필요해요. 그런데 환자분은 심장을 지키는 게 중요해요. 잇몸 염증의 세균이 심장 판막까지 갈 수 있어요.",
+"star": true,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "She also needs regular checkup, and in your case … the bacteria can go to the heart and get make uh, infection there.",
+"why": "★ 문장 · 너무 긴 문장",
+"type": "뜻·표현",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 63",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h78d9a7bfb5",
+"en": "I know it's a lot. But it helps protect your heart.",
+"ko": "자주 오시는 게 부담되시죠. 그래도 심장을 지키는 데 도움이 돼요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "Yeah, very important.",
+"why": "공감 · 이유 없음",
+"type": "판단·답하기",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 61",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h630f77a2d9",
+"en": "Check-ups every three months keep your implants and gums healthy.",
+"ko": "3개월마다 검진하면 임플란트와 잇몸이 건강하게 유지돼요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "three months checkup will help you to maintain the implants and your gum good.",
+"why": "문법",
+"type": "문법",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 59",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h52b98c07c2",
+"en": "★ I will see you every three months. That is my job.",
+"ko": "3개월마다 뵐게요. 그게 제 역할이에요.",
+"star": true,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "I recommend you uh, to visit here every three months.",
+"why": "recommend you to",
+"type": "문법(동사 패턴)",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 57",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "haf1a6df33d",
+"en": "★ Implants are expensive. They are like an expensive car. A car needs a service every year.",
+"ko": "임플란트는 비싼 차 같아요. 차도 매년 정비가 필요하죠.",
+"star": true,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "Because it needs uh, maintenance like uh, luxury cars. The car needs maintenance regularly, if not, then the car cannot go well.",
+"why": "★ 문장 · 문법",
+"type": "뜻·표현",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 55",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h250214e031",
+"en": "★ How many you need depends on the type of teeth we put on them.",
+"ko": "몇 개가 필요한지는 위에 올릴 치아 종류에 따라 달라요.",
+"star": true,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "It depends on the type of the teeth we put on, so the specialist can decide it.",
+"why": "★ 문장",
+"type": "판단·답하기",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 53",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h09a2916d59",
+"en": "A nerve runs inside your lower jawbone.",
+"ko": "아래턱뼈 안으로 신경이 지나가요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "in the lower jaw, there is a nerve, underneath the jawbone.",
+"why": "사실(신경은 뼈 안을 지남)",
+"type": "뜻·표현",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 51",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "hafcdfede82",
+"en": "There is an air space above your upper jaw. We call it the sinus.",
+"ko": "위턱 위에 빈 공간이 있어요. 상악동이라고 해요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "there is a sinus, which is a air space, above the jawbone.",
+"why": "관계절 · 용어 먼저",
+"type": "용어",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 51",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h882e684e9a",
+"en": "You lost these teeth long ago. So the bone has shrunk.",
+"ko": "이를 오래전에 잃으셔서 뼈가 줄어들었어요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "Because you have lost the teeth a long time ago, so there is not enough bone.",
+"why": "because … so",
+"type": "문법",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 51",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h9642bcbe3a",
+"en": "★ Our dentist here does implants too. ★ But your case is a little more complex.",
+"ko": "저희 치과에서도 임플란트를 해요. 그런데 환자분 경우는 조금 더 복잡해요.",
+"star": true,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "actually, I recommend uh, your case is complex, so I recommend oral surgeon to place an implant.",
+"why": "★ 문장 · 반복",
+"type": "판단·답하기",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 49",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h358fea273f",
+"en": "First, I'll check your jaw joints and muscles. Then I'll measure your gums. I'll also take a big X-ray. We call it an OPG.",
+"ko": "먼저 턱관절과 근육을 볼게요. 그다음 잇몸을 재 볼게요. 큰 엑스레이도 찍을게요. OPG라고 해요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "I will first I will check outside of mouth jaw joint and muscle and height of your face and inside I will check your gums with a gum measurement and I will take an x-ray of OPG.",
+"why": "너무 긴 한 문장",
+"type": "뜻·표현",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 47",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h07107dfbef",
+"en": "I'll tell you after today's checks.",
+"ko": "오늘 검사가 끝나면 말씀드릴게요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "Let me tell you after finish the investigation today.",
+"why": "문법",
+"type": "문법",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 45",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h721dfd174f",
+"en": "Because of your heart, I need to check a few things first.",
+"ko": "심장 때문에 먼저 몇 가지를 확인해야 해요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "Because of your heart and the medication you have, we need to check before the dental treatment.",
+"why": "뜻 불분명(무엇을)",
+"type": "뜻·표현",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 43",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h4c391e728c",
+"en": "Your blood takes longer to stop bleeding.",
+"ko": "피가 멈추는 데 시간이 더 걸려요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "The blood cannot get into each other.",
+"why": "뜻 불분명",
+"type": "뜻·표현",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 35",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "hddf51bd72a",
+"en": "It stops your blood from clotting too fast.",
+"ko": "피가 너무 빨리 굳지 않게 해 줘요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "It makes blood more thin. That means not coagulate.",
+"why": "용어(coagulate)",
+"type": "용어",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 33",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h468e6ded6d",
+"en": "Those pills may be a blood thinner. I'll check with your GP.",
+"ko": "그 약이 피를 묽게 하는 약일 수 있어요. 주치의께 확인해 볼게요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "Okay, it must be the pills must be the blood thinner.",
+"why": "약 추측 단정(never-say)",
+"type": "판단·답하기",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 31",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h5460388a0e",
+"en": "★ Do you have sore muscles here, or headaches in the morning?",
+"ko": "여기 근육이 아프거나 아침에 두통이 있으세요?",
+"star": true,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "do you have a sore muscle and headache in the morning?",
+"why": "★ 문장",
+"type": "문법",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 17",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "hbdd45780a6",
+"en": "I understand. Can I ask a few more questions?",
+"ko": "그러실 수 있어요. 몇 가지 더 여쭤봐도 될까요?",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "Yeah, but can I ask a, a few questions more?",
+"why": "어순 · 공감 없이 but",
+"type": "문법",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 11",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h0c4c446ca0",
+"en": "I'm sorry to disappoint you. Implants still need regular check-ups.",
+"ko": "실망시켜 드려 죄송해요. 임플란트도 정기 검진이 필요해요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "I don't want to make you disappointed, but implant need a regular checkup.",
+"why": "문법(make you disappointed)",
+"type": "문법",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 9",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h64165f99b8",
+"en": "★ That makes sense. Is there anything else?",
+"ko": "이해돼요. 다른 이유도 있으세요?",
+"star": true,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "That would be great plan.",
+"why": "관사 · ★ 문장",
+"type": "문법",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 5",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h4127b077f1",
+"en": "★ Implants can be quite expensive. Why do you want them exactly?",
+"ko": "임플란트는 꽤 비싸요. 정확히 왜 원하세요?",
+"star": true,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "Why do you want implant?",
+"why": "★ 문장",
+"type": "판단·답하기",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 3",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "hab997a432a",
+"en": "Would it be okay if I ask you a few questions?",
+"ko": "몇 가지 여쭤봐도 될까요?",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "Can I ask us some, a few questions?",
+"why": "문법(us → you)",
+"type": "문법",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 1",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
+{
+"id": "h4eca052a82",
+"en": "I'm glad your friend is happy with his implants.",
+"ko": "친구분이 임플란트에 만족하신다니 다행이에요.",
+"star": false,
+"cases": [
+"5-2 Heart valve"
+],
+"wrong": [
+{
+"said": "I'm happy to hear that your friend is happy.",
+"why": "뜻 불분명",
+"type": "뜻·표현",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 1",
+"date": "2026-12-09"
+}
+],
+"added": "2026-12-09",
+"seen": "2026-12-09"
+},
 {
 "id": "hed4a44d09a",
 "en": "★ Would you be able to come that often?",
@@ -5243,9 +5881,19 @@
 "ko": "이는 어떻게 잃으셨어요?",
 "star": false,
 "cases": [
+"5-2 Heart valve",
 "5-5 Cavalli"
 ],
 "wrong": [
+{
+"said": "Uh, why do you lose your teeth?",
+"why": "시제",
+"type": "문법",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 13",
+"date": "2026-12-09"
+},
 {
 "said": "why you lose your tooth-- teeth?",
 "why": "시제",
@@ -5257,7 +5905,7 @@
 }
 ],
 "added": "2026-12-03",
-"seen": "2026-12-03"
+"seen": "2026-12-09"
 },
 {
 "id": "he1b91ad24b",
@@ -5955,11 +6603,20 @@
 "id": "h6741ca8a53",
 "en": "Did your doctor mention any precautions for dental treatment?",
 "ko": "의사 선생님이 치과 치료 때 주의할 점을 말씀하셨나요?",
-"star": false,
+"star": true,
 "cases": [
 "5-2 Heart valve"
 ],
 "wrong": [
+{
+"said": "did your doctor or cardiologist told you uh, it may affect the dental treatment?",
+"why": "문법(did + told)",
+"type": "문법",
+"round": "영 4회",
+"case": "5-2 Heart valve",
+"time": "줄 29",
+"date": "2026-12-09"
+},
 {
 "said": "does your doctor told you that the risk of dental treatment?",
 "why": "★ 문장 · 시제",
@@ -5971,7 +6628,7 @@
 }
 ],
 "added": "2026-12-03",
-"seen": "2026-12-03"
+"seen": "2026-12-09"
 },
 {
 "id": "hb264f629c0",
