@@ -256,6 +256,7 @@
   <div id="haveData" class="hide">
     <div class="entry">
       <button class="ent wide" id="goCase"><div class="t">케이스 선택</div><div class="d">케이스를 먼저 고르고 → 블록 연습 · 한글 롤플레이 · 3분 노트 · 영어 롤플레이 · 스크립트 듣기</div></button>
+      <button class="ent n3 wide" id="goTT"><div class="t">시간분배표 암기</div><div class="d">블록 이름 · 남은 시간을 보고 키워드 타이핑 → 자동 채점 · Cluster별 · 케이스 빈칸 회상 · 틀 외우기 · 1·3·7일 복습 (12/12판 57케이스)</div></button>
       <button class="ent rx wide" id="goLapse"><div class="t">놓친 문장 복습 (Anki)</div><div class="d" id="lapseD">블록 '한 문장씩 말하기'에서 놓침을 누른 문장만 모아 반복</div></button>
       <button class="ent wide" id="goClu"><div class="t">클러스터별 케이스</div><div class="d">클러스터 1 · 2 · 3으로 나눠서 케이스 고르기 (Nazia 시간분배표 기준)</div></button>
       <button class="ent wide" id="goRpLog"><div class="t">이전 롤플레이</div><div class="d" id="rpLogD">끝낸 롤플레이 대화를 날짜 · 케이스 · 한국어/영어별로 보고 복사</div></button>
@@ -1557,6 +1558,7 @@ $("goRand").onclick = drawRand;
 $("goReact").onclick = () => drawReact();
 $("goKr").onclick = drawKr;
 $("goN3").onclick = drawN3;
+$("goTT").onclick = drawTT;
 $("goAll").onclick = drawAll;
 $("goFull").onclick = drawFull;
 $("goLast").onclick = () => { const l = byCode(LS.get("blk.last", "")); if(l){ SELCASE = l.caseId; PICKSRC = "case"; FROM = "case"; openSec(l.code); } };
@@ -4693,6 +4695,285 @@ function runN3(code, from, blind){
     };
     render();
     if(G.busy) await runAI();
+  };
+  draw();
+}
+
+/* ── 시간분배표 암기 ──
+   데이터: timetable_1212.json (과목별 시간분배표_MustSay_1212.pdf 9개에서 뽑음 · 57케이스)
+     케이스마다 cluster · blocks[{no, stage, name, star, start, end, sec, todo, kw[], mk[](Must-say 키워드), key}] · musts[{b, tag, en, ko}] · never[]
+   모드: ① 블록 카드 — 블록 이름 · 남은 시간을 보고 키워드 타이핑 → 3분 노트와 같은 약어 · 동의어 채점
+         ② 케이스 빈칸 회상 — 단계 틀 · 시간만 보고 블록마다 키워드를 한꺼번에
+         ③ 틀 외우기 — Cluster 단계 순서 맞히기
+         ④ 오늘 복습 — 틀린 블록을 1 · 3 · 7 · 14 · 30일 간격으로
+   기록: ST.tt = { b: {"코드#블록": {box, due, n, ok, last, p}}, kw: {"코드#블록#키워드": 놓친 횟수}, fr: {Cluster: [맞힌 날]} } */
+let TT = null, TT_ERR = "";
+const TT_GAP = [1, 3, 7, 14, 30];                 // 상자별 다음 복습까지 날 수
+const ttDay = 86400000;
+async function ttLoad(){
+  if(TT) return TT;
+  try{
+    const r = await fetch("timetable_1212.json", { cache:"no-cache" });
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    TT = await r.json(); TT_ERR = "";
+  }catch(e){ TT_ERR = e.message || String(e); TT = null; }
+  return TT;
+}
+const ttST = () => { ST.tt = ST.tt || {}; ST.tt.b = ST.tt.b || {}; ST.tt.kw = ST.tt.kw || {}; ST.tt.fr = ST.tt.fr || {}; return ST.tt; };
+const ttKey = (c, b) => c.code + "#" + b.no;
+const ttCase = code => (TT && TT.cases || []).find(c => c.code === code);
+const ttCl = c => String(c.cluster || "").replace("Cluster ", "C");
+function ttDue(){
+  const S = ttST(), now = Date.now(), out = [];
+  (TT.cases || []).forEach(c => c.blocks.forEach(b => { const r = S.b[ttKey(c, b)]; if(r && r.due <= now) out.push({ c, b }); }));
+  return out;
+}
+function ttRecord(c, b, hit){                      // hit = [true/false …] (키워드 순서)
+  const S = ttST(), k = ttKey(c, b), r = S.b[k] || { box:0, n:0, ok:0 };
+  const all = hit.length && hit.every(Boolean), now = Date.now();
+  r.n++; r.last = now; r.p = hit.length ? Math.round(hit.filter(Boolean).length / hit.length * 100) : 0;
+  if(all){ r.ok++; r.box = Math.min(TT_GAP.length - 1, (r.box || 0) + 1); r.due = now + TT_GAP[r.box] * ttDay; }
+  else { r.box = 0; r.due = now + TT_GAP[0] * ttDay; }
+  S.b[k] = r;
+  b.kw.forEach((kw, j) => { const kk = k + "#" + kw; if(!hit[j]) S.kw[kk] = (S.kw[kk] || 0) + 1; });
+  saveST();
+}
+function ttFix(c, b, oldHit, newHit){             // 칩을 눌러 고친 것: 놓친 횟수 · 상자를 다시 맞춘다
+  const S = ttST(), k = ttKey(c, b);
+  b.kw.forEach((kw, j) => { const kk = k + "#" + kw;
+    if(oldHit[j] && !newHit[j]) S.kw[kk] = (S.kw[kk] || 0) + 1;
+    if(!oldHit[j] && newHit[j]){ S.kw[kk] = Math.max(0, (S.kw[kk] || 0) - 1); if(!S.kw[kk]) delete S.kw[kk]; } });
+  const r = S.b[k]; if(r){
+    const was = oldHit.every(Boolean), now = newHit.every(Boolean);
+    r.p = Math.round(newHit.filter(Boolean).length / newHit.length * 100);
+    if(was !== now){
+      if(now){ r.ok++; r.box = Math.min(TT_GAP.length - 1, 1); r.due = Date.now() + TT_GAP[r.box] * ttDay; }
+      else { r.ok = Math.max(0, r.ok - 1); r.box = 0; r.due = Date.now() + TT_GAP[0] * ttDay; }
+    }
+  }
+  saveST();
+}
+function ttGrade(b, text){ const P = n3Prep(text || ""); return b.kw.map(k => !!String(text || "").trim() && n3KwLevel(k, P) > 0); }
+function ttCaseStat(c){
+  const S = ttST(); let seen = 0, good = 0, due = 0; const now = Date.now();
+  c.blocks.forEach(b => { const r = S.b[ttKey(c, b)]; if(r){ seen++; if(r.p === 100) good++; if(r.due <= now) due++; } });
+  if(!seen) return '<span>아직 안 함</span>';
+  return '<span class="ok">'+good+' / '+c.blocks.length+' 블록 다 맞음</span>' + (seen < c.blocks.length ? ' · 안 해 본 블록 '+(c.blocks.length - seen) : "") + (due ? ' · 오늘 복습 '+due : "");
+}
+function ttTopMiss(n){
+  const S = ttST();
+  return Object.entries(S.kw).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, n).map(([k, v]) => {
+    const [code, no, ...kw] = k.split("#"); const c = ttCase(code), b = c && c.blocks.find(x => String(x.no) === no);
+    return b ? { c, b, kw: kw.join("#"), v } : null; }).filter(Boolean);
+}
+const ttTime = b => mmss(b.start) + ' → ' + mmss(b.end) + ' (' + mmss(b.sec) + ')';
+function ttKwChips(b, hit, idp){
+  return '<div class="chips">' + b.kw.map((k, j) => { const on = !!hit[j], m = b.mk.includes(k);
+    return '<button class="chip ttk" data-p="'+(idp || "")+'" data-j="'+j+'" style="'+(on ? "background:var(--teal-pale);color:var(--teal);border-color:var(--teal)" : "background:#F6E4E2;color:var(--red);border-color:#E3B7B2")+(m ? ";font-weight:700;box-shadow:inset 0 -2px 0 #0b57d0" : "")+'">'+(on ? "✓ " : "✕ ")+esc(k)+'</button>'; }).join("") + '</div>';
+}
+function ttAnswerHTML(c, b){
+  const ms = (c.musts || []).filter(m => m.b === b.no);
+  return '<div style="font-size:13px;color:var(--ink-soft);margin:6px 0">할 일: '+esc(b.todo)+'</div>' +
+    (b.key ? '<div style="font-size:13.5px;font-style:italic;color:#1a3d7a;margin:4px 0">“'+esc(b.key)+'”</div>' : "") +
+    (ms.length ? '<details style="margin-top:6px"><summary class="linkbtn">Must-say '+ms.length+'개 보기</summary>' + ms.map(m =>
+      '<div style="margin:6px 0;font-size:13.5px"><b style="color:#0b57d0">'+esc(m.tag)+'</b> <i style="color:#1a3d7a">“'+esc(m.en)+'”</i><br><span style="color:var(--ink-soft);font-size:12.5px">'+esc(m.ko)+'</span></div>').join("") + '</details>' : "");
+}
+
+async function drawTT(){
+  FROM = "tt";
+  show("s-pick");
+  $("pickTitle").textContent = "시간분배표 암기";
+  $("pickLede").textContent = "12/12판 시간분배표(57케이스)를 외웁니다. 블록 이름 · 남은 시간을 보고 키워드를 적으면 자동으로 채점해요. 파란 밑줄 칩 = Must-say 키워드.";
+  $("parts").innerHTML = '<p class="note">시간분배표 불러오는 중…</p>';
+  await ttLoad();
+  if(!TT){ $("parts").innerHTML = '<p class="note" style="color:var(--red)">timetable_1212.json을 못 불러왔어요 ('+esc(TT_ERR)+'). 인터넷 연결을 확인하고 다시 눌러 주세요.</p>'; return; }
+  const S = ttST(), due = ttDue(), O = LS.get("blk.ttopt", { sc:"all", ord:"seq", hint:false });
+  const scopes = [["all", "전체 57케이스"], ["C1", "Cluster 1"], ["C2", "Cluster 2"], ["C3", "Cluster 3"]]
+    .concat(SUBJECTS.map((s, i) => ["s" + (i + 1), (i + 1) + ". " + s]))
+    .concat(TT.cases.map(c => ["c" + c.code, c.code + " · " + c.title]));
+  let h = '<div class="entry">' +
+    '<button class="ent n3 wide" id="ttDue"'+(due.length ? "" : " disabled style=\"opacity:.55\"")+'><div class="t">오늘 복습 — '+due.length+'블록</div><div class="d">틀린 블록을 1일 · 3일 · 7일 · 14일 · 30일 간격으로 다시 냅니다'+(due.length ? "" : " (지금은 없음)")+'</div></button>' +
+    '</div>' +
+    '<h2>① 블록 카드</h2><p class="note">케이스 · 단계 · 블록 이름 · 남은 시간이 나오면 그 블록의 키워드를 적으세요. 영어 · 한국어 · 약어 다 됩니다.</p>' +
+    '<label for="ttSc">범위</label><select id="ttSc">' + scopes.map(([v, t]) => '<option value="'+esc(v)+'"'+(O.sc === v ? " selected" : "")+'>'+esc(t)+'</option>').join("") + '</select>' +
+    '<label for="ttOrd">순서</label><select id="ttOrd"><option value="seq"'+(O.ord === "seq" ? " selected" : "")+'>케이스 순서대로 (블록 흐름 익히기)</option><option value="mix"'+(O.ord === "mix" ? " selected" : "")+'>섞기</option><option value="weak"'+(O.ord === "weak" ? " selected" : "")+'>약한 것 먼저 (안 해 본 것 · 틀린 것)</option></select>' +
+    '<label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="ttHint"'+(O.hint ? " checked" : "")+' style="width:auto"> 할 일(한국어)을 힌트로 보이기</label>' +
+    '<button class="btn" id="ttGo">블록 카드 시작</button>' +
+    '<h2>② 케이스 빈칸 회상</h2><p class="note">단계 틀과 블록별 시간만 보고 블록마다 키워드를 한꺼번에 적은 뒤 채점합니다.</p>';
+  ["Cluster 1", "Cluster 2", "Cluster 3"].forEach(cl => {
+    const L = TT.cases.filter(c => c.cluster === cl);
+    h += '<details class="part"><summary class="subj" style="cursor:pointer">'+esc(cl)+' · '+L.length+'케이스 <span style="font-weight:400;color:var(--ink-soft);font-size:12px">'+esc(TT.scheme[cl].join(" → "))+'</span></summary>' +
+      L.map(c => '<button class="row ttrow" data-c="'+esc(c.code)+'"><span class="cd" style="color:#2E6DA4">'+esc(c.code)+'</span><span class="tt">'+esc(c.title) +
+        '<div class="st">'+c.blocks.length+'블록 · '+ttCaseStat(c)+'</div></span></button>').join("") + '</details>';
+  });
+  h += '<h2>③ 틀 외우기</h2><p class="note">Cluster마다 단계 틀이 하나입니다. 단계를 순서대로 눌러 보세요.</p><div class="entry">' +
+    ["Cluster 1", "Cluster 2", "Cluster 3"].map(cl => { const f = S.fr[cl] || [];
+      return '<button class="ent ttfr" data-cl="'+esc(cl)+'"><div class="t">'+esc(cl)+' · '+TT.scheme[cl].length+'단계</div><div class="d">'+(f.length ? '맞힘 '+f.length+'회 · '+fmtDate(f[f.length-1]) : "아직 안 함")+'</div></button>'; }).join("") + '</div>';
+  const top = ttTopMiss(40);
+  h += '<h2>④ 자주 빠뜨린 키워드</h2>' + (top.length ?
+    '<p class="note">많이 빠뜨린 순서예요. 줄을 누르면 그 블록만 카드로 다시 합니다.</p>' + top.map((x, i) =>
+      '<button class="row ttmiss" data-i="'+i+'"><span class="cd" style="color:var(--red)">'+x.v+'회</span><span class="tt">'+esc(x.kw)+'<div class="st">'+esc(x.c.code)+' · '+esc(x.b.stage)+' · '+esc(x.b.name)+'</div></span></button>').join("") +
+    (top.length > 1 ? '<button class="btn ghost" id="ttMissAll">이 블록들 전부 카드로 ('+new Set(top.map(x => ttKey(x.c, x.b))).size+'블록)</button>' : "")
+    : '<p class="note">아직 없어요. 블록 카드를 하면 빠뜨린 키워드가 여기에 쌓입니다.</p>');
+  h += '<p class="note" style="margin-top:18px">출처: '+esc(TT.src || "")+' · 57케이스 · 블록 '+TT.cases.reduce((a, c) => a + c.blocks.length, 0)+'개</p>';
+  $("parts").innerHTML = h;
+  const saveO = () => LS.set("blk.ttopt", { sc:$("ttSc").value, ord:$("ttOrd").value, hint:$("ttHint").checked });
+  ["ttSc", "ttOrd", "ttHint"].forEach(id => $(id).onchange = saveO);
+  $("ttGo").onclick = () => {
+    saveO();
+    const sc = $("ttSc").value, ord = $("ttOrd").value;
+    let L = TT.cases.filter(c => sc === "all" ? true : sc[0] === "C" ? ttCl(c) === sc : sc[0] === "s" ? String(c.subj) === sc.slice(1) : c.code === sc.slice(1));
+    let list = []; L.forEach(c => c.blocks.forEach(b => list.push({ c, b })));
+    if(ord === "mix") list = shuffle(list);
+    if(ord === "weak"){ const w = x => { const r = S.b[ttKey(x.c, x.b)]; return !r ? 0 : r.p === 100 ? 2 + r.box : r.p / 100; };
+      list = shuffle(list).sort((a, b) => w(a) - w(b)); }
+    runTTDeck(list, { hint:$("ttHint").checked, title:(scopes.find(s => s[0] === sc) || [, ""])[1] });
+  };
+  $("ttDue").onclick = () => { const d = ttDue(); if(d.length) runTTDeck(d, { hint:LS.get("blk.ttopt", {}).hint, title:"오늘 복습" }); };
+  document.querySelectorAll("#parts .ttrow").forEach(b => b.onclick = () => runTTCase(b.dataset.c));
+  document.querySelectorAll("#parts .ttfr").forEach(b => b.onclick = () => runTTFrame(b.dataset.cl));
+  document.querySelectorAll("#parts .ttmiss").forEach(b => b.onclick = () => { const x = top[+b.dataset.i]; runTTDeck([{ c:x.c, b:x.b }], { hint:false, title:"빠뜨린 키워드" }); });
+  const ma = $("ttMissAll"); if(ma) ma.onclick = () => { const seen = new Set(), L = [];
+    top.forEach(x => { const k = ttKey(x.c, x.b); if(!seen.has(k)){ seen.add(k); L.push({ c:x.c, b:x.b }); } }); runTTDeck(L, { hint:false, title:"빠뜨린 키워드" }); };
+}
+
+/* ① 블록 카드 */
+function runTTDeck(list, o){
+  o = o || {};
+  if(!list.length) return;
+  const D = { i:0, res:[], hint:!!o.hint, text:"", graded:null };
+  R.T = D;
+  CUEC = null;
+  const back = () => drawTT();
+  const draw = () => {
+    if(R.T !== D) return;
+    const { c, b } = list[D.i];
+    openRun("시간분배표 암기 · " + (D.i + 1) + " / " + list.length, o.title || "");
+    bar(D.i / list.length);
+    const prev = c.blocks.filter(x => x.no < b.no).slice(-1)[0];
+    let h = '<div class="topic"><div class="cd">'+esc(c.code)+' · '+esc(c.cluster)+'</div><div style="font-weight:700;font-size:16px;margin-top:2px">'+esc(c.title)+'</div></div>' +
+      '<div class="n3stage"><b>'+esc(b.stage)+'</b><span>블록 '+b.no+' / '+c.blocks.length+'</span></div>' +
+      '<div class="clockbox"><div class="row1"><div style="font-size:20px;font-weight:700">'+(b.star ? '<span style="color:var(--amber)">★</span> ' : "")+esc(b.name)+'</div>' +
+      '<div class="tgt" style="font-variant-numeric:tabular-nums">남은 시간<br><b>'+ttTime(b)+'</b></div></div></div>' +
+      (prev ? '<p class="note" style="margin:4px 0">앞 블록: '+esc(prev.name)+'</p>' : '<p class="note" style="margin:4px 0">첫 블록 (10:00 시작)</p>');
+    if(!D.graded){
+      h += (D.hint ? '<div class="heard"><div class="lb">힌트 · 할 일</div><div class="fb">'+esc(b.todo)+'</div></div>' : '<button class="linkbtn" id="ttHintBtn">▸ 힌트: 할 일 보기</button>') +
+        '<label for="ttIn">이 블록의 키워드 ('+b.kw.length+'개)</label><textarea id="ttIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="min-height:120px;font-size:15px;line-height:1.5" placeholder="예: Pain now? · Sw 위치 · fever">'+esc(D.text)+'</textarea>';
+      $("runBody").innerHTML = h;
+      const ta = $("ttIn"); ta.oninput = () => { D.text = ta.value; };
+      setTimeout(() => { try{ ta.focus(); }catch(e){} }, 50);
+      const hb = $("ttHintBtn"); if(hb) hb.onclick = () => { D.hint = true; draw(); };
+      dock([{ label:"그만", cls:"sec", go:finish }, { label:"모르겠어요", cls:"sec", go:() => grade("") }, { label:"채점", go:() => grade(D.text) }]);
+      return;
+    }
+    const G = D.graded, got = G.hit.filter(Boolean).length;
+    h += '<div class="heard"><div class="lb">키워드 <b>'+got+' / '+b.kw.length+'</b>'+(got === b.kw.length ? ' · 다 맞음 ✓' : '')+' · 칩을 눌러 고칠 수 있어요</div>' +
+      ttKwChips(b, G.hit, "d") + '</div>' +
+      (G.text.trim() ? '<div class="heard" style="white-space:pre-wrap;font-size:14px"><div class="lb">내가 쓴 것</div>'+esc(G.text)+'</div>' : "") +
+      ttAnswerHTML(c, b);
+    $("runBody").innerHTML = h;
+    document.querySelectorAll("#runBody .ttk").forEach(e => e.onclick = () => {
+      const j = +e.dataset.j, old = G.hit.slice(); G.hit[j] = !G.hit[j]; ttFix(c, b, old, G.hit); D.res[D.res.length - 1].hit = G.hit.slice(); draw(); });
+    dock([{ label:"그만", cls:"sec", go:finish }, { label:D.i + 1 < list.length ? "다음 ›" : "결과 보기", go:next }]);
+  };
+  const grade = text => {
+    const { c, b } = list[D.i];
+    const hit = ttGrade(b, text);
+    D.graded = { text, hit };
+    D.res.push({ c, b, hit:hit.slice() });
+    ttRecord(c, b, hit);
+    draw();
+  };
+  const next = () => { D.i++; D.text = ""; D.graded = null; D.hint = !!o.hint; if(D.i >= list.length) finish(); else draw(); };
+  const finish = () => {
+    if(R.T !== D) return;
+    if(!D.res.length){ back(); return; }
+    openRun("시간분배표 암기 · 결과", o.title || "");
+    bar(1);
+    const kg = D.res.reduce((a, r) => a + r.hit.filter(Boolean).length, 0), kt = D.res.reduce((a, r) => a + r.hit.length, 0);
+    const full = D.res.filter(r => r.hit.every(Boolean)).length, wrong = D.res.filter(r => !r.hit.every(Boolean));
+    let h = '<div class="clockbox"><div class="row1"><div class="big'+(kg / kt >= .7 ? "" : kg / kt >= .5 ? " warn" : " over")+'">'+Math.round(kg / kt * 100)+'<span style="font-size:22px">%</span></div>' +
+      '<div class="tgt">키워드 <b>'+kg+' / '+kt+'</b><br>다 맞은 블록 <b>'+full+' / '+D.res.length+'</b></div></div></div>';
+    h += D.res.map(r => '<div class="chk" style="display:block;cursor:default'+(r.hit.every(Boolean) ? "" : ';border-left:4px solid var(--red)')+'">' +
+      '<div style="font-weight:700;font-size:14px">'+esc(r.c.code)+' · '+(r.b.star ? '★ ' : "")+esc(r.b.name)+' <span style="font-weight:400;color:var(--ink-soft);font-size:12px">'+esc(r.b.stage)+' · '+ttTime(r.b)+'</span></div>' +
+      '<div class="chips" style="margin-top:4px">'+r.b.kw.map((k, j) => '<span class="chip" style="'+(r.hit[j] ? "background:var(--teal-pale);color:var(--teal);border-color:var(--teal)" : "background:#F6E4E2;color:var(--red);border-color:#E3B7B2")+'">'+(r.hit[j] ? "✓ " : "✕ ")+esc(k)+'</span>').join("")+'</div></div>').join("");
+    $("runBody").innerHTML = h;
+    const btns = [{ label:"목록으로", cls:"sec", go:back }];
+    if(wrong.length) btns.push({ label:"틀린 것만 다시 ("+wrong.length+")", go:() => runTTDeck(wrong.map(r => ({ c:r.c, b:r.b })), Object.assign({}, o, { title:"틀린 것 다시" })) });
+    dock(btns);
+    R.T = null;
+  };
+  draw();
+}
+
+/* ② 케이스 빈칸 회상 */
+function runTTCase(code){
+  const c = ttCase(code); if(!c) return;
+  const E = { text:{}, graded:null, hideName: !!LS.get("blk.tthide", false) };
+  R.T = E; CUEC = null;
+  const sch = TT.scheme[c.cluster] || [];
+  const back = () => drawTT();
+  const draw = () => {
+    if(R.T !== E) return;
+    openRun(c.code + " · 빈칸 회상", c.title);
+    let h = '<p class="note"><b>'+esc(c.cluster)+'</b> 틀: '+esc(sch.join(" → "))+(c.empty && c.empty.length ? '<br>이 케이스에서 블록이 없는 단계: '+esc(c.empty.join(" · ")) : "")+'</p>';
+    if(!E.graded) h += '<label style="display:flex;gap:8px;align-items:center;margin:6px 0 4px"><input type="checkbox" id="ttHide"'+(E.hideName ? " checked" : "")+' style="width:auto"> 어렵게 — 블록 이름도 가리기 (시간만 보기)</label>';
+    let stg = null, kg = 0, kt = 0;
+    c.blocks.forEach(b => {
+      if(b.stage !== stg){ stg = b.stage; h += '<div class="n3stage"><b>'+esc(b.stage)+'</b></div>'; }
+      const k = "b" + b.no;
+      h += '<div class="chk" style="display:block;cursor:default"><div style="display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:14px;margin-bottom:4px"><span>'+
+        (E.graded || !E.hideName ? (b.star ? '<span style="color:var(--amber)">★</span> ' : "")+esc(b.name) : '블록 '+b.no+(b.star ? ' <span style="color:var(--amber)">★</span>' : "")) +
+        '</span><span style="font-weight:400;color:var(--ink-soft);font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums">'+ttTime(b)+'</span></div>';
+      if(!E.graded) h += '<textarea class="ttin" data-k="'+k+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="min-height:58px;font-size:14.5px" placeholder="키워드 '+b.kw.length+'개">'+esc(E.text[k] || "")+'</textarea>';
+      else { const hit = E.graded[k]; kg += hit.filter(Boolean).length; kt += hit.length;
+        h += (E.text[k] ? '<div style="font-size:13px;white-space:pre-wrap;margin-bottom:4px">'+esc(E.text[k])+'</div>' : "") + ttKwChips(b, hit, k) + ttAnswerHTML(c, b); }
+      h += '</div>';
+    });
+    if(E.graded) h = '<div class="clockbox"><div class="row1"><div class="big'+(kg / kt >= .7 ? "" : kg / kt >= .5 ? " warn" : " over")+'">'+Math.round(kg / kt * 100)+'<span style="font-size:22px">%</span></div>' +
+      '<div class="tgt">키워드 <b>'+kg+' / '+kt+'</b><br>다 맞은 블록 <b>'+c.blocks.filter(b => E.graded["b" + b.no].every(Boolean)).length+' / '+c.blocks.length+'</b></div></div></div>' + h;
+    $("runBody").innerHTML = h;
+    document.querySelectorAll("#runBody .ttin").forEach(t => t.oninput = () => { E.text[t.dataset.k] = t.value; });
+    const hd = $("ttHide"); if(hd) hd.onchange = () => { E.hideName = hd.checked; LS.set("blk.tthide", E.hideName); draw(); };
+    document.querySelectorAll("#runBody .ttk").forEach(e => e.onclick = () => {
+      const k = e.dataset.p, j = +e.dataset.j, b = c.blocks.find(x => "b" + x.no === k), old = E.graded[k].slice();
+      E.graded[k][j] = !E.graded[k][j]; ttFix(c, b, old, E.graded[k]); draw(); });
+    if(!E.graded) dock([{ label:"목록으로", cls:"sec", go:back }, { label:"채점", go:grade }]);
+    else dock([{ label:"목록으로", cls:"sec", go:back }, { label:"다시", cls:"sec", go:() => runTTCase(code) }, { label:"블록 카드로 ›", go:() => runTTDeck(c.blocks.map(b => ({ c, b })), { title:c.code + " 블록 카드" }) }]);
+  };
+  const grade = () => {
+    E.graded = {};
+    c.blocks.forEach(b => { const k = "b" + b.no, hit = ttGrade(b, E.text[k] || ""); E.graded[k] = hit; ttRecord(c, b, hit); });
+    draw(); window.scrollTo(0, 0);
+  };
+  draw();
+}
+
+/* ③ 틀 외우기 — 단계를 순서대로 누르기 */
+function runTTFrame(cl){
+  const sch = TT.scheme[cl] || [];
+  const plain = s => s.replace(/^[①-⑳]\s*/, "");
+  const F = { pick:[], wrong:0, opts: shuffle(sch.slice()) };
+  R.T = F; CUEC = null;
+  const L = TT.cases.filter(c => c.cluster === cl);
+  const draw = () => {
+    if(R.T !== F) return;
+    openRun(cl + " · 틀 외우기", "단계를 순서대로 누르세요. 번호는 가렸어요.");
+    const done = F.pick.length === sch.length;
+    let h = '<div class="clockbox"><div class="row1"><div style="font-size:18px;font-weight:700">'+F.pick.length+' / '+sch.length+' 단계</div><div class="tgt">틀린 선택 <b>'+F.wrong+'</b></div></div></div>' +
+      '<div style="margin:10px 0">' + F.pick.map(s => '<div class="n3stage" style="margin:6px 0"><b>'+esc(s)+'</b></div>').join("") + '</div>';
+    if(!done) h += '<div class="chips">' + F.opts.filter(s => !F.pick.includes(s)).map(s => '<button class="chip ttfo" data-s="'+esc(s)+'" style="font-size:15px;padding:10px 14px">'+esc(plain(s))+'</button>').join("") + '</div><p class="note" id="ttFrMsg"></p>';
+    else h += '<div class="heard"><div class="lb">'+(F.wrong ? '틀린 선택 '+F.wrong+'번 — 한 번 더 해 보세요' : '한 번에 다 맞았어요 ✓')+'</div></div>' +
+      '<p class="note">이 틀을 쓰는 케이스 '+L.length+'개: '+L.map(c => esc(c.code)).join(" · ")+'</p>';
+    $("runBody").innerHTML = h;
+    document.querySelectorAll("#runBody .ttfo").forEach(e => e.onclick = () => {
+      const s = e.dataset.s;
+      if(s === sch[F.pick.length]){ F.pick.push(s);
+        if(F.pick.length === sch.length && !F.wrong){ const S = ttST(); S.fr[cl] = (S.fr[cl] || []).concat(Date.now()).slice(-20); saveST(); }
+        draw(); }
+      else { F.wrong++; e.style.background = "#F6E4E2"; e.style.color = "var(--red)"; const m = $("ttFrMsg"); if(m) m.textContent = "아니에요 — " + (F.pick.length + 1) + "번째 단계가 아닙니다."; }
+    });
+    dock(done ? [{ label:"목록으로", cls:"sec", go:drawTT }, { label:"다시", go:() => runTTFrame(cl) }] : [{ label:"목록으로", cls:"sec", go:drawTT }]);
   };
   draw();
 }
