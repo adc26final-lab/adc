@@ -256,7 +256,7 @@
   <div id="haveData" class="hide">
     <div class="entry">
       <button class="ent wide" id="goCase"><div class="t">케이스 선택</div><div class="d">케이스를 먼저 고르고 → 블록 연습 · 한글 롤플레이 · 3분 노트 · 영어 롤플레이 · 스크립트 듣기</div></button>
-      <button class="ent n3 wide" id="goTT"><div class="t">시간분배표 암기</div><div class="d">블록 이름 · 남은 시간을 보고 키워드 타이핑 → 자동 채점 · Cluster별 · 케이스 빈칸 회상 · 틀 외우기 · 1·3·7일 복습 (12/12판 57케이스)</div></button>
+      <button class="ent n3 wide" id="goTT"><div class="t">시간분배표 암기</div><div class="d">블록 이름 · 남은 시간을 보고 키워드 타이핑 → 자동 채점 · Cluster별 · 케이스 빈칸 회상 · 틀 외우기 · 1·3·7일 복습 (12/16판 58케이스)</div></button>
       <button class="ent rx wide" id="goLapse"><div class="t">놓친 문장 복습 (Anki)</div><div class="d" id="lapseD">블록 '한 문장씩 말하기'에서 놓침을 누른 문장만 모아 반복</div></button>
       <button class="ent wide" id="goClu"><div class="t">클러스터별 케이스</div><div class="d">클러스터 1 · 2 · 3으로 나눠서 케이스 고르기 (Nazia 시간분배표 기준)</div></button>
       <button class="ent wide" id="goRpLog"><div class="t">이전 롤플레이</div><div class="d" id="rpLogD">끝낸 롤플레이 대화를 날짜 · 케이스 · 한국어/영어별로 보고 복사</div></button>
@@ -4725,7 +4725,7 @@ function runN3(code, from, blind){
 }
 
 /* ── 시간분배표 암기 ──
-   데이터: timetable_1212.json (과목별 시간분배표_MustSay_1212.pdf 9개에서 뽑음 · 57케이스)
+   데이터: timetable_1216.json (과목별 시간분배표_MustSay_1216.pdf 9개에서 뽑음 · 58케이스)
      케이스마다 cluster · blocks[{no, stage, name, star, start, end, sec, todo, kw[], mk[](Must-say 키워드), key}] · musts[{b, tag, en, ko}] · never[]
    모드: ① 블록 카드 — 블록 이름 · 남은 시간을 보고 키워드 타이핑 → 3분 노트와 같은 약어 · 동의어 채점
          ② 케이스 빈칸 회상 — 단계 틀 · 시간만 보고 블록마다 키워드를 한꺼번에
@@ -4738,7 +4738,7 @@ const ttDay = 86400000;
 async function ttLoad(){
   if(TT) return TT;
   try{
-    const r = await fetch("timetable_1212.json", { cache:"no-cache" });
+    const r = await fetch("timetable_1216.json", { cache:"no-cache" });
     if(!r.ok) throw new Error("HTTP " + r.status);
     TT = await r.json(); TT_ERR = "";
   }catch(e){ TT_ERR = e.message || String(e); TT = null; }
@@ -4808,12 +4808,12 @@ async function drawTT(){
   FROM = "tt";
   show("s-pick");
   $("pickTitle").textContent = "시간분배표 암기";
-  $("pickLede").textContent = "12/12판 시간분배표(57케이스)를 외웁니다. 블록 이름 · 남은 시간을 보고 키워드를 적으면 자동으로 채점해요. 파란 밑줄 칩 = Must-say 키워드.";
+  $("pickLede").textContent = "12/16판 시간분배표(58케이스)를 외웁니다. 블록 이름 · 남은 시간을 보고 키워드를 적으면 자동으로 채점해요. 파란 밑줄 칩 = Must-say 키워드.";
   $("parts").innerHTML = '<p class="note">시간분배표 불러오는 중…</p>';
   await ttLoad();
-  if(!TT){ $("parts").innerHTML = '<p class="note" style="color:var(--red)">timetable_1212.json을 못 불러왔어요 ('+esc(TT_ERR)+'). 인터넷 연결을 확인하고 다시 눌러 주세요.</p>'; return; }
+  if(!TT){ $("parts").innerHTML = '<p class="note" style="color:var(--red)">timetable_1216.json을 못 불러왔어요 ('+esc(TT_ERR)+'). 인터넷 연결을 확인하고 다시 눌러 주세요.</p>'; return; }
   const S = ttST(), due = ttDue(), O = LS.get("blk.ttopt", { sc:"all", ord:"seq", hint:false });
-  const scopes = [["all", "전체 57케이스"], ["C1", "Cluster 1"], ["C2", "Cluster 2"], ["C3", "Cluster 3"]]
+  const scopes = [["all", "전체 58케이스"], ["C1", "Cluster 1"], ["C2", "Cluster 2"], ["C3", "Cluster 3"]]
     .concat(SUBJECTS.map((s, i) => ["s" + (i + 1), (i + 1) + ". " + s]))
     .concat(TT.cases.map(c => ["c" + c.code, c.code + " · " + c.title]));
   let h = '<div class="entry">' +
@@ -4840,7 +4840,7 @@ async function drawTT(){
       '<button class="row ttmiss" data-i="'+i+'"><span class="cd" style="color:var(--red)">'+x.v+'회</span><span class="tt">'+esc(x.kw)+'<div class="st">'+esc(x.c.code)+' · '+esc(x.b.stage)+' · '+esc(x.b.name)+'</div></span></button>').join("") +
     (top.length > 1 ? '<button class="btn ghost" id="ttMissAll">이 블록들 전부 카드로 ('+new Set(top.map(x => ttKey(x.c, x.b))).size+'블록)</button>' : "")
     : '<p class="note">아직 없어요. 블록 카드를 하면 빠뜨린 키워드가 여기에 쌓입니다.</p>');
-  h += '<p class="note" style="margin-top:18px">출처: '+esc(TT.src || "")+' · 57케이스 · 블록 '+TT.cases.reduce((a, c) => a + c.blocks.length, 0)+'개</p>';
+  h += '<p class="note" style="margin-top:18px">출처: '+esc(TT.src || "")+' · 58케이스 · 블록 '+TT.cases.reduce((a, c) => a + c.blocks.length, 0)+'개</p>';
   $("parts").innerHTML = h;
   const saveO = () => LS.set("blk.ttopt", { sc:$("ttSc").value, ord:$("ttOrd").value, hint:$("ttHint").checked });
   ["ttSc", "ttOrd", "ttHint"].forEach(id => $(id).onchange = saveO);
