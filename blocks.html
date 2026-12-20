@@ -4725,7 +4725,7 @@ function runN3(code, from, blind){
 }
 
 /* ── 시간분배표 암기 ──
-   데이터: timetable_1216.json (과목별 시간분배표_MustSay_1216.pdf 9개에서 뽑음 · 58케이스)
+   데이터: timetable_1220.json (1216판 + 12/17 평가 권장안 반영 · 원본 1·2·3 12/20 기준 · 58케이스)
      케이스마다 cluster · blocks[{no, stage, name, star, start, end, sec, todo, kw[], mk[](Must-say 키워드), key}] · musts[{b, tag, en, ko}] · never[]
    모드: ① 블록 카드 — 블록 이름 · 남은 시간을 보고 키워드 타이핑 → 3분 노트와 같은 약어 · 동의어 채점
          ② 케이스 빈칸 회상 — 단계 틀 · 시간만 보고 블록마다 키워드를 한꺼번에
@@ -4738,7 +4738,7 @@ const ttDay = 86400000;
 async function ttLoad(){
   if(TT) return TT;
   try{
-    const r = await fetch("timetable_1216.json", { cache:"no-cache" });
+    const r = await fetch("timetable_1220.json", { cache:"no-cache" });
     if(!r.ok) throw new Error("HTTP " + r.status);
     TT = await r.json(); TT_ERR = "";
   }catch(e){ TT_ERR = e.message || String(e); TT = null; }
@@ -4811,7 +4811,7 @@ async function drawTT(){
   $("pickLede").textContent = "12/16판 시간분배표(58케이스)를 외웁니다. 블록 이름 · 남은 시간을 보고 키워드를 적으면 자동으로 채점해요. 파란 밑줄 칩 = Must-say 키워드.";
   $("parts").innerHTML = '<p class="note">시간분배표 불러오는 중…</p>';
   await ttLoad();
-  if(!TT){ $("parts").innerHTML = '<p class="note" style="color:var(--red)">timetable_1216.json을 못 불러왔어요 ('+esc(TT_ERR)+'). 인터넷 연결을 확인하고 다시 눌러 주세요.</p>'; return; }
+  if(!TT){ $("parts").innerHTML = '<p class="note" style="color:var(--red)">timetable_1220.json을 못 불러왔어요 ('+esc(TT_ERR)+'). 인터넷 연결을 확인하고 다시 눌러 주세요.</p>'; return; }
   const S = ttST(), due = ttDue(), O = LS.get("blk.ttopt", { sc:"all", ord:"seq", hint:false });
   const scopes = [["all", "전체 58케이스"], ["C1", "Cluster 1"], ["C2", "Cluster 2"], ["C3", "Cluster 3"]]
     .concat(SUBJECTS.map((s, i) => ["s" + (i + 1), (i + 1) + ". " + s]))
