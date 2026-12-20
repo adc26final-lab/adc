@@ -123,6 +123,14 @@
   .part.open .arrow{transform:rotate(90deg)}
   .part .list{display:none;border-top:1px solid var(--rule)}
   .part.open .list{display:block}
+  /* 케이스 고르는 목록은 휴대폰에서 스크롤이 덜 되게 3열 */
+  .part.open .list.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .list.cgrid .caserow{flex-direction:column;gap:2px;padding:9px 8px;border-right:1px solid #EEF1F1;min-width:0}
+  .list.cgrid .caserow:nth-child(3n){border-right:none}
+  .list.cgrid .caserow:last-child{border-bottom:1px solid #EEF1F1}
+  .list.cgrid .caserow .cd{width:auto;padding-top:0}
+  .list.cgrid .caserow .tt{width:100%;font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+  .list.cgrid .caserow .st{font-size:11px}
   .row{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border-bottom:1px solid #EEF1F1;width:100%;text-align:left}
   .row:last-child{border-bottom:none}
   .row .cd{font-weight:700;font-size:13.5px;color:var(--teal);width:42px;flex:none;padding-top:1px}
@@ -1647,16 +1655,16 @@ function drawPick(mode){
     $("pickLede").textContent = "케이스를 고르면 블록 연습 · 한글 롤플레이 · 3분 노트 · 영어 롤플레이 · 스크립트 듣기를 고를 수 있어요. 숫자는 해 본 블록 / 전체 블록입니다.";
     const lastCase = LS.raw("chk.case") || "";
     let grp = null;
-    h += '<div class="part open"><div class="list" style="border-top:0">';
+    h += '<div class="part open"><div class="list cgrid" style="border-top:0">';
     CASES.forEach(c => {
-      if(c._subj !== grp){ grp = c._subj; h += '</div></div><div class="subj">'+esc(subjName(grp))+'</div><div class="part open"><div class="list" style="border-top:0">'; }
+      if(c._subj !== grp){ grp = c._subj; h += '</div></div><div class="subj">'+esc(subjName(grp))+'</div><div class="part open"><div class="list cgrid" style="border-top:0">'; }
       const rows = SECS.filter(x => x.caseId === c.id), done = rows.filter(x => isDone(x.code)).length;
       h += '<button class="row caserow" data-k="'+esc(c.id)+'"'+(c.id === lastCase ? ' style="background:var(--teal-soft, #E6F2F1)"' : "")+'>' +
         '<span class="cd">'+esc(ctag(c))+'</span><span class="tt">'+esc(shortTitle(c)) +
         '<div class="st">블록 '+done+' / '+rows.length+(c.id === lastCase ? ' · 최근에 한 케이스' : "")+'</div></span></button>';
     });
     h += '</div></div>';
-    $("parts").innerHTML = h.replace('<div class="part open"><div class="list" style="border-top:0"></div></div>', "");
+    $("parts").innerHTML = h.replace('<div class="part open"><div class="list cgrid" style="border-top:0"></div></div>', "");
     document.querySelectorAll("#parts .caserow").forEach(b => b.onclick = () => { SELCASE = b.dataset.k; LS.set("chk.case", SELCASE); drawCaseMenu(CASES.find(c => c.id === SELCASE)); window.scrollTo(0, 0); });
     const cur = document.querySelector('#parts .caserow[data-k="'+(window.CSS && CSS.escape ? CSS.escape(lastCase) : lastCase)+'"]');
     if(cur) setTimeout(() => cur.scrollIntoView({ block:"center" }), 0);
@@ -1703,7 +1711,7 @@ function drawCluster(){
   groups.forEach(([k, name]) => {
     const list = CASES.filter(c => clusterOf(c) === k);
     if(!list.length) return;
-    h += '<div class="part'+(openPart.cluster === k ? " open" : "")+'" data-p="'+k+'"><button class="ph"><span class="pt"><b>'+esc(name)+'</b></span><span class="pc">'+list.length+'케이스</span><span class="arrow">›</span></button><div class="list">';
+    h += '<div class="part'+(openPart.cluster === k ? " open" : "")+'" data-p="'+k+'"><button class="ph"><span class="pt"><b>'+esc(name)+'</b></span><span class="pc">'+list.length+'케이스</span><span class="arrow">›</span></button><div class="list cgrid">';
     list.forEach(c => {
       const rows = SECS.filter(x => x.caseId === c.id), done = rows.filter(x => isDone(x.code)).length;
       const n = n3OfCase(c), split = n && (n.memo || []).some(m => /갈림|Divya는/.test(m));
