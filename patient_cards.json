@@ -2969,7 +2969,7 @@
     ]
   },
   "D12-1": {
-    "title": "1-6 Mrs Lewis (55) — mobile upper front tooth · generalised periodontitis · suspected osteoporosis (coeliac)",
+    "title": "1-6 Mrs Lewis (55) — mobile upper front tooth · generalised periodontitis · suspected osteoporosis (asthma)",
     "persona": "55-year-old teacher. Her front tooth has been getting looser for months. Scared it will fall out in class. Wants it out today with something temporary. Too busy to see a dentist for four years.",
     "opening": "It's been getting worse for months. I'd like it out today, with something temporary.",
     "facts": [
@@ -3007,11 +3007,19 @@
       ],
       [
         "Medical history",
-        "I have coeliac disease. I'm gluten-free now. (Depends on the version.)"
+        "I have asthma and an underactive thyroid."
+      ],
+      [
+        "Inhaler",
+        "Salbutamol, the blue one. Only when dust sets it off."
+      ],
+      [
+        "Vitamin D and calcium",
+        "My neighbour suggested them."
       ],
       [
         "Bone scan or follow-up",
-        "Not since I was diagnosed."
+        "No, I've never had one."
       ],
       [
         "Thyroid",
@@ -3029,11 +3037,7 @@
     "variants": [
       {
         "id": "A",
-        "facts": "Has coeliac disease, now gluten-free. Takes vitamin D and calcium."
-      },
-      {
-        "id": "B",
-        "facts": "Has asthma instead of coeliac disease. Uses a steroid inhaler every day for years."
+        "facts": "Has asthma. Uses a salbutamol inhaler only when needed, never a steroid inhaler. Takes thyroxine, vitamin D and calcium."
       }
     ],
     "curveballs": [
