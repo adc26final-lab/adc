@@ -1,6 +1,908 @@
 {
-"updated": "2026-12-09",
+"updated": "2026-12-26",
 "cards": [
+{
+"id": "h922bf54aff",
+"en": "I want to see him every three months.",
+"ko": "3개월마다 Sean을 보고 싶어요.",
+"star": false,
+"cases": [
+"7-3 Sean"
+],
+"wrong": [
+{
+"said": "I recommend you visit here more regularly. Three months checkup",
+"why": "문법",
+"type": "문법",
+"round": "영 4회 · 튜터",
+"case": "7-3 Sean",
+"time": "9:53",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "h26044874c7",
+"en": "For the pain, he can have children's paracetamol.",
+"ko": "통증에는 어린이용 파라세타몰을 먹이시면 돼요.",
+"star": false,
+"cases": [
+"7-3 Sean"
+],
+"wrong": [
+{
+"said": "I also give you a painkiller today",
+"why": "약을 주는 사람이 아니라 아이 기준으로",
+"type": "표현",
+"round": "영 4회 · 튜터",
+"case": "7-3 Sean",
+"time": "9:25",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "he63ab5aeef",
+"en": "GA is our last option.",
+"ko": "전신마취는 마지막 선택지예요.",
+"star": false,
+"cases": [
+"7-3 Sean"
+],
+"wrong": [
+{
+"said": "it is the our last option",
+"why": "관사 겹침",
+"type": "문법",
+"round": "영 4회 · 튜터",
+"case": "7-3 Sean",
+"time": "8:43",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "ha58255b9ee",
+"en": "A kids specialist can do it all at once, while he's asleep.",
+"ko": "소아 전문의는 아이가 자는 동안 한 번에 다 할 수 있어요.",
+"star": false,
+"cases": [
+"7-3 Sean"
+],
+"wrong": [
+{
+"said": "if you want to all in one go, I can refer you to a kids specialist",
+"why": "문법",
+"type": "문법",
+"round": "영 4회 · 튜터",
+"case": "7-3 Sean",
+"time": "8:43",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "h620d606094",
+"en": "I'll show him my instruments first, in a fun way.",
+"ko": "먼저 기구를 재미있게 보여 줄게요.",
+"star": false,
+"cases": [
+"7-3 Sean"
+],
+"wrong": [
+{
+"said": "I will tell him the process and show him the instrument and do the treatment",
+"why": "짧게",
+"type": "표현",
+"round": "영 4회 · 튜터",
+"case": "7-3 Sean",
+"time": "8:06",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "h24123110c8",
+"en": "★ What do you think would help him?",
+"ko": "뭐가 아이에게 도움이 될 것 같으세요?",
+"star": true,
+"cases": [
+"7-3 Sean"
+],
+"wrong": [
+{
+"said": "what do you think what could help him to cooperate",
+"why": "what 두 번 (영 3에 이어 다시)",
+"type": "문법",
+"round": "영 4회 · 튜터",
+"case": "7-3 Sean",
+"time": "7:42",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "h0114a0bd2f",
+"en": "I glue a metal cap on the tooth. It looks silver, but it's stronger.",
+"ko": "치아에 금속 크라운을 붙여요. 은색이지만 더 튼튼해요.",
+"star": false,
+"cases": [
+"7-3 Sean"
+],
+"wrong": [
+{
+"said": "I put glue a cap on it… it's color is silver but it's more strong",
+"why": "문법",
+"type": "문법",
+"round": "영 4회 · 튜터",
+"case": "7-3 Sean",
+"time": "6:57",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "h391cdcf467",
+"en": "If we leave it, the pain will get worse.",
+"ko": "그대로 두면 통증이 더 심해져요.",
+"star": false,
+"cases": [
+"7-3 Sean"
+],
+"wrong": [
+{
+"said": "Leaving as it is is not the option because the pain or infection could worse",
+"why": "결과를 먼저 (반복)",
+"type": "표현",
+"round": "영 4회 · 튜터",
+"case": "7-3 Sean",
+"time": "6:57",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "h64f653c0b8",
+"en": "We don't need to remove it. We can save it.",
+"ko": "뽑을 필요 없어요. 살릴 수 있어요.",
+"star": false,
+"cases": [
+"7-3 Sean"
+],
+"wrong": [
+{
+"said": "rather than throw out, we can save this tooth",
+"why": "throw out은 버린다는 뜻",
+"type": "표현",
+"round": "영 4회 · 튜터",
+"case": "7-3 Sean",
+"time": "6:34",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "h60ebd10435",
+"en": "He needs this tooth for five or six more years.",
+"ko": "이 치아는 앞으로 5~6년 더 필요해요.",
+"star": false,
+"cases": [
+"7-3 Sean"
+],
+"wrong": [
+{
+"said": "it needs five to six years more to use it",
+"why": "주어",
+"type": "문법",
+"round": "영 4회 · 튜터",
+"case": "7-3 Sean",
+"time": "6:34",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "h11d783154f",
+"en": "The amount is very small, so it is safe.",
+"ko": "양이 아주 적어서 안전해요.",
+"star": false,
+"cases": [
+"7-3 Sean"
+],
+"wrong": [
+{
+"said": "it is very small dose in the toothpaste",
+"why": "짧게",
+"type": "표현",
+"round": "영 4회 · 튜터",
+"case": "7-3 Sean",
+"time": "6:17",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "h6d9616b6f0",
+"en": "★ Are you aware fluoride is a natural mineral? It makes teeth strong.",
+"ko": "불소가 천연 미네랄이라는 거 아세요? 치아를 튼튼하게 해요.",
+"star": true,
+"cases": [
+"7-3 Sean"
+],
+"wrong": [
+{
+"said": "fluoride is a natural mineral that helps our… protect the tooth",
+"why": "끊긴 말",
+"type": "표현",
+"round": "영 4회 · 튜터",
+"case": "7-3 Sean",
+"time": "5:53",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "h7caef83b6c",
+"en": "Let's keep sugar to meal times.",
+"ko": "단 것은 식사 때만 먹게 해요.",
+"star": false,
+"cases": [
+"7-3 Sean"
+],
+"wrong": [
+{
+"said": "please restrict the sweet things in the meal time only",
+"why": "영 3에 이어 다시",
+"type": "표현",
+"round": "영 4회 · 튜터",
+"case": "7-3 Sean",
+"time": "5:03",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "h07470d3848",
+"en": "Juice has a lot of sugar and acid.",
+"ko": "주스에는 당과 산이 많아요.",
+"star": false,
+"cases": [
+"7-3 Sean"
+],
+"wrong": [
+{
+"said": "juices are acidic, so they can feed the bacteria",
+"why": "원인이 맞지 않음(세균은 당을 먹음)",
+"type": "표현",
+"round": "영 4회 · 튜터",
+"case": "7-3 Sean",
+"time": "4:32",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "hae7a643e5f",
+"en": "He has sweet things many times a day.",
+"ko": "하루에 단 것을 여러 번 먹네요.",
+"star": false,
+"cases": [
+"7-3 Sean"
+],
+"wrong": [
+{
+"said": "he has some sweet things in a day very frequently",
+"why": "어순",
+"type": "문법",
+"round": "영 4회 · 튜터",
+"case": "7-3 Sean",
+"time": "4:10",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "h9cddfc5593",
+"en": "★ I want to know why this happened at the age of four.",
+"ko": "왜 네 살에 이렇게 됐는지 알고 싶어요.",
+"star": true,
+"cases": [
+"7-3 Sean"
+],
+"wrong": [
+{
+"said": "I want to tell you about the reason for why he has so many tooth cavity",
+"why": "길고 어색함",
+"type": "표현",
+"round": "영 4회 · 튜터",
+"case": "7-3 Sean",
+"time": "3:56",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "h0e385bfd4f",
+"en": "He has several holes. So he is at high risk.",
+"ko": "구멍이 여러 개 있어요. 그래서 충치 위험이 높아요.",
+"star": false,
+"cases": [
+"7-3 Sean"
+],
+"wrong": [
+{
+"said": "he has a multiple tooth cavity and he is in a high risk",
+"why": "문법",
+"type": "문법",
+"round": "영 4회 · 튜터",
+"case": "7-3 Sean",
+"time": "3:29",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "hbe14e2ab69",
+"en": "The nerve is irritated, but it can recover.",
+"ko": "신경이 자극을 받았지만 회복될 수 있어요.",
+"star": false,
+"cases": [
+"7-3 Sean"
+],
+"wrong": [
+{
+"said": "The nerve looks not dead",
+"why": "뜻 불분명 (영 3에 이어 다시)",
+"type": "표현",
+"round": "영 4회 · 튜터",
+"case": "7-3 Sean",
+"time": "2:44",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "h1f8399c365",
+"en": "It hurts when he eats. Brushing helps. Is that right?",
+"ko": "먹을 때 아프고, 양치하면 나아지는군요. 맞나요?",
+"star": false,
+"cases": [
+"7-3 Sean"
+],
+"wrong": [
+{
+"said": "he doesn't have some serious problem on his tooth",
+"why": "심각하지 않다고 들림",
+"type": "표현",
+"round": "영 4회 · 튜터",
+"case": "7-3 Sean",
+"time": "2:25",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "hede024a268",
+"en": "★ Has the pain ever affected his sleep, or stopped him from playing?",
+"ko": "통증 때문에 잠을 못 자거나 노는 걸 멈춘 적이 있나요?",
+"star": true,
+"cases": [
+"7-3 Sean"
+],
+"wrong": [
+{
+"said": "Is the pain stopping playing or sleeping?",
+"why": "문법",
+"type": "문법",
+"round": "영 4회 · 튜터",
+"case": "7-3 Sean",
+"time": "1:34",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "h62eb2823d5",
+"en": "What makes his pain better or worse?",
+"ko": "무엇이 통증을 낫게 하거나 심하게 하나요?",
+"star": false,
+"cases": [
+"7-3 Sean"
+],
+"wrong": [
+{
+"said": "is there anything that makes better or worse, his pain?",
+"why": "어순",
+"type": "문법",
+"round": "영 4회 · 튜터",
+"case": "7-3 Sean",
+"time": "1:06",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "h401f973249",
+"en": "Thank you for being patient while I examined him.",
+"ko": "제가 Sean을 보는 동안 기다려 주셔서 감사해요.",
+"star": false,
+"cases": [
+"7-3 Sean"
+],
+"wrong": [
+{
+"said": "thank you for being patient when I examined him",
+"why": "when (영 3에 이어 다시)",
+"type": "문법",
+"round": "영 4회 · 튜터",
+"case": "7-3 Sean",
+"time": "0:00",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "hb5ccf876fc",
+"en": "Many people get ulcers. But most heal in two weeks.",
+"ko": "궤양은 많은 분들이 생겨요. 하지만 대부분 2주 안에 나아요.",
+"star": false,
+"cases": [
+"9-2 Cooper"
+],
+"wrong": [
+{
+"said": "It depends on the causes, but some people have… something serious",
+"why": "끊긴 말 · 겁을 줌",
+"type": "표현",
+"round": "영 3회 · 튜터",
+"case": "9-2 Cooper",
+"time": "8:51",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "h199b6626ef",
+"en": "Smoking slows healing.",
+"ko": "담배는 상처를 늦게 낫게 해요.",
+"star": false,
+"cases": [
+"9-2 Cooper"
+],
+"wrong": [
+{
+"said": "Smoking can lower your immune response, and then… it can lower your body defense",
+"why": "짧게",
+"type": "표현",
+"round": "영 3회 · 튜터",
+"case": "9-2 Cooper",
+"time": "8:14",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "h1db2e7f96a",
+"en": "Quitting smoking will help the most.",
+"ko": "담배를 끊는 게 가장 도움이 돼요.",
+"star": false,
+"cases": [
+"9-2 Cooper"
+],
+"wrong": [
+{
+"said": "Smoking cessation would be high… help is…",
+"why": "용어 · 끊긴 말",
+"type": "용어",
+"round": "영 3회 · 튜터",
+"case": "9-2 Cooper",
+"time": "8:04",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "hf4f902f51f",
+"en": "Not smoking, good food and check-ups will help.",
+"ko": "금연, 좋은 식사, 정기 검진이 도움이 돼요.",
+"star": false,
+"cases": [
+"9-2 Cooper"
+],
+"wrong": [
+{
+"said": "it could be infection, or the nutritional factor, and anything other serious",
+"why": "예방을 물었는데 원인을 말함",
+"type": "표현",
+"round": "영 3회 · 튜터",
+"case": "9-2 Cooper",
+"time": "7:45",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "h025c6dc603",
+"en": "I can fix the tooth today and refer you today.",
+"ko": "오늘 치아를 고치고, 오늘 의뢰도 해 드릴 수 있어요.",
+"star": false,
+"cases": [
+"9-2 Cooper"
+],
+"wrong": [
+{
+"said": "I can smooth it today and give you the smoothing, then I can refer you today",
+"why": "같은 말 두 번",
+"type": "표현",
+"round": "영 3회 · 튜터",
+"case": "9-2 Cooper",
+"time": "7:08",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "ha4fc696add",
+"en": "★ Today I'll check the glands in your neck.",
+"ko": "오늘 목의 림프절을 확인할게요.",
+"star": true,
+"cases": [
+"9-2 Cooper"
+],
+"wrong": [
+{
+"said": "I will check your outside of your face and neck",
+"why": "문법 · 무엇을 보는지",
+"type": "문법",
+"round": "영 3회 · 튜터",
+"case": "9-2 Cooper",
+"time": "6:30",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "h793398dc14",
+"en": "It's been a month, it's painless, and you smoke.",
+"ko": "한 달이 됐고, 아프지 않고, 담배를 피우시니까요.",
+"star": false,
+"cases": [
+"9-2 Cooper"
+],
+"wrong": [
+{
+"said": "I'm not sure. So, yeah.",
+"why": "답이 없음",
+"type": "표현",
+"round": "영 3회 · 튜터",
+"case": "9-2 Cooper",
+"time": "6:21",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "h8941afa369",
+"en": "I can't be sure just by looking.",
+"ko": "보기만 해서는 확실히 말할 수 없어요.",
+"star": false,
+"cases": [
+"9-2 Cooper"
+],
+"wrong": [
+{
+"said": "I cannot say it is cancer now",
+"why": "now 때문에 나중엔 암이라고 들림",
+"type": "표현",
+"round": "영 3회 · 튜터",
+"case": "9-2 Cooper",
+"time": "5:57",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "hd5419b1763",
+"en": "I'll check the tooth with a small X-ray, then fix it.",
+"ko": "작은 엑스레이로 치아를 확인한 다음 고칠게요.",
+"star": false,
+"cases": [
+"9-2 Cooper"
+],
+"wrong": [
+{
+"said": "smoothing the filling because I don't know if it is sharp or not now",
+"why": "확인 없이 다듬는다고 들림",
+"type": "표현",
+"round": "영 3회 · 튜터",
+"case": "9-2 Cooper",
+"time": "5:28",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "he57c81c65e",
+"en": "★ I'm not saying cancer. It's one possibility I'm ruling out.",
+"ko": "암이라는 게 아니에요. 배제하려는 가능성 중 하나예요.",
+"star": true,
+"cases": [
+"9-2 Cooper"
+],
+"wrong": [
+{
+"said": "I just suspect some serious things",
+"why": "겁을 줌",
+"type": "표현",
+"round": "영 3회 · 튜터",
+"case": "9-2 Cooper",
+"time": "5:14",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "h8649147f72",
+"en": "Let me think about other causes.",
+"ko": "다른 원인도 생각해 볼게요.",
+"star": false,
+"cases": [
+"9-2 Cooper"
+],
+"wrong": [
+{
+"said": "We can consider other reasons here. Yeah. So.",
+"why": "끝을 맺지 않음",
+"type": "표현",
+"round": "영 3회 · 튜터",
+"case": "9-2 Cooper",
+"time": "4:11",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "hf818759de7",
+"en": "It could be low iron, or something more serious.",
+"ko": "철분 부족일 수도 있고, 더 심각한 것일 수도 있어요.",
+"star": false,
+"cases": [
+"9-2 Cooper"
+],
+"wrong": [
+{
+"said": "nutritional deficiency and anything serious",
+"why": "anything은 모호함",
+"type": "표현",
+"round": "영 3회 · 튜터",
+"case": "9-2 Cooper",
+"time": "4:03",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "ha08b1f9fff",
+"en": "Your small filling fell out.",
+"ko": "작은 충전물이 빠졌네요.",
+"star": false,
+"cases": [
+"9-2 Cooper"
+],
+"wrong": [
+{
+"said": "you have a small filling far off",
+"why": "far off는 멀다는 뜻",
+"type": "표현",
+"round": "영 3회 · 튜터",
+"case": "9-2 Cooper",
+"time": "3:46",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "hf6c1209bed",
+"en": "Rubbing is the most common cause.",
+"ko": "쓸려서 생기는 경우가 가장 흔해요.",
+"star": false,
+"cases": [
+"9-2 Cooper"
+],
+"wrong": [
+{
+"said": "usually the trauma can cause this",
+"why": "trauma는 큰 사고로 들릴 수 있음",
+"type": "표현",
+"round": "영 3회 · 튜터",
+"case": "9-2 Cooper",
+"time": "3:31",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "h9946ec5142",
+"en": "★ Does your tongue rub when you talk or cough?",
+"ko": "말하거나 기침할 때 혀가 쓸려요?",
+"star": true,
+"cases": [
+"9-2 Cooper"
+],
+"wrong": [
+{
+"said": "Does it rub it when you speak or something?",
+"why": "기침까지 묻기",
+"type": "표현",
+"round": "영 3회 · 튜터",
+"case": "9-2 Cooper",
+"time": "1:47",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "h4ea4b0383f",
+"en": "You had a filling there two years ago. Is it okay?",
+"ko": "2년 전에 거기 충전을 하셨네요. 괜찮으세요?",
+"star": false,
+"cases": [
+"9-2 Cooper"
+],
+"wrong": [
+{
+"said": "what about the filling on the lower right? You have done two years ago.",
+"why": "환자가 한 것처럼 들림",
+"type": "표현",
+"round": "영 3회 · 튜터",
+"case": "9-2 Cooper",
+"time": "1:20",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "h824723b086",
+"en": "Have you noticed a sharp tooth on this side?",
+"ko": "이쪽에 날카로운 치아가 있는 걸 느끼셨어요?",
+"star": false,
+"cases": [
+"9-2 Cooper"
+],
+"wrong": [
+{
+"said": "do you have any sharp things on that area?",
+"why": "things가 모호함",
+"type": "표현",
+"round": "영 3회 · 튜터",
+"case": "9-2 Cooper",
+"time": "1:04",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "h6b21e09e79",
+"en": "★ Just checking with you, it started a month ago.",
+"ko": "확인할게요, 한 달 전에 시작됐네요.",
+"star": true,
+"cases": [
+"9-2 Cooper"
+],
+"wrong": [
+{
+"said": "And then I can say that it's been a month. You have a sore spot.",
+"why": "뜻 불분명",
+"type": "표현",
+"round": "영 3회 · 튜터",
+"case": "9-2 Cooper",
+"time": "0:35",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
+{
+"id": "hb7a5453f72",
+"en": "I see your tongue is sore. Could you tell me more?",
+"ko": "혀가 아프시군요. 좀 더 말씀해 주시겠어요?",
+"star": false,
+"cases": [
+"9-2 Cooper"
+],
+"wrong": [
+{
+"said": "I can see that you have some questions. Problem on your tongue.",
+"why": "말을 고쳐 다시 시작함",
+"type": "표현",
+"round": "영 3회 · 튜터",
+"case": "9-2 Cooper",
+"time": "0:00",
+"date": "2026-12-26"
+}
+],
+"added": "2026-12-26",
+"seen": "2026-12-26"
+},
 {
 "id": "h71165d7505",
 "en": "Your parents can fill it in, in Turkish. That's fine.",
